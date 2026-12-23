@@ -363,7 +363,8 @@ test('Confidence Lab keeps the prompt and public timeline usable without model d
 
   await page.unroute(costData);
   await page.getByRole('button', { name: 'Retry model' }).click();
-  await expect(page.locator('#tiles').getByText('$9.03B')).toBeVisible();
+  await expect(page.locator('#tiles').getByText('$8.98B')).toBeVisible();
+  await expect(page.locator('#tiles').getByText('16 months', { exact: true })).toBeVisible();
 });
 
 test('Keyboard navigation works for WBS tabs and Overview matrix cells', async ({ page }) => {

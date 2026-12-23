@@ -37,10 +37,16 @@ test('JCL compiles the full schedule and attaches each register risk', () => {
     assert.ok(risk.attachedTaskIds.length > 0, risk.id);
     assert.ok(risk.delayModeDays > 0, risk.id);
     assert.ok(risk.attachedTaskIds.every((id) => byId.has(id)), risk.id);
+    assert.equal(new Set(risk.attachedTaskIds).size, risk.attachedTaskIds.length, risk.id);
     if (risk.category === 'Mission Operations') {
       assert.ok(risk.attachedTaskIds.every((id) => byId.get(id).startDate >= inputs.launchMilestone.date), risk.id);
       assert.equal(risk.onLaunchPath, false, risk.id);
     }
+  }
+  const partnerRisk = inputs.risks.find(({ id }) => id === 'R-010');
+  for (const branch of ['1.5', '1.6', '1.8']) {
+    assert.ok(partnerRisk.attachedTaskIds.some((id) => byId.get(id).wbsId.startsWith(`${branch}.`)),
+      `R-010 reaches descendants in partner branch ${branch}`);
   }
   const invalidDefaults = { ...JCL_DEFAULTS, launchTaskId: 'unknown' };
   assert.throws(() => buildJclInputs(payload, invalidDefaults), /Missing launch task/);

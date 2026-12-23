@@ -23,7 +23,7 @@ export const JCL_DEFAULTS = Object.freeze({
 });
 
 export const TASK_DURATION_RULE = 'Illustrative duration assumptions: use the schedule duration as the most likely value. Multiply it by the level-1 WBS cost low/base ratio (clamped to 0.80–0.95) and high/base ratio (clamped to 1.10–1.45) to get the low and high durations, rounded to whole days. Where no cost ratio is available, use 0.85 and 1.25. Milestones have zero duration before any risk delay.';
-export const RISK_DELAY_RULE = 'Illustrative risk assumptions: match each risk’s crosswalk WBS to schedule tasks, preferring exact WBS IDs over descendants and work over milestones within each. Mission operations risks attach only to post-launch work. Divide a realized risk delay equally across its attached tasks, then let the dependencies and float determine the launch impact.';
+export const RISK_DELAY_RULE = 'Illustrative risk assumptions: match each risk to work in every linked crosswalk WBS branch, including descendants. Use milestones where a branch has no work tasks. Mission operations risks attach only to post-launch work. Divide a realized risk delay equally across its attached tasks, then let the dependencies and float determine the launch impact.';
 
 const DAYS_PER_MONTH = 30.4375;
 const REFERENCE_CONFIDENCE = 0.7;
@@ -35,15 +35,13 @@ function attachRiskTasks(tasks, risk, branches, launchTask, launchDate, defaults
   const eligible = defaults.postLaunchCategories.includes(risk.category)
     ? tasks.filter((task) => task.id !== launchTask.id && task.startDate >= launchDate)
     : tasks;
-  const exact = eligible.filter((task) => branches.includes(task.wbsId));
-  const descendants = eligible.filter((task) => branches.some((branch) => inBranch(task.wbsId, branch)));
-  return [
-    exact.filter((task) => task.durationDays > 0),
-    exact,
-    descendants.filter((task) => task.durationDays > 0),
-    descendants,
-    eligible.includes(launchTask) && risk.onLaunchPath ? [launchTask] : [],
-  ].find((matches) => matches.length) ?? [];
+  const matches = new Set(branches.flatMap((branch) => {
+    const inScope = eligible.filter((task) => inBranch(task.wbsId, branch));
+    const work = inScope.filter((task) => task.durationDays > 0);
+    return work.length ? work : inScope;
+  }));
+  if (matches.size) return eligible.filter((task) => matches.has(task));
+  return eligible.includes(launchTask) && risk.onLaunchPath ? [launchTask] : [];
 }
 
 export function buildJclInputs({ cost, risks, schedule, crosswalk }, defaults = JCL_DEFAULTS) {
