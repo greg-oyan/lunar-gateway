@@ -1384,6 +1384,7 @@ structureViewBtn.addEventListener('click', () => {
 
 [explorerViewBtn, structureViewBtn].forEach((btn, index, tabs) => {
   btn.addEventListener('keydown', (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight' && event.key !== 'Home' && event.key !== 'End') return;
     event.preventDefault();
     const nextIndex =
