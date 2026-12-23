@@ -503,11 +503,17 @@ async function collectProtectedFiles() {
   return results.sort();
 }
 
+const PROTECTED_TEXT_EXTENSIONS = new Set(['.html', '.csv', '.rtf', '.txt', '.md', '.json', '.js', '.mjs', '.css', '']);
+
 async function computeProtectedManifest() {
   const files = await collectProtectedFiles();
   const manifest = {};
   for (const relPath of files) {
-    const buf = await fs.readFile(path.join(repoRoot, relPath));
+    let buf = await fs.readFile(path.join(repoRoot, relPath));
+    const ext = path.extname(relPath).toLowerCase();
+    if (PROTECTED_TEXT_EXTENSIONS.has(ext)) {
+      buf = Buffer.from(buf.toString('utf8').replace(/\r\n/g, '\n'), 'utf8');
+    }
     manifest[relPath] = crypto.createHash('sha256').update(buf).digest('hex');
   }
   return manifest;
