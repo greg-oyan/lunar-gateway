@@ -1382,6 +1382,18 @@ structureViewBtn.addEventListener('click', () => {
   if (state.data) setViewMode('structure');
 });
 
+[explorerViewBtn, structureViewBtn].forEach((btn, index, tabs) => {
+  btn.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight' && event.key !== 'Home' && event.key !== 'End') return;
+    event.preventDefault();
+    const nextIndex =
+      event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+    const nextTab = tabs[nextIndex];
+    nextTab.focus();
+    if (state.data) setViewMode(nextTab.dataset.viewMode);
+  });
+});
+
 treeElement.addEventListener('click', (event) => {
   const control = event.target.closest('[data-action]');
   if (!control) return;
