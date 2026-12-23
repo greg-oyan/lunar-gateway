@@ -165,6 +165,20 @@ test('Schedule draws dependencies, shows network slack, and lets keyboard users 
   await expect(taskHeading).toBeVisible();
 });
 
+test('Schedule does not show launch readiness dependencies for the Falcon Heavy award', async ({ page }) => {
+  await page.goto('/schedule/?milestone=M-006');
+  const detail = page.locator('#detailPanel');
+  await expect(detail.getByRole('heading', { name: 'Falcon Heavy award', exact: true })).toBeVisible();
+  await expect(detail).toContainText('Feb 9, 2021');
+  await expect(detail.getByText(/Anchored to task|d slack/)).toHaveCount(0);
+  await expect(detail.getByRole('heading', { name: 'What is this waiting on?' })).toHaveCount(0);
+  await expect(page.getByRole('region', { name: 'Selected task dependencies' })).toHaveCount(0);
+
+  await page.goto('/schedule/?milestone=M-023');
+  await expect(detail.getByRole('heading', { name: 'What is this waiting on?' })).toBeVisible();
+  await expect(detail).toContainText('T-131');
+});
+
 test('Schedule distinguishes critical and unlinked endpoints and handles unavailable data', async ({ page }) => {
   await page.goto('/schedule/?milestone=M-001');
   await expect(page.locator('#detailPanel').getByText('0d slack (Critical)', { exact: true })).toBeVisible();

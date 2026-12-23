@@ -135,9 +135,16 @@ function getSelectedMilestone() {
   return state.selection?.type === 'milestone' ? state.milestonesById.get(state.selection.id) || null : null;
 }
 
+function taskCoversMilestone(task, milestone) {
+  return task && task.startDate <= milestone.date && milestone.date <= task.endDate;
+}
+
 function getSelectedTask() {
-  const id = state.selection?.type === 'task' ? state.selection.id : getSelectedMilestone()?.relatedTaskId;
-  return state.tasksById.get(id) || null;
+  if (state.selection?.type === 'task') return state.tasksById.get(state.selection.id) || null;
+  const milestone = getSelectedMilestone();
+  if (!milestone) return null;
+  const task = state.tasksById.get(milestone.relatedTaskId);
+  return taskCoversMilestone(task, milestone) ? task : null;
 }
 
 function getSelectedPhase() {
@@ -751,7 +758,7 @@ function buildMilestoneSupport(milestone) {
   const hasPlainLanguage = Boolean(milestone.plainLanguage);
 
   // Build inline evidence strings (not ID dumps)
-  const taskStory = milestone.task
+  const taskStory = taskCoversMilestone(milestone.task, milestone)
     ? `Anchored to task <strong>${escapeHtml(milestone.task.name)}</strong> (${escapeHtml(milestone.task.windowLabel)}, WBS ${escapeHtml(milestone.task.wbsId)}).`
     : '';
 
