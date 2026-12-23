@@ -333,6 +333,24 @@ test('Confidence Lab handles a worker failure and keeps Classic available', asyn
   await expect(page.getByText('Schedule-driven baseline unavailable.')).toBeVisible();
 });
 
+test('Confidence Lab preserves saved scenarios across tabs', async ({ page, context }) => {
+  const otherTab = await context.newPage();
+  await otherTab.addInitScript(() => window.addEventListener('storage', (event) => event.stopImmediatePropagation()));
+  for (const tab of [page, otherTab]) {
+    await tab.goto('/confidence/?model=classic');
+    await tab.getByRole('button', { name: 'Skip', exact: true }).click();
+    await expect(tab.getByText('No scenarios saved yet.')).toBeVisible();
+  }
+  await page.getByRole('button', { name: 'Save as Scenario A' }).click();
+  await otherTab.getByRole('button', { name: 'Save as Scenario B' }).click();
+  for (const tab of [page, otherTab]) {
+    const comparison = tab.getByRole('region', { name: 'Saved scenario comparison' });
+    await expect(comparison.getByText('Classic model', { exact: true })).toHaveCount(2);
+  }
+  await otherTab.getByRole('button', { name: 'Clear saved' }).click();
+  await expect(page.getByText('No scenarios saved yet.')).toBeVisible();
+});
+
 test('Confidence Lab keeps the prompt and public timeline usable without model data and can retry', async ({ page }) => {
   const costData = '**/cost/data/gateway-cost.json';
   await page.route(costData, (route) => route.abort());

@@ -865,7 +865,7 @@ function scenarioComparisonHtml() {
   </section>`;
 }
 
-function readSavedScenarios() {
+function readSavedScenarios(fallback = {}) {
   try {
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEY));
     return Object.fromEntries(['A', 'B'].flatMap((slot) => {
@@ -874,7 +874,7 @@ function readSavedScenarios() {
         Array.isArray(entry.disabledRiskIds) ? [[slot, entry]] : [];
     }));
   } catch {
-    return {};
+    return fallback;
   }
 }
 
@@ -919,7 +919,7 @@ function writeSavedScenarios(saved, message = 'Saved scenarios cleared.') {
 function saveScenario(slot) {
   if (state.busy || !state.result) return;
   writeSavedScenarios({
-    ...state.saved,
+    ...readSavedScenarios(state.saved),
     [slot]: {
       model: state.model,
       settings: { ...state.settings },
@@ -1220,6 +1220,11 @@ async function loadInputs() {
 state.model = new URLSearchParams(window.location.search).get('model') === 'classic' ? 'classic' : 'jcl';
 state.saved = readSavedScenarios();
 renderSkeleton();
+window.addEventListener('storage', (event) => {
+  if (event.storageArea !== localStorage || (event.key !== STORAGE_KEY && event.key !== null)) return;
+  state.saved = readSavedScenarios(state.saved);
+  renderSavedScenarios();
+});
 observers.push(observeWidth(document.getElementById('curveChart'), drawCurve));
 observers.push(observeWidth(document.getElementById('jointChart'), drawJoint));
 loadInputs();
