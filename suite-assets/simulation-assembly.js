@@ -19,7 +19,6 @@ async function readData(file) {
 }
 
 export async function setupAssembly(catalog, crosswalk, onUpdate) {
-  const panel = document.getElementById('assembly');
   const scrub = document.getElementById('assembly-scrub');
   const date = document.getElementById('assembly-date');
   const play = document.getElementById('assembly-play');
@@ -141,7 +140,6 @@ export async function setupAssembly(catalog, crosswalk, onUpdate) {
   lens.addEventListener('change', () => {
     update();
   });
-  panel.addEventListener('toggle', () => { if (!panel.open) setPlaying(false); });
   update();
 
   return dt => {

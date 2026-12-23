@@ -333,6 +333,12 @@ test('Immersive simulation scrubs assembly gates, colors the station and capture
   await expect(page.locator('#assembly-list [data-module=USHAB]')).toContainText('No scheduled arrival');
   await page.getByRole('button', { name: 'Play build' }).click();
   await expect(page.getByRole('button', { name: 'Pause build' })).toBeVisible();
+  await page.locator('#assembly summary').click();
+  const collapsedScrub = page.locator('#assembly-scrub');
+  await expect(collapsedScrub).toBeHidden();
+  const collapsedDay = Number(await collapsedScrub.inputValue());
+  await expect.poll(async () => Number(await collapsedScrub.inputValue())).toBeGreaterThan(collapsedDay);
+  await page.locator('#assembly summary').click();
   await page.getByRole('button', { name: 'Pause build' }).click();
   await page.getByRole('button', { name: 'Show assembled' }).click();
   await page.getByLabel('Color by').selectOption('cost');
