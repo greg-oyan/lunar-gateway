@@ -324,6 +324,12 @@ test('Immersive simulation scrubs assembly gates, colors the station and capture
   await jump('2028-02-28');
   await expect(page.locator('#assembly-list [data-module=PPE]')).toContainText('On orbit');
   await expect(page.locator('#assembly-list [data-module=IHAB]')).toContainText('Planned');
+  await jump('2028-09-30');
+  await expect(page.locator('#assembly-list [data-module=IHAB]')).toContainText('Planned');
+  await jump('2028-10-01');
+  await expect(page.locator('#assembly-list [data-module=IHAB]')).toContainText('In transit');
+  await jump('2028-10-09');
+  await expect(page.locator('#assembly-list [data-module=IHAB]')).toContainText('In transit');
   await jump('2028-10-10');
   await expect(page.locator('#assembly-list [data-module=IHAB]')).toContainText('On orbit');
   await jump('2030-03-15');

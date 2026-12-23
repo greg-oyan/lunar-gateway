@@ -3,7 +3,7 @@ const START = Date.UTC(2027, 0, 1);
 const EVENTS = {
   PPE: ['M-026', 'NRHO insertion', 'M-024'],
   MHC: ['M-026', 'NRHO insertion', 'M-024'],
-  IHAB: ['M-031', 'Berthing and activation'],
+  IHAB: ['M-031', 'Berthing and activation', 'M-029'],
   EVR: ['T-117', 'First scheduled on-orbit work', 'M-034'],
   AIRLOCK: ['T-164', 'Start of docking and commissioning', 'M-036'],
 };
