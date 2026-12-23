@@ -439,7 +439,7 @@
       position: fixed; top: 20px; left: 20px;
       font: 13px/1 'Courier New', monospace; letter-spacing: 1px; color: #4a7a9b;
       background: rgba(0,4,16,0.90); border: 1px solid #0d2840; border-left: 3px solid #1e6080;
-      padding: 18px 22px 16px; min-width: 315px; z-index: 50;
+      padding: 18px 22px 16px; min-width: min(315px, calc(100vw - 40px)); max-width: calc(100vw - 40px); box-sizing: border-box; z-index: 50;
       backdrop-filter: blur(12px);
       box-shadow: 0 4px 40px rgba(0,0,0,0.80), inset 0 1px 0 rgba(80,160,207,0.08);
       pointer-events: none; opacity: 0; transition: opacity 2s ease 0.5s;
@@ -452,7 +452,7 @@
     .h-val     { font-size:28px; color:#64c0e4; text-align:right; white-space:nowrap; letter-spacing:0; }
     .h-alert   { font-size:28px; color:#ee4422; text-align:right; white-space:nowrap; }
     .h-phase   { font-size:21px; color:#ddaa30; text-align:right; letter-spacing:1px; line-height:1.4; }
-    .h-sval    { font-size:17px; color:#3e7898; text-align:right; white-space:nowrap; }
+    .h-sval    { font-size:17px; color:#3e7898; text-align:right; }
     .h-slbl    { font-size:13px; color:#264a60; white-space:nowrap; }
     /* Speed control strip */
     .h-speed { display:flex; gap:5px; margin-top:12px; pointer-events:all; align-items:center; }
@@ -654,7 +654,7 @@
     <div class="h-row"><span class="h-lbl">ALTITUDE</span>   <span class="h-val"   id="h-alt">— km</span></div>
     <div class="h-row"><span class="h-lbl">VELOCITY</span>   <span class="h-val"   id="h-vel">— km/s</span></div>
     <div class="h-row"><span class="h-lbl">PERIOD</span>     <span class="h-sval">6.56 DAYS</span></div>
-    <div class="h-row"><span class="h-lbl">ORBIT</span>      <span class="h-sval">L2 NRHO 9:2 (SIMPLIFIED)</span></div>
+    <div class="h-row"><span class="h-lbl">ORBIT</span>      <span class="h-sval">NRHO 9:2 (SIMPLIFIED)</span></div>
     <div class="h-row"><span class="h-lbl">PERI / APO</span><span class="h-sval">1,450 / 69,500 km</span></div>
     <div class="h-row"><span class="h-lbl">PHASE</span>      <span class="h-phase" id="h-phase">—</span></div>
     <div class="h-orbit-bar"><div class="h-orbit-fill" id="h-orb-fill" style="width:0%"></div></div>
