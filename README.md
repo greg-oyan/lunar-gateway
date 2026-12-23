@@ -1,5 +1,7 @@
 # Lunar Gateway Application Ecosystem
 
+Created by [Greg Oyan](https://greg-oyan.github.io/) · [Citation](CITATION.cff)
+
 An interactive exploration of NASA's Lunar Gateway program — a 3D orbital simulation paired with five web apps that walk through the program's acquisition artifacts (work breakdown structure, cost estimate, schedule, risk register, and contract documents). A program overview dashboard and a cost and schedule confidence simulator sit on top of them.
 
 Built to demonstrate what one analyst working with AI coding tools can produce from a single public NASA technical document.
