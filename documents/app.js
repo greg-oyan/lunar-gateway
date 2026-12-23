@@ -102,7 +102,7 @@ function buildDocumentUseNote(documentRecord) {
     case 'Risk Dataset':
       return 'This dataset captures the risk issues and mitigation actions tied to Gateway execution.';
     case 'Document Control Dataset':
-      return 'This tracker links controlled documents to the program structure, milestones, and supporting evidence.';
+      return 'This tracker links illustrative acquisition documents to the program structure, milestones, and supporting evidence.';
     case 'Reference Dataset':
       return 'This reference file helps interpret the broader set of Gateway source material.';
     default:

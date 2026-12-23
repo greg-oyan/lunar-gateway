@@ -1,7 +1,7 @@
 {
   "appTitle": "Gateway Schedule Explorer",
   "appSubtitle": "This is how the Gateway program unfolds over time, what moments matter most, and which schedule branches drive everything else.",
-  "generatedAt": "2026-06-11T21:51:12.713Z",
+  "generatedAt": "2026-12-23T22:39:37.621Z",
   "defaultSelection": {
     "type": "milestone",
     "id": "M-024"
@@ -120,7 +120,7 @@
           "id": "CD-037",
           "name": "Gateway Program Environmental Impact Statement (EIS)",
           "type": "Environmental",
-          "status": "Final",
+          "status": "Illustrative — Final",
           "evidenceRole": "compliance_and_assurance"
         }
       ],
@@ -128,7 +128,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ],
@@ -184,21 +184,21 @@
           "id": "CD-002",
           "name": "PPE System Requirements Specification (SRS)",
           "type": "Requirements",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-012",
           "name": "PPE Critical Design Review Package",
           "type": "Review Package",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "technical_evidence"
         },
         {
           "id": "CD-017",
           "name": "PPE Failure Modes and Effects Analysis (FMEA)",
           "type": "Reliability",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "execution_support"
         }
       ],
@@ -250,21 +250,21 @@
           "id": "CD-001",
           "name": "Gateway Program Requirements Document (PRD)",
           "type": "Requirements",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-004",
           "name": "Gateway Interface Requirements Document (IRD)",
           "type": "Requirements",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-005",
           "name": "PPE-HALO Interface Control Document (ICD)",
           "type": "ICD",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         }
       ],
@@ -272,7 +272,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ],
@@ -316,21 +316,21 @@
           "id": "CD-001",
           "name": "Gateway Program Requirements Document (PRD)",
           "type": "Requirements",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-004",
           "name": "Gateway Interface Requirements Document (IRD)",
           "type": "Requirements",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-005",
           "name": "PPE-HALO Interface Control Document (ICD)",
           "type": "ICD",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         }
       ],
@@ -338,7 +338,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ],
@@ -394,21 +394,21 @@
           "id": "CD-003",
           "name": "HALO System Requirements Specification (SRS)",
           "type": "Requirements",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-006",
           "name": "Gateway-Orion Interface Control Document (ICD)",
           "type": "ICD",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-013",
           "name": "HALO Critical Design Review Package",
           "type": "Review Package",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "technical_evidence"
         }
       ],
@@ -466,7 +466,7 @@
           "id": "CD-029",
           "name": "PPE-HALO Launch Campaign Plan",
           "type": "Launch Plan",
-          "status": "Draft",
+          "status": "Illustrative — Draft",
           "evidenceRole": "execution_support"
         }
       ],
@@ -530,21 +530,21 @@
           "id": "CD-003",
           "name": "HALO System Requirements Specification (SRS)",
           "type": "Requirements",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-006",
           "name": "Gateway-Orion Interface Control Document (ICD)",
           "type": "ICD",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-013",
           "name": "HALO Critical Design Review Package",
           "type": "Review Package",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "technical_evidence"
         }
       ],
@@ -601,21 +601,21 @@
           "id": "CD-015",
           "name": "Gateway Safety Requirements Document (SRD)",
           "type": "Safety",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "compliance_and_assurance"
         },
         {
           "id": "CD-025",
           "name": "Gateway Integrated Master Schedule (IMS)",
           "type": "Schedule",
-          "status": "Active",
+          "status": "Illustrative — Active",
           "evidenceRole": "schedule_authority"
         },
         {
           "id": "CD-026",
           "name": "Gateway Integrated Financial Plan (IFP)",
           "type": "Cost",
-          "status": "Active",
+          "status": "Illustrative — Active",
           "evidenceRole": "cost_basis_and_review"
         }
       ],
@@ -623,7 +623,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ]
@@ -672,21 +672,21 @@
           "id": "CD-001",
           "name": "Gateway Program Requirements Document (PRD)",
           "type": "Requirements",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-004",
           "name": "Gateway Interface Requirements Document (IRD)",
           "type": "Requirements",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-011",
           "name": "Gateway Mass Properties Report (Quarterly)",
           "type": "Engineering Report",
-          "status": "Open - Concern",
+          "status": "Illustrative — Open Concern",
           "evidenceRole": "technical_evidence"
         }
       ],
@@ -694,7 +694,7 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": null
         }
       ]
@@ -749,21 +749,21 @@
           "id": "CD-002",
           "name": "PPE System Requirements Specification (SRS)",
           "type": "Requirements",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-012",
           "name": "PPE Critical Design Review Package",
           "type": "Review Package",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "technical_evidence"
         },
         {
           "id": "CD-017",
           "name": "PPE Failure Modes and Effects Analysis (FMEA)",
           "type": "Reliability",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "execution_support"
         }
       ],
@@ -771,7 +771,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ]
@@ -826,21 +826,21 @@
           "id": "CD-003",
           "name": "HALO System Requirements Specification (SRS)",
           "type": "Requirements",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-006",
           "name": "Gateway-Orion Interface Control Document (ICD)",
           "type": "ICD",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-013",
           "name": "HALO Critical Design Review Package",
           "type": "Review Package",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "technical_evidence"
         }
       ],
@@ -848,7 +848,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ]
@@ -891,14 +891,14 @@
           "id": "CD-014",
           "name": "I-HAB Preliminary Design Review Package",
           "type": "Review Package",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "technical_evidence"
         },
         {
           "id": "CD-031",
           "name": "I-HAB Interface Verification Plan",
           "type": "Verification",
-          "status": "Draft",
+          "status": "Illustrative — Draft",
           "evidenceRole": "technical_evidence"
         }
       ],
@@ -906,7 +906,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ]
@@ -961,21 +961,21 @@
           "id": "CD-003",
           "name": "HALO System Requirements Specification (SRS)",
           "type": "Requirements",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-006",
           "name": "Gateway-Orion Interface Control Document (ICD)",
           "type": "ICD",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-013",
           "name": "HALO Critical Design Review Package",
           "type": "Review Package",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "technical_evidence"
         }
       ],
@@ -983,7 +983,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ],
@@ -1039,21 +1039,21 @@
           "id": "CD-002",
           "name": "PPE System Requirements Specification (SRS)",
           "type": "Requirements",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-012",
           "name": "PPE Critical Design Review Package",
           "type": "Review Package",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "technical_evidence"
         },
         {
           "id": "CD-017",
           "name": "PPE Failure Modes and Effects Analysis (FMEA)",
           "type": "Reliability",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "execution_support"
         }
       ],
@@ -1061,7 +1061,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ],
@@ -1117,21 +1117,21 @@
           "id": "CD-002",
           "name": "PPE System Requirements Specification (SRS)",
           "type": "Requirements",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-012",
           "name": "PPE Critical Design Review Package",
           "type": "Review Package",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "technical_evidence"
         },
         {
           "id": "CD-017",
           "name": "PPE Failure Modes and Effects Analysis (FMEA)",
           "type": "Reliability",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "execution_support"
         }
       ],
@@ -1139,7 +1139,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ],
@@ -1183,21 +1183,21 @@
           "id": "CD-008",
           "name": "Gateway-I-HAB Interface Control Document (ICD)",
           "type": "ICD",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-014",
           "name": "I-HAB Preliminary Design Review Package",
           "type": "Review Package",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "technical_evidence"
         },
         {
           "id": "CD-031",
           "name": "I-HAB Interface Verification Plan",
           "type": "Verification",
-          "status": "Draft",
+          "status": "Illustrative — Draft",
           "evidenceRole": "technical_evidence"
         }
       ],
@@ -1205,7 +1205,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ]
@@ -1260,21 +1260,21 @@
           "id": "CD-005",
           "name": "PPE-HALO Interface Control Document (ICD)",
           "type": "ICD",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-020",
           "name": "PPE-HALO Environmental Test Plan",
           "type": "Test Plan",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "execution_support"
         },
         {
           "id": "CD-021",
           "name": "PPE-HALO Pre-Launch Processing Plan",
           "type": "Operations Plan",
-          "status": "Draft",
+          "status": "Illustrative — Draft",
           "evidenceRole": "execution_support"
         }
       ],
@@ -1282,7 +1282,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ],
@@ -1338,14 +1338,14 @@
           "id": "CD-020",
           "name": "PPE-HALO Environmental Test Plan",
           "type": "Test Plan",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "execution_support"
         },
         {
           "id": "CD-021",
           "name": "PPE-HALO Pre-Launch Processing Plan",
           "type": "Operations Plan",
-          "status": "Draft",
+          "status": "Illustrative — Draft",
           "evidenceRole": "execution_support"
         }
       ],
@@ -1353,7 +1353,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ],
@@ -1403,14 +1403,14 @@
           "id": "CD-020",
           "name": "PPE-HALO Environmental Test Plan",
           "type": "Test Plan",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "execution_support"
         },
         {
           "id": "CD-021",
           "name": "PPE-HALO Pre-Launch Processing Plan",
           "type": "Operations Plan",
-          "status": "Draft",
+          "status": "Illustrative — Draft",
           "evidenceRole": "execution_support"
         }
       ],
@@ -1418,7 +1418,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ],
@@ -1468,14 +1468,14 @@
           "id": "CD-020",
           "name": "PPE-HALO Environmental Test Plan",
           "type": "Test Plan",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "execution_support"
         },
         {
           "id": "CD-021",
           "name": "PPE-HALO Pre-Launch Processing Plan",
           "type": "Operations Plan",
-          "status": "Draft",
+          "status": "Illustrative — Draft",
           "evidenceRole": "execution_support"
         }
       ],
@@ -1483,7 +1483,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ],
@@ -1539,14 +1539,14 @@
           "id": "CD-020",
           "name": "PPE-HALO Environmental Test Plan",
           "type": "Test Plan",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "execution_support"
         },
         {
           "id": "CD-021",
           "name": "PPE-HALO Pre-Launch Processing Plan",
           "type": "Operations Plan",
-          "status": "Draft",
+          "status": "Illustrative — Draft",
           "evidenceRole": "execution_support"
         }
       ],
@@ -1554,7 +1554,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ]
@@ -1609,14 +1609,14 @@
           "id": "CD-021",
           "name": "PPE-HALO Pre-Launch Processing Plan",
           "type": "Operations Plan",
-          "status": "Draft",
+          "status": "Illustrative — Draft",
           "evidenceRole": "execution_support"
         },
         {
           "id": "CD-029",
           "name": "PPE-HALO Launch Campaign Plan",
           "type": "Launch Plan",
-          "status": "Draft",
+          "status": "Illustrative — Draft",
           "evidenceRole": "execution_support"
         }
       ],
@@ -1624,7 +1624,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ],
@@ -1680,14 +1680,14 @@
           "id": "CD-020",
           "name": "PPE-HALO Environmental Test Plan",
           "type": "Test Plan",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "execution_support"
         },
         {
           "id": "CD-021",
           "name": "PPE-HALO Pre-Launch Processing Plan",
           "type": "Operations Plan",
-          "status": "Draft",
+          "status": "Illustrative — Draft",
           "evidenceRole": "execution_support"
         }
       ],
@@ -1695,7 +1695,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ]
@@ -1750,7 +1750,7 @@
           "id": "CD-029",
           "name": "PPE-HALO Launch Campaign Plan",
           "type": "Launch Plan",
-          "status": "Draft",
+          "status": "Illustrative — Draft",
           "evidenceRole": "execution_support"
         }
       ],
@@ -1758,7 +1758,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ],
@@ -1814,21 +1814,21 @@
           "id": "CD-002",
           "name": "PPE System Requirements Specification (SRS)",
           "type": "Requirements",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-012",
           "name": "PPE Critical Design Review Package",
           "type": "Review Package",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "technical_evidence"
         },
         {
           "id": "CD-017",
           "name": "PPE Failure Modes and Effects Analysis (FMEA)",
           "type": "Reliability",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "execution_support"
         }
       ],
@@ -1836,7 +1836,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ],
@@ -1892,21 +1892,21 @@
           "id": "CD-001",
           "name": "Gateway Program Requirements Document (PRD)",
           "type": "Requirements",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-004",
           "name": "Gateway Interface Requirements Document (IRD)",
           "type": "Requirements",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-005",
           "name": "PPE-HALO Interface Control Document (ICD)",
           "type": "ICD",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         }
       ],
@@ -1914,7 +1914,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ],
@@ -1970,21 +1970,21 @@
           "id": "CD-003",
           "name": "HALO System Requirements Specification (SRS)",
           "type": "Requirements",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-006",
           "name": "Gateway-Orion Interface Control Document (ICD)",
           "type": "ICD",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-013",
           "name": "HALO Critical Design Review Package",
           "type": "Review Package",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "technical_evidence"
         }
       ],
@@ -1992,7 +1992,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ],
@@ -2048,21 +2048,21 @@
           "id": "CD-007",
           "name": "Gateway-HLS Starship Interface Control Document (ICD)",
           "type": "ICD",
-          "status": "In Review",
+          "status": "Illustrative — In Review",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-023",
           "name": "Flight Operations Plan - Artemis IV (FOP-IV)",
           "type": "Operations Plan",
-          "status": "In Work",
+          "status": "Illustrative — In Work",
           "evidenceRole": "execution_support"
         },
         {
           "id": "CD-029",
           "name": "PPE-HALO Launch Campaign Plan",
           "type": "Launch Plan",
-          "status": "Draft",
+          "status": "Illustrative — Draft",
           "evidenceRole": "execution_support"
         }
       ],
@@ -2070,7 +2070,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ],
@@ -2126,7 +2126,7 @@
           "id": "CD-029",
           "name": "PPE-HALO Launch Campaign Plan",
           "type": "Launch Plan",
-          "status": "Draft",
+          "status": "Illustrative — Draft",
           "evidenceRole": "execution_support"
         }
       ],
@@ -2134,7 +2134,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ]
@@ -2189,21 +2189,21 @@
           "id": "CD-006",
           "name": "Gateway-Orion Interface Control Document (ICD)",
           "type": "ICD",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-022",
           "name": "Gateway Concept of Operations (ConOps)",
           "type": "Operations Plan",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "execution_support"
         },
         {
           "id": "CD-023",
           "name": "Flight Operations Plan - Artemis IV (FOP-IV)",
           "type": "Operations Plan",
-          "status": "In Work",
+          "status": "Illustrative — In Work",
           "evidenceRole": "execution_support"
         }
       ],
@@ -2211,7 +2211,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ]
@@ -2266,14 +2266,14 @@
           "id": "CD-014",
           "name": "I-HAB Preliminary Design Review Package",
           "type": "Review Package",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "technical_evidence"
         },
         {
           "id": "CD-031",
           "name": "I-HAB Interface Verification Plan",
           "type": "Verification",
-          "status": "Draft",
+          "status": "Illustrative — Draft",
           "evidenceRole": "technical_evidence"
         }
       ],
@@ -2281,7 +2281,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ]
@@ -2336,14 +2336,14 @@
           "id": "CD-009",
           "name": "Gateway-ESPRIT Interface Control Document (ICD)",
           "type": "ICD",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-029",
           "name": "PPE-HALO Launch Campaign Plan",
           "type": "Launch Plan",
-          "status": "Draft",
+          "status": "Illustrative — Draft",
           "evidenceRole": "execution_support"
         }
       ],
@@ -2351,7 +2351,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ]
@@ -2406,7 +2406,7 @@
           "id": "CD-032",
           "name": "ESPRIT Xenon Transfer Interface Analysis",
           "type": "Engineering Report",
-          "status": "Draft",
+          "status": "Illustrative — Draft",
           "evidenceRole": "technical_evidence"
         }
       ],
@@ -2414,7 +2414,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ]
@@ -2469,14 +2469,14 @@
           "id": "CD-010",
           "name": "Gateway-Canadarm3 Interface Control Document (ICD)",
           "type": "ICD",
-          "status": "In Review",
+          "status": "Illustrative — In Review",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-033",
           "name": "Canadarm3 Autonomous Operations Verification Plan",
           "type": "Verification",
-          "status": "Draft",
+          "status": "Illustrative — Draft",
           "evidenceRole": "technical_evidence"
         }
       ],
@@ -2484,7 +2484,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ]
@@ -2539,7 +2539,7 @@
           "id": "CD-033",
           "name": "Canadarm3 Autonomous Operations Verification Plan",
           "type": "Verification",
-          "status": "Draft",
+          "status": "Illustrative — Draft",
           "evidenceRole": "technical_evidence"
         }
       ],
@@ -2547,7 +2547,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ]
@@ -2602,14 +2602,14 @@
           "id": "CD-029",
           "name": "PPE-HALO Launch Campaign Plan",
           "type": "Launch Plan",
-          "status": "Draft",
+          "status": "Illustrative — Draft",
           "evidenceRole": "execution_support"
         },
         {
           "id": "CD-034",
           "name": "UAE Airlock Safety Assessment",
           "type": "Safety",
-          "status": "In Work",
+          "status": "Illustrative — In Work",
           "evidenceRole": "compliance_and_assurance"
         }
       ],
@@ -2623,7 +2623,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ]
@@ -2678,7 +2678,7 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
+          "publisher": "Greg Oyan (illustrative)",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ]
@@ -3830,28 +3830,28 @@
           "id": "CD-001",
           "name": "Gateway Program Requirements Document (PRD)",
           "type": "Requirements",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-004",
           "name": "Gateway Interface Requirements Document (IRD)",
           "type": "Requirements",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-015",
           "name": "Gateway Safety Requirements Document (SRD)",
           "type": "Safety",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "compliance_and_assurance"
         },
         {
           "id": "CD-025",
           "name": "Gateway Integrated Master Schedule (IMS)",
           "type": "Schedule",
-          "status": "Active",
+          "status": "Illustrative — Active",
           "evidenceRole": "schedule_authority"
         }
       ]
@@ -4017,35 +4017,35 @@
           "id": "CD-004",
           "name": "Gateway Interface Requirements Document (IRD)",
           "type": "Requirements",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-005",
           "name": "PPE-HALO Interface Control Document (ICD)",
           "type": "ICD",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-007",
           "name": "Gateway-HLS Starship Interface Control Document (ICD)",
           "type": "ICD",
-          "status": "In Review",
+          "status": "Illustrative — In Review",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-011",
           "name": "Gateway Mass Properties Report (Quarterly)",
           "type": "Engineering Report",
-          "status": "Open - Concern",
+          "status": "Illustrative — Open Concern",
           "evidenceRole": "technical_evidence"
         },
         {
           "id": "CD-028",
           "name": "GAO Response Action Plan - Mass Risk (GAO-24-106878)",
           "type": "Corrective Action Plan",
-          "status": "In Work",
+          "status": "Illustrative — In Work",
           "evidenceRole": "execution_support"
         }
       ]
@@ -4236,28 +4236,28 @@
           "id": "CD-005",
           "name": "PPE-HALO Interface Control Document (ICD)",
           "type": "ICD",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-011",
           "name": "Gateway Mass Properties Report (Quarterly)",
           "type": "Engineering Report",
-          "status": "Open - Concern",
+          "status": "Illustrative — Open Concern",
           "evidenceRole": "technical_evidence"
         },
         {
           "id": "CD-021",
           "name": "PPE-HALO Pre-Launch Processing Plan",
           "type": "Operations Plan",
-          "status": "Draft",
+          "status": "Illustrative — Draft",
           "evidenceRole": "execution_support"
         },
         {
           "id": "CD-029",
           "name": "PPE-HALO Launch Campaign Plan",
           "type": "Launch Plan",
-          "status": "Draft",
+          "status": "Illustrative — Draft",
           "evidenceRole": "execution_support"
         }
       ]
@@ -4467,35 +4467,35 @@
           "id": "CD-006",
           "name": "Gateway-Orion Interface Control Document (ICD)",
           "type": "ICD",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-007",
           "name": "Gateway-HLS Starship Interface Control Document (ICD)",
           "type": "ICD",
-          "status": "In Review",
+          "status": "Illustrative — In Review",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-021",
           "name": "PPE-HALO Pre-Launch Processing Plan",
           "type": "Operations Plan",
-          "status": "Draft",
+          "status": "Illustrative — Draft",
           "evidenceRole": "execution_support"
         },
         {
           "id": "CD-023",
           "name": "Flight Operations Plan - Artemis IV (FOP-IV)",
           "type": "Operations Plan",
-          "status": "In Work",
+          "status": "Illustrative — In Work",
           "evidenceRole": "execution_support"
         },
         {
           "id": "CD-029",
           "name": "PPE-HALO Launch Campaign Plan",
           "type": "Launch Plan",
-          "status": "Draft",
+          "status": "Illustrative — Draft",
           "evidenceRole": "execution_support"
         }
       ]
@@ -4694,21 +4694,21 @@
           "id": "CD-008",
           "name": "Gateway-I-HAB Interface Control Document (ICD)",
           "type": "ICD",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-009",
           "name": "Gateway-ESPRIT Interface Control Document (ICD)",
           "type": "ICD",
-          "status": "Approved",
+          "status": "Illustrative — Baseline",
           "evidenceRole": "baseline_definition"
         },
         {
           "id": "CD-010",
           "name": "Gateway-Canadarm3 Interface Control Document (ICD)",
           "type": "ICD",
-          "status": "In Review",
+          "status": "Illustrative — In Review",
           "evidenceRole": "baseline_definition"
         }
       ]
@@ -4718,7 +4718,7 @@
     "title": "What is directly sourced, and what is interpretive",
     "preview": "Open the sourcing notes, caveats, and interpretation boundaries.",
     "summary": "The milestone file and master schedule extract anchor this view. Public announcements and formal baselines pin some dates directly, while broader schedule meaning comes from linking those dates to critical tasks, risks, and supporting documents.",
-    "authorityGuideSummary": "Times New Roman; Arial; ;;;; Normal; Heading 1; Heading 2; GATEWAY DATA AUTHORITY GUIDE Version 1.0 Updated: March 17, 2026 1. Purpose This guide explains how the non-cost support files were strengthened so they function as authority-side source artifacts rather than thin app feeder tables.",
+    "authorityGuideSummary": "Times New Roman; Arial; ;;;; Normal; Heading 1; Heading 2; GATEWAY DATA AUTHORITY GUIDE Illustrative example created by Greg Oyan from public sources. Not a NASA document.",
     "cards": [
       {
         "eyebrow": "Direct anchors",
@@ -4839,20 +4839,20 @@
       {
         "id": "INT-001",
         "title": "Gateway Cost Analysis Requirements Description (CARD)",
-        "publisher": "NASA JSC",
-        "sourceTypeLabel": "Controlled internal source",
-        "relevance": "Primary internal scope, assumptions, and cost-method baseline",
+        "publisher": "Greg Oyan (illustrative)",
+        "sourceTypeLabel": "Illustrative, by Greg Oyan",
+        "relevance": "Illustrative scope, assumptions, and cost-method baseline",
         "usageLabel": "14 schedule references in the current lens",
         "href": null,
         "linkLabel": "Open local artifact",
-        "tone": "forest"
+        "tone": "plum"
       },
       {
         "id": "INT-003",
         "title": "Gateway Integrated Master Schedule Extract",
-        "publisher": "NASA JSC",
-        "sourceTypeLabel": "Working internal source",
-        "relevance": "Schedule-driven phasing, milestone NET dates, and integration logic",
+        "publisher": "Greg Oyan (illustrative)",
+        "sourceTypeLabel": "Illustrative, by Greg Oyan",
+        "relevance": "Illustrative schedule phasing, milestone NET dates, and integration logic",
         "usageLabel": "52 schedule references in the current lens",
         "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv",
         "linkLabel": "Open local artifact",
@@ -4950,7 +4950,7 @@
         "id": "WEB-010",
         "title": "Thales Alenia Space on its way to reach the Moon",
         "publisher": "Thales Alenia Space",
-        "sourceTypeLabel": "Partner source",
+        "sourceTypeLabel": "Public source (partner)",
         "relevance": "I-HAB contract total and ESA module scope",
         "usageLabel": "1 schedule references in the current lens",
         "href": "https://www.thalesaleniaspace.com/en/press-releases/thales-alenia-space-its-way-reach-moon",
@@ -4961,7 +4961,7 @@
         "id": "WEB-011",
         "title": "Thales Alenia Space: at the heart of lunar industrial challenges",
         "publisher": "Thales Alenia Space",
-        "sourceTypeLabel": "Partner source",
+        "sourceTypeLabel": "Public source (partner)",
         "relevance": "Initial ESPRIT contract value",
         "usageLabel": "1 schedule references in the current lens",
         "href": "https://www.thalesaleniaspace.com/en/news/thales-alenia-space-heart-lunar-industrial-challenges",

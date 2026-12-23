@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-06-11T21:51:12.817Z",
+  "generatedAt": "2026-12-23T22:39:37.666Z",
   "documents": {
     "byId": {
       "doc-card": {
@@ -212,7 +212,7 @@
               "name": "Gateway Safety Requirements Document (SRD)",
               "type": "Safety",
               "owner": "NASA JSC Safety",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "2.1",
               "dueDate": "12/1/2021",
               "relatedWbs": "1.1.3",
@@ -224,7 +224,7 @@
               "name": "Gateway Program Environmental Impact Statement (EIS)",
               "type": "Environmental",
               "owner": "NASA",
-              "status": "Final",
+              "status": "Illustrative — Final",
               "version": "Final",
               "dueDate": "12/31/2021",
               "relatedWbs": "1.1.3",
@@ -236,7 +236,7 @@
               "name": "Gateway Integrated Master Schedule (IMS)",
               "type": "Schedule",
               "owner": "NASA JSC",
-              "status": "Active",
+              "status": "Illustrative — Active",
               "version": "45",
               "dueDate": "3/31/2025",
               "relatedWbs": "1.1.6",
@@ -248,7 +248,7 @@
               "name": "Gateway Integrated Financial Plan (IFP)",
               "type": "Cost",
               "owner": "NASA JSC",
-              "status": "Active",
+              "status": "Illustrative — Active",
               "version": "18",
               "dueDate": "3/31/2025",
               "relatedWbs": "1.1.1",
@@ -260,7 +260,7 @@
               "name": "International Partner Implementing Arrangements",
               "type": "Legal Agreement",
               "owner": "NASA HQ / State Dept",
-              "status": "Signed",
+              "status": "Illustrative — Signed",
               "version": "Final",
               "dueDate": "6/30/2021",
               "relatedWbs": "1.1.4",
@@ -327,7 +327,7 @@
               "name": "Gateway Integrated Financial Plan (IFP)",
               "type": "Cost",
               "owner": "NASA JSC",
-              "status": "Active",
+              "status": "Illustrative — Active",
               "version": "18",
               "dueDate": "3/31/2025",
               "relatedWbs": "1.1.1",
@@ -434,7 +434,7 @@
               "name": "Gateway Safety Requirements Document (SRD)",
               "type": "Safety",
               "owner": "NASA JSC Safety",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "2.1",
               "dueDate": "12/1/2021",
               "relatedWbs": "1.1.3",
@@ -446,7 +446,7 @@
               "name": "Gateway Program Environmental Impact Statement (EIS)",
               "type": "Environmental",
               "owner": "NASA",
-              "status": "Final",
+              "status": "Illustrative — Final",
               "version": "Final",
               "dueDate": "12/31/2021",
               "relatedWbs": "1.1.3",
@@ -506,7 +506,7 @@
               "name": "International Partner Implementing Arrangements",
               "type": "Legal Agreement",
               "owner": "NASA HQ / State Dept",
-              "status": "Signed",
+              "status": "Illustrative — Signed",
               "version": "Final",
               "dueDate": "6/30/2021",
               "relatedWbs": "1.1.4",
@@ -602,7 +602,7 @@
               "name": "Gateway Integrated Master Schedule (IMS)",
               "type": "Schedule",
               "owner": "NASA JSC",
-              "status": "Active",
+              "status": "Illustrative — Active",
               "version": "45",
               "dueDate": "3/31/2025",
               "relatedWbs": "1.1.6",
@@ -704,7 +704,7 @@
               "name": "GAO Response Action Plan - Mass Risk (GAO-24-106878)",
               "type": "Corrective Action Plan",
               "owner": "NASA JSC",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "version": "1",
               "dueDate": "12/31/2024",
               "relatedWbs": "1.2.3",
@@ -716,7 +716,7 @@
               "name": "PPE-HALO Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / Maxar / Northrop",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "5.1",
               "dueDate": "3/15/2023",
               "relatedWbs": "1.2.2",
@@ -728,7 +728,7 @@
               "name": "Gateway Mass Properties Report (Quarterly)",
               "type": "Engineering Report",
               "owner": "NASA JSC SE&I",
-              "status": "Open - Concern",
+              "status": "Illustrative — Open Concern",
               "version": "8.3",
               "dueDate": "3/31/2025",
               "relatedWbs": "1.2.3",
@@ -740,7 +740,7 @@
               "name": "Gateway Program Requirements Document (PRD)",
               "type": "Requirements",
               "owner": "NASA JSC SE&I",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "3.2",
               "dueDate": "6/1/2022",
               "relatedWbs": "1.2.1",
@@ -752,7 +752,7 @@
               "name": "Gateway Interface Requirements Document (IRD)",
               "type": "Requirements",
               "owner": "NASA JSC SE&I",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "2.5",
               "dueDate": "6/30/2023",
               "relatedWbs": "1.2.2",
@@ -764,7 +764,7 @@
               "name": "Gateway-I-HAB Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / ESA",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "3.1",
               "dueDate": "6/30/2024",
               "relatedWbs": "1.2.2",
@@ -776,7 +776,7 @@
               "name": "Gateway-HLS Starship Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / SpaceX",
-              "status": "In Review",
+              "status": "Illustrative — In Review",
               "version": "2.2",
               "dueDate": "6/30/2025",
               "relatedWbs": "1.2.2",
@@ -788,7 +788,7 @@
               "name": "Gateway-Canadarm3 Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / CSA / MDA",
-              "status": "In Review",
+              "status": "Illustrative — In Review",
               "version": "1.8",
               "dueDate": "6/30/2025",
               "relatedWbs": "1.2.2",
@@ -800,7 +800,7 @@
               "name": "Gateway-ESPRIT Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / ESA",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "2.4",
               "dueDate": "9/30/2024",
               "relatedWbs": "1.2.2",
@@ -866,7 +866,7 @@
               "name": "Gateway Program Requirements Document (PRD)",
               "type": "Requirements",
               "owner": "NASA JSC SE&I",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "3.2",
               "dueDate": "6/1/2022",
               "relatedWbs": "1.2.1",
@@ -928,7 +928,7 @@
               "name": "PPE-HALO Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / Maxar / Northrop",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "5.1",
               "dueDate": "3/15/2023",
               "relatedWbs": "1.2.2",
@@ -940,7 +940,7 @@
               "name": "Gateway Interface Requirements Document (IRD)",
               "type": "Requirements",
               "owner": "NASA JSC SE&I",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "2.5",
               "dueDate": "6/30/2023",
               "relatedWbs": "1.2.2",
@@ -952,7 +952,7 @@
               "name": "Gateway-I-HAB Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / ESA",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "3.1",
               "dueDate": "6/30/2024",
               "relatedWbs": "1.2.2",
@@ -964,7 +964,7 @@
               "name": "Gateway-HLS Starship Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / SpaceX",
-              "status": "In Review",
+              "status": "Illustrative — In Review",
               "version": "2.2",
               "dueDate": "6/30/2025",
               "relatedWbs": "1.2.2",
@@ -976,7 +976,7 @@
               "name": "Gateway-Canadarm3 Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / CSA / MDA",
-              "status": "In Review",
+              "status": "Illustrative — In Review",
               "version": "1.8",
               "dueDate": "6/30/2025",
               "relatedWbs": "1.2.2",
@@ -988,7 +988,7 @@
               "name": "Gateway-ESPRIT Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / ESA",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "2.4",
               "dueDate": "9/30/2024",
               "relatedWbs": "1.2.2",
@@ -1053,7 +1053,7 @@
               "name": "GAO Response Action Plan - Mass Risk (GAO-24-106878)",
               "type": "Corrective Action Plan",
               "owner": "NASA JSC",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "version": "1",
               "dueDate": "12/31/2024",
               "relatedWbs": "1.2.3",
@@ -1065,7 +1065,7 @@
               "name": "Gateway Mass Properties Report (Quarterly)",
               "type": "Engineering Report",
               "owner": "NASA JSC SE&I",
-              "status": "Open - Concern",
+              "status": "Illustrative — Open Concern",
               "version": "8.3",
               "dueDate": "3/31/2025",
               "relatedWbs": "1.2.3",
@@ -1362,7 +1362,7 @@
               "name": "PPE Failure Modes and Effects Analysis (FMEA)",
               "type": "Reliability",
               "owner": "Maxar Technologies",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "2.5",
               "dueDate": "3/31/2023",
               "relatedWbs": "1.3",
@@ -1374,7 +1374,7 @@
               "name": "PPE-HALO Delta-V Budget and Propulsion Analysis",
               "type": "Engineering Report",
               "owner": "NASA JSC / Maxar",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "4.2",
               "dueDate": "6/30/2024",
               "relatedWbs": "1.3.3",
@@ -1386,7 +1386,7 @@
               "name": "PPE System Requirements Specification (SRS)",
               "type": "Requirements",
               "owner": "Maxar Technologies",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "4.1",
               "dueDate": "9/15/2022",
               "relatedWbs": "1.3",
@@ -1398,7 +1398,7 @@
               "name": "PPE Critical Design Review Package",
               "type": "Review Package",
               "owner": "Maxar Technologies",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "1",
               "dueDate": "9/15/2022",
               "relatedWbs": "1.3",
@@ -1567,7 +1567,7 @@
               "name": "PPE-HALO Delta-V Budget and Propulsion Analysis",
               "type": "Engineering Report",
               "owner": "NASA JSC / Maxar",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "4.2",
               "dueDate": "6/30/2024",
               "relatedWbs": "1.3.3",
@@ -1883,7 +1883,7 @@
               "name": "HALO System Requirements Specification (SRS)",
               "type": "Requirements",
               "owner": "Northrop Grumman",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "3.8",
               "dueDate": "11/10/2022",
               "relatedWbs": "1.4",
@@ -1895,7 +1895,7 @@
               "name": "HALO Critical Design Review Package",
               "type": "Review Package",
               "owner": "Northrop Grumman",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "1",
               "dueDate": "11/10/2022",
               "relatedWbs": "1.4",
@@ -1907,7 +1907,7 @@
               "name": "HALO Preliminary Hazard Analysis (PHA)",
               "type": "Safety",
               "owner": "Northrop Grumman",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "3",
               "dueDate": "6/30/2023",
               "relatedWbs": "1.4",
@@ -1919,7 +1919,7 @@
               "name": "HALO Mass Reduction Engineering Review Report",
               "type": "Engineering Report",
               "owner": "Northrop Grumman / NASA",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "version": "1",
               "dueDate": "6/30/2025",
               "relatedWbs": "1.4",
@@ -1931,7 +1931,7 @@
               "name": "Gateway-Orion Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / Lockheed Martin",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "4",
               "dueDate": "9/30/2023",
               "relatedWbs": "1.4.7",
@@ -1943,7 +1943,7 @@
               "name": "HALO Failure Modes and Effects Analysis (FMEA)",
               "type": "Reliability",
               "owner": "Northrop Grumman",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "2.2",
               "dueDate": "9/30/2023",
               "relatedWbs": "1.4",
@@ -2297,7 +2297,7 @@
               "name": "Gateway-Orion Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / Lockheed Martin",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "4",
               "dueDate": "9/30/2023",
               "relatedWbs": "1.4.7",
@@ -2465,7 +2465,7 @@
               "name": "I-HAB Preliminary Design Review Package",
               "type": "Review Package",
               "owner": "Thales Alenia Space / ESA",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "1",
               "dueDate": "12/31/2022",
               "relatedWbs": "1.5",
@@ -2477,7 +2477,7 @@
               "name": "I-HAB Interface Verification Plan",
               "type": "Verification",
               "owner": "ESA / NASA",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.7",
               "dueDate": "12/31/2026",
               "relatedWbs": "1.5.7",
@@ -2819,7 +2819,7 @@
               "name": "I-HAB Interface Verification Plan",
               "type": "Verification",
               "owner": "ESA / NASA",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.7",
               "dueDate": "12/31/2026",
               "relatedWbs": "1.5.7",
@@ -2931,7 +2931,7 @@
               "name": "ESPRIT Xenon Transfer Interface Analysis",
               "type": "Engineering Report",
               "owner": "Thales Alenia Space / ESA",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.4",
               "dueDate": "12/31/2026",
               "relatedWbs": "1.6.3",
@@ -3089,7 +3089,7 @@
               "name": "ESPRIT Xenon Transfer Interface Analysis",
               "type": "Engineering Report",
               "owner": "Thales Alenia Space / ESA",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.4",
               "dueDate": "12/31/2026",
               "relatedWbs": "1.6.3",
@@ -3276,7 +3276,7 @@
               "name": "UAE Airlock Safety Assessment",
               "type": "Safety",
               "owner": "MBRSC / Thales Alenia Space",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "version": "1.1",
               "dueDate": "9/30/2026",
               "relatedWbs": "1.7",
@@ -3646,7 +3646,7 @@
               "name": "Canadarm3 Autonomous Operations Verification Plan",
               "type": "Verification",
               "owner": "MDA Space / CSA",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.3",
               "dueDate": "6/30/2028",
               "relatedWbs": "1.8.5",
@@ -3891,7 +3891,7 @@
               "name": "Canadarm3 Autonomous Operations Verification Plan",
               "type": "Verification",
               "owner": "MDA Space / CSA",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.3",
               "dueDate": "6/30/2028",
               "relatedWbs": "1.8.5",
@@ -4013,7 +4013,7 @@
               "name": "PPE-HALO Environmental Test Plan",
               "type": "Test Plan",
               "owner": "Northrop Grumman",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "1.3",
               "dueDate": "6/30/2025",
               "relatedWbs": "1.9.2",
@@ -4025,7 +4025,7 @@
               "name": "PPE-HALO Pre-Launch Processing Plan",
               "type": "Operations Plan",
               "owner": "NASA KSC / SpaceX",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.8",
               "dueDate": "6/30/2026",
               "relatedWbs": "1.9.5",
@@ -4139,7 +4139,7 @@
               "name": "PPE-HALO Environmental Test Plan",
               "type": "Test Plan",
               "owner": "Northrop Grumman",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "1.3",
               "dueDate": "6/30/2025",
               "relatedWbs": "1.9.2",
@@ -4290,7 +4290,7 @@
               "name": "PPE-HALO Pre-Launch Processing Plan",
               "type": "Operations Plan",
               "owner": "NASA KSC / SpaceX",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.8",
               "dueDate": "6/30/2026",
               "relatedWbs": "1.9.5",
@@ -4485,7 +4485,7 @@
               "name": "PPE-HALO Launch Campaign Plan",
               "type": "Launch Plan",
               "owner": "Maxar / SpaceX / NASA",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.5",
               "dueDate": "9/30/2026",
               "relatedWbs": "1.10.1",
@@ -4553,7 +4553,7 @@
               "name": "PPE-HALO Launch Campaign Plan",
               "type": "Launch Plan",
               "owner": "Maxar / SpaceX / NASA",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.5",
               "dueDate": "9/30/2026",
               "relatedWbs": "1.10.1",
@@ -4840,7 +4840,7 @@
               "name": "Gateway Data Management Plan",
               "type": "Data Management",
               "owner": "NASA JSC",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "2",
               "dueDate": "12/1/2022",
               "relatedWbs": "1.11.4",
@@ -4852,7 +4852,7 @@
               "name": "DSN Contact Time Allocation Agreement",
               "type": "Agreement",
               "owner": "NASA JPL / JSC",
-              "status": "In Review",
+              "status": "Illustrative — In Review",
               "version": "0.9",
               "dueDate": "9/30/2026",
               "relatedWbs": "1.11.2",
@@ -4959,7 +4959,7 @@
               "name": "DSN Contact Time Allocation Agreement",
               "type": "Agreement",
               "owner": "NASA JPL / JSC",
-              "status": "In Review",
+              "status": "Illustrative — In Review",
               "version": "0.9",
               "dueDate": "9/30/2026",
               "relatedWbs": "1.11.2",
@@ -5064,7 +5064,7 @@
               "name": "Gateway Data Management Plan",
               "type": "Data Management",
               "owner": "NASA JSC",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "2",
               "dueDate": "12/1/2022",
               "relatedWbs": "1.11.4",
@@ -5211,7 +5211,7 @@
               "name": "Gateway Concept of Operations (ConOps)",
               "type": "Operations Plan",
               "owner": "NASA JSC MOD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "3.5",
               "dueDate": "12/31/2023",
               "relatedWbs": "1.12",
@@ -5223,7 +5223,7 @@
               "name": "Flight Operations Plan - Artemis IV (FOP-IV)",
               "type": "Operations Plan",
               "owner": "NASA JSC MOD",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "version": "1.2",
               "dueDate": "12/31/2027",
               "relatedWbs": "1.12.1",
@@ -5235,7 +5235,7 @@
               "name": "Gateway Crew Training Plan (CTP)",
               "type": "Training",
               "owner": "NASA JSC Crew Office",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "version": "1.4",
               "dueDate": "6/30/2026",
               "relatedWbs": "1.12.2",
@@ -5247,7 +5247,7 @@
               "name": "Gateway Emergency Procedures Handbook",
               "type": "Operations Plan",
               "owner": "NASA JSC MOD",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.6",
               "dueDate": "6/30/2027",
               "relatedWbs": "1.12.2",
@@ -5311,7 +5311,7 @@
               "name": "Flight Operations Plan - Artemis IV (FOP-IV)",
               "type": "Operations Plan",
               "owner": "NASA JSC MOD",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "version": "1.2",
               "dueDate": "12/31/2027",
               "relatedWbs": "1.12.1",
@@ -5372,7 +5372,7 @@
               "name": "Gateway Crew Training Plan (CTP)",
               "type": "Training",
               "owner": "NASA JSC Crew Office",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "version": "1.4",
               "dueDate": "6/30/2026",
               "relatedWbs": "1.12.2",
@@ -5384,7 +5384,7 @@
               "name": "Gateway Emergency Procedures Handbook",
               "type": "Operations Plan",
               "owner": "NASA JSC MOD",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.6",
               "dueDate": "6/30/2027",
               "relatedWbs": "1.12.2",
@@ -5694,7 +5694,7 @@
               "id": "CD-037",
               "name": "Gateway Program Environmental Impact Statement (EIS)",
               "type": "Environmental",
-              "status": "Final",
+              "status": "Illustrative — Final",
               "evidenceRole": "compliance_and_assurance"
             }
           ],
@@ -5736,21 +5736,21 @@
               "id": "CD-002",
               "name": "PPE System Requirements Specification (SRS)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-012",
               "name": "PPE Critical Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-017",
               "name": "PPE Failure Modes and Effects Analysis (FMEA)",
               "type": "Reliability",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             }
           ],
@@ -5794,21 +5794,21 @@
               "id": "CD-001",
               "name": "Gateway Program Requirements Document (PRD)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-004",
               "name": "Gateway Interface Requirements Document (IRD)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-005",
               "name": "PPE-HALO Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             }
           ],
@@ -5850,21 +5850,21 @@
               "id": "CD-001",
               "name": "Gateway Program Requirements Document (PRD)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-004",
               "name": "Gateway Interface Requirements Document (IRD)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-005",
               "name": "PPE-HALO Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             }
           ],
@@ -5908,21 +5908,21 @@
               "id": "CD-003",
               "name": "HALO System Requirements Specification (SRS)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-006",
               "name": "Gateway-Orion Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-013",
               "name": "HALO Critical Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             }
           ],
@@ -5967,7 +5967,7 @@
               "id": "CD-029",
               "name": "PPE-HALO Launch Campaign Plan",
               "type": "Launch Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             }
           ],
@@ -6010,21 +6010,21 @@
               "id": "CD-003",
               "name": "HALO System Requirements Specification (SRS)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-006",
               "name": "Gateway-Orion Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-013",
               "name": "HALO Critical Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             }
           ],
@@ -6069,21 +6069,21 @@
               "id": "CD-015",
               "name": "Gateway Safety Requirements Document (SRD)",
               "type": "Safety",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "compliance_and_assurance"
             },
             {
               "id": "CD-025",
               "name": "Gateway Integrated Master Schedule (IMS)",
               "type": "Schedule",
-              "status": "Active",
+              "status": "Illustrative — Active",
               "evidenceRole": "schedule_authority"
             },
             {
               "id": "CD-026",
               "name": "Gateway Integrated Financial Plan (IFP)",
               "type": "Cost",
-              "status": "Active",
+              "status": "Illustrative — Active",
               "evidenceRole": "cost_basis_and_review"
             }
           ],
@@ -6129,21 +6129,21 @@
               "id": "CD-001",
               "name": "Gateway Program Requirements Document (PRD)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-004",
               "name": "Gateway Interface Requirements Document (IRD)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-011",
               "name": "Gateway Mass Properties Report (Quarterly)",
               "type": "Engineering Report",
-              "status": "Open - Concern",
+              "status": "Illustrative — Open Concern",
               "evidenceRole": "technical_evidence"
             }
           ],
@@ -6187,21 +6187,21 @@
               "id": "CD-002",
               "name": "PPE System Requirements Specification (SRS)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-012",
               "name": "PPE Critical Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-017",
               "name": "PPE Failure Modes and Effects Analysis (FMEA)",
               "type": "Reliability",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             }
           ],
@@ -6247,21 +6247,21 @@
               "id": "CD-003",
               "name": "HALO System Requirements Specification (SRS)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-006",
               "name": "Gateway-Orion Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-013",
               "name": "HALO Critical Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             }
           ],
@@ -6305,14 +6305,14 @@
               "id": "CD-014",
               "name": "I-HAB Preliminary Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-031",
               "name": "I-HAB Interface Verification Plan",
               "type": "Verification",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "technical_evidence"
             }
           ],
@@ -6359,21 +6359,21 @@
               "id": "CD-003",
               "name": "HALO System Requirements Specification (SRS)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-006",
               "name": "Gateway-Orion Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-013",
               "name": "HALO Critical Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             }
           ],
@@ -6419,21 +6419,21 @@
               "id": "CD-002",
               "name": "PPE System Requirements Specification (SRS)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-012",
               "name": "PPE Critical Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-017",
               "name": "PPE Failure Modes and Effects Analysis (FMEA)",
               "type": "Reliability",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             }
           ],
@@ -6479,21 +6479,21 @@
               "id": "CD-002",
               "name": "PPE System Requirements Specification (SRS)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-012",
               "name": "PPE Critical Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-017",
               "name": "PPE Failure Modes and Effects Analysis (FMEA)",
               "type": "Reliability",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             }
           ],
@@ -6537,21 +6537,21 @@
               "id": "CD-008",
               "name": "Gateway-I-HAB Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-014",
               "name": "I-HAB Preliminary Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-031",
               "name": "I-HAB Interface Verification Plan",
               "type": "Verification",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "technical_evidence"
             }
           ],
@@ -6598,21 +6598,21 @@
               "id": "CD-005",
               "name": "PPE-HALO Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-020",
               "name": "PPE-HALO Environmental Test Plan",
               "type": "Test Plan",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-021",
               "name": "PPE-HALO Pre-Launch Processing Plan",
               "type": "Operations Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             }
           ],
@@ -6656,14 +6656,14 @@
               "id": "CD-020",
               "name": "PPE-HALO Environmental Test Plan",
               "type": "Test Plan",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-021",
               "name": "PPE-HALO Pre-Launch Processing Plan",
               "type": "Operations Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             }
           ],
@@ -6705,14 +6705,14 @@
               "id": "CD-020",
               "name": "PPE-HALO Environmental Test Plan",
               "type": "Test Plan",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-021",
               "name": "PPE-HALO Pre-Launch Processing Plan",
               "type": "Operations Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             }
           ],
@@ -6754,14 +6754,14 @@
               "id": "CD-020",
               "name": "PPE-HALO Environmental Test Plan",
               "type": "Test Plan",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-021",
               "name": "PPE-HALO Pre-Launch Processing Plan",
               "type": "Operations Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             }
           ],
@@ -6804,14 +6804,14 @@
               "id": "CD-020",
               "name": "PPE-HALO Environmental Test Plan",
               "type": "Test Plan",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-021",
               "name": "PPE-HALO Pre-Launch Processing Plan",
               "type": "Operations Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             }
           ],
@@ -6854,14 +6854,14 @@
               "id": "CD-021",
               "name": "PPE-HALO Pre-Launch Processing Plan",
               "type": "Operations Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-029",
               "name": "PPE-HALO Launch Campaign Plan",
               "type": "Launch Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             }
           ],
@@ -6904,14 +6904,14 @@
               "id": "CD-020",
               "name": "PPE-HALO Environmental Test Plan",
               "type": "Test Plan",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-021",
               "name": "PPE-HALO Pre-Launch Processing Plan",
               "type": "Operations Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             }
           ],
@@ -6954,7 +6954,7 @@
               "id": "CD-029",
               "name": "PPE-HALO Launch Campaign Plan",
               "type": "Launch Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             }
           ],
@@ -6997,21 +6997,21 @@
               "id": "CD-002",
               "name": "PPE System Requirements Specification (SRS)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-012",
               "name": "PPE Critical Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-017",
               "name": "PPE Failure Modes and Effects Analysis (FMEA)",
               "type": "Reliability",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             }
           ],
@@ -7057,21 +7057,21 @@
               "id": "CD-001",
               "name": "Gateway Program Requirements Document (PRD)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-004",
               "name": "Gateway Interface Requirements Document (IRD)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-005",
               "name": "PPE-HALO Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             }
           ],
@@ -7115,21 +7115,21 @@
               "id": "CD-003",
               "name": "HALO System Requirements Specification (SRS)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-006",
               "name": "Gateway-Orion Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-013",
               "name": "HALO Critical Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             }
           ],
@@ -7175,21 +7175,21 @@
               "id": "CD-007",
               "name": "Gateway-HLS Starship Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "In Review",
+              "status": "Illustrative — In Review",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-023",
               "name": "Flight Operations Plan - Artemis IV (FOP-IV)",
               "type": "Operations Plan",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-029",
               "name": "PPE-HALO Launch Campaign Plan",
               "type": "Launch Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             }
           ],
@@ -7233,7 +7233,7 @@
               "id": "CD-029",
               "name": "PPE-HALO Launch Campaign Plan",
               "type": "Launch Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             }
           ],
@@ -7276,21 +7276,21 @@
               "id": "CD-006",
               "name": "Gateway-Orion Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-022",
               "name": "Gateway Concept of Operations (ConOps)",
               "type": "Operations Plan",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-023",
               "name": "Flight Operations Plan - Artemis IV (FOP-IV)",
               "type": "Operations Plan",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "evidenceRole": "execution_support"
             }
           ],
@@ -7334,14 +7334,14 @@
               "id": "CD-014",
               "name": "I-HAB Preliminary Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-031",
               "name": "I-HAB Interface Verification Plan",
               "type": "Verification",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "technical_evidence"
             }
           ],
@@ -7388,14 +7388,14 @@
               "id": "CD-009",
               "name": "Gateway-ESPRIT Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-029",
               "name": "PPE-HALO Launch Campaign Plan",
               "type": "Launch Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             }
           ],
@@ -7439,7 +7439,7 @@
               "id": "CD-032",
               "name": "ESPRIT Xenon Transfer Interface Analysis",
               "type": "Engineering Report",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "technical_evidence"
             }
           ],
@@ -7483,14 +7483,14 @@
               "id": "CD-010",
               "name": "Gateway-Canadarm3 Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "In Review",
+              "status": "Illustrative — In Review",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-033",
               "name": "Canadarm3 Autonomous Operations Verification Plan",
               "type": "Verification",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "technical_evidence"
             }
           ],
@@ -7536,7 +7536,7 @@
               "id": "CD-033",
               "name": "Canadarm3 Autonomous Operations Verification Plan",
               "type": "Verification",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "technical_evidence"
             }
           ],
@@ -7581,14 +7581,14 @@
               "id": "CD-029",
               "name": "PPE-HALO Launch Campaign Plan",
               "type": "Launch Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-034",
               "name": "UAE Airlock Safety Assessment",
               "type": "Safety",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "evidenceRole": "compliance_and_assurance"
             }
           ],
@@ -7663,28 +7663,28 @@
               "id": "CD-037",
               "name": "Gateway Program Environmental Impact Statement (EIS)",
               "type": "Environmental",
-              "status": "Final",
+              "status": "Illustrative — Final",
               "evidenceRole": "compliance_and_assurance"
             },
             {
               "id": "CD-001",
               "name": "Gateway Program Requirements Document (PRD)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-004",
               "name": "Gateway Interface Requirements Document (IRD)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-005",
               "name": "PPE-HALO Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             }
           ],
@@ -7747,112 +7747,112 @@
               "id": "CD-002",
               "name": "PPE System Requirements Specification (SRS)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-012",
               "name": "PPE Critical Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-017",
               "name": "PPE Failure Modes and Effects Analysis (FMEA)",
               "type": "Reliability",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-003",
               "name": "HALO System Requirements Specification (SRS)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-006",
               "name": "Gateway-Orion Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-013",
               "name": "HALO Critical Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-029",
               "name": "PPE-HALO Launch Campaign Plan",
               "type": "Launch Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-015",
               "name": "Gateway Safety Requirements Document (SRD)",
               "type": "Safety",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "compliance_and_assurance"
             },
             {
               "id": "CD-025",
               "name": "Gateway Integrated Master Schedule (IMS)",
               "type": "Schedule",
-              "status": "Active",
+              "status": "Illustrative — Active",
               "evidenceRole": "schedule_authority"
             },
             {
               "id": "CD-026",
               "name": "Gateway Integrated Financial Plan (IFP)",
               "type": "Cost",
-              "status": "Active",
+              "status": "Illustrative — Active",
               "evidenceRole": "cost_basis_and_review"
             },
             {
               "id": "CD-001",
               "name": "Gateway Program Requirements Document (PRD)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-004",
               "name": "Gateway Interface Requirements Document (IRD)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-011",
               "name": "Gateway Mass Properties Report (Quarterly)",
               "type": "Engineering Report",
-              "status": "Open - Concern",
+              "status": "Illustrative — Open Concern",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-014",
               "name": "I-HAB Preliminary Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-031",
               "name": "I-HAB Interface Verification Plan",
               "type": "Verification",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-008",
               "name": "Gateway-I-HAB Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             }
           ],
@@ -7905,42 +7905,42 @@
               "id": "CD-003",
               "name": "HALO System Requirements Specification (SRS)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-006",
               "name": "Gateway-Orion Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-013",
               "name": "HALO Critical Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-002",
               "name": "PPE System Requirements Specification (SRS)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-012",
               "name": "PPE Critical Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-017",
               "name": "PPE Failure Modes and Effects Analysis (FMEA)",
               "type": "Reliability",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             }
           ],
@@ -7990,42 +7990,42 @@
               "id": "CD-002",
               "name": "PPE System Requirements Specification (SRS)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-012",
               "name": "PPE Critical Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-017",
               "name": "PPE Failure Modes and Effects Analysis (FMEA)",
               "type": "Reliability",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-005",
               "name": "PPE-HALO Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-020",
               "name": "PPE-HALO Environmental Test Plan",
               "type": "Test Plan",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-021",
               "name": "PPE-HALO Pre-Launch Processing Plan",
               "type": "Operations Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             }
           ],
@@ -8067,14 +8067,14 @@
               "id": "CD-020",
               "name": "PPE-HALO Environmental Test Plan",
               "type": "Test Plan",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-021",
               "name": "PPE-HALO Pre-Launch Processing Plan",
               "type": "Operations Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             }
           ],
@@ -8123,56 +8123,56 @@
               "id": "CD-021",
               "name": "PPE-HALO Pre-Launch Processing Plan",
               "type": "Operations Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-029",
               "name": "PPE-HALO Launch Campaign Plan",
               "type": "Launch Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-007",
               "name": "Gateway-HLS Starship Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "In Review",
+              "status": "Illustrative — In Review",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-023",
               "name": "Flight Operations Plan - Artemis IV (FOP-IV)",
               "type": "Operations Plan",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-009",
               "name": "Gateway-ESPRIT Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-010",
               "name": "Gateway-Canadarm3 Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "In Review",
+              "status": "Illustrative — In Review",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-033",
               "name": "Canadarm3 Autonomous Operations Verification Plan",
               "type": "Verification",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-034",
               "name": "UAE Airlock Safety Assessment",
               "type": "Safety",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "evidenceRole": "compliance_and_assurance"
             }
           ],
@@ -8231,105 +8231,105 @@
               "id": "CD-002",
               "name": "PPE System Requirements Specification (SRS)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-012",
               "name": "PPE Critical Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-017",
               "name": "PPE Failure Modes and Effects Analysis (FMEA)",
               "type": "Reliability",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-001",
               "name": "Gateway Program Requirements Document (PRD)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-004",
               "name": "Gateway Interface Requirements Document (IRD)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-005",
               "name": "PPE-HALO Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-003",
               "name": "HALO System Requirements Specification (SRS)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-006",
               "name": "Gateway-Orion Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-013",
               "name": "HALO Critical Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-022",
               "name": "Gateway Concept of Operations (ConOps)",
               "type": "Operations Plan",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-023",
               "name": "Flight Operations Plan - Artemis IV (FOP-IV)",
               "type": "Operations Plan",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-014",
               "name": "I-HAB Preliminary Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-031",
               "name": "I-HAB Interface Verification Plan",
               "type": "Verification",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-032",
               "name": "ESPRIT Xenon Transfer Interface Analysis",
               "type": "Engineering Report",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-033",
               "name": "Canadarm3 Autonomous Operations Verification Plan",
               "type": "Verification",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "technical_evidence"
             }
           ],
@@ -8384,56 +8384,56 @@
               "id": "CD-001",
               "name": "Gateway Program Requirements Document (PRD)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-004",
               "name": "Gateway Interface Requirements Document (IRD)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-005",
               "name": "PPE-HALO Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-002",
               "name": "PPE System Requirements Specification (SRS)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-012",
               "name": "PPE Critical Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-017",
               "name": "PPE Failure Modes and Effects Analysis (FMEA)",
               "type": "Reliability",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-020",
               "name": "PPE-HALO Environmental Test Plan",
               "type": "Test Plan",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-021",
               "name": "PPE-HALO Pre-Launch Processing Plan",
               "type": "Operations Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             }
           ],
@@ -8490,42 +8490,42 @@
               "id": "CD-002",
               "name": "PPE System Requirements Specification (SRS)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-012",
               "name": "PPE Critical Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-017",
               "name": "PPE Failure Modes and Effects Analysis (FMEA)",
               "type": "Reliability",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-005",
               "name": "PPE-HALO Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-020",
               "name": "PPE-HALO Environmental Test Plan",
               "type": "Test Plan",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-021",
               "name": "PPE-HALO Pre-Launch Processing Plan",
               "type": "Operations Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             }
           ],
@@ -8584,63 +8584,63 @@
               "id": "CD-003",
               "name": "HALO System Requirements Specification (SRS)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-006",
               "name": "Gateway-Orion Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-013",
               "name": "HALO Critical Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-002",
               "name": "PPE System Requirements Specification (SRS)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-012",
               "name": "PPE Critical Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-017",
               "name": "PPE Failure Modes and Effects Analysis (FMEA)",
               "type": "Reliability",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-005",
               "name": "PPE-HALO Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-020",
               "name": "PPE-HALO Environmental Test Plan",
               "type": "Test Plan",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-021",
               "name": "PPE-HALO Pre-Launch Processing Plan",
               "type": "Operations Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             }
           ],
@@ -8698,56 +8698,56 @@
               "id": "CD-029",
               "name": "PPE-HALO Launch Campaign Plan",
               "type": "Launch Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-021",
               "name": "PPE-HALO Pre-Launch Processing Plan",
               "type": "Operations Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-007",
               "name": "Gateway-HLS Starship Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "In Review",
+              "status": "Illustrative — In Review",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-023",
               "name": "Flight Operations Plan - Artemis IV (FOP-IV)",
               "type": "Operations Plan",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-009",
               "name": "Gateway-ESPRIT Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-010",
               "name": "Gateway-Canadarm3 Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "In Review",
+              "status": "Illustrative — In Review",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-033",
               "name": "Canadarm3 Autonomous Operations Verification Plan",
               "type": "Verification",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-034",
               "name": "UAE Airlock Safety Assessment",
               "type": "Safety",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "evidenceRole": "compliance_and_assurance"
             }
           ],
@@ -8798,21 +8798,21 @@
               "id": "CD-002",
               "name": "PPE System Requirements Specification (SRS)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-012",
               "name": "PPE Critical Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-017",
               "name": "PPE Failure Modes and Effects Analysis (FMEA)",
               "type": "Reliability",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             }
           ],
@@ -8878,154 +8878,154 @@
               "id": "CD-014",
               "name": "I-HAB Preliminary Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-031",
               "name": "I-HAB Interface Verification Plan",
               "type": "Verification",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-008",
               "name": "Gateway-I-HAB Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-021",
               "name": "PPE-HALO Pre-Launch Processing Plan",
               "type": "Operations Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-029",
               "name": "PPE-HALO Launch Campaign Plan",
               "type": "Launch Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-002",
               "name": "PPE System Requirements Specification (SRS)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-012",
               "name": "PPE Critical Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-017",
               "name": "PPE Failure Modes and Effects Analysis (FMEA)",
               "type": "Reliability",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-001",
               "name": "Gateway Program Requirements Document (PRD)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-004",
               "name": "Gateway Interface Requirements Document (IRD)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-005",
               "name": "PPE-HALO Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-003",
               "name": "HALO System Requirements Specification (SRS)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-006",
               "name": "Gateway-Orion Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-013",
               "name": "HALO Critical Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-007",
               "name": "Gateway-HLS Starship Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "In Review",
+              "status": "Illustrative — In Review",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-023",
               "name": "Flight Operations Plan - Artemis IV (FOP-IV)",
               "type": "Operations Plan",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-022",
               "name": "Gateway Concept of Operations (ConOps)",
               "type": "Operations Plan",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-009",
               "name": "Gateway-ESPRIT Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-032",
               "name": "ESPRIT Xenon Transfer Interface Analysis",
               "type": "Engineering Report",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-010",
               "name": "Gateway-Canadarm3 Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "In Review",
+              "status": "Illustrative — In Review",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-033",
               "name": "Canadarm3 Autonomous Operations Verification Plan",
               "type": "Verification",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-034",
               "name": "UAE Airlock Safety Assessment",
               "type": "Safety",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "evidenceRole": "compliance_and_assurance"
             }
           ],
@@ -9085,105 +9085,105 @@
               "id": "CD-002",
               "name": "PPE System Requirements Specification (SRS)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-012",
               "name": "PPE Critical Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-017",
               "name": "PPE Failure Modes and Effects Analysis (FMEA)",
               "type": "Reliability",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-001",
               "name": "Gateway Program Requirements Document (PRD)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-004",
               "name": "Gateway Interface Requirements Document (IRD)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-005",
               "name": "PPE-HALO Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-003",
               "name": "HALO System Requirements Specification (SRS)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-006",
               "name": "Gateway-Orion Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-013",
               "name": "HALO Critical Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-022",
               "name": "Gateway Concept of Operations (ConOps)",
               "type": "Operations Plan",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-023",
               "name": "Flight Operations Plan - Artemis IV (FOP-IV)",
               "type": "Operations Plan",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-014",
               "name": "I-HAB Preliminary Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-031",
               "name": "I-HAB Interface Verification Plan",
               "type": "Verification",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-032",
               "name": "ESPRIT Xenon Transfer Interface Analysis",
               "type": "Engineering Report",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-033",
               "name": "Canadarm3 Autonomous Operations Verification Plan",
               "type": "Verification",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "technical_evidence"
             }
           ],
@@ -9323,91 +9323,91 @@
               "id": "CD-015",
               "name": "Gateway Safety Requirements Document (SRD)",
               "type": "Safety",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "compliance_and_assurance"
             },
             {
               "id": "CD-025",
               "name": "Gateway Integrated Master Schedule (IMS)",
               "type": "Schedule",
-              "status": "Active",
+              "status": "Illustrative — Active",
               "evidenceRole": "schedule_authority"
             },
             {
               "id": "CD-026",
               "name": "Gateway Integrated Financial Plan (IFP)",
               "type": "Cost",
-              "status": "Active",
+              "status": "Illustrative — Active",
               "evidenceRole": "cost_basis_and_review"
             },
             {
               "id": "CD-001",
               "name": "Gateway Program Requirements Document (PRD)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-004",
               "name": "Gateway Interface Requirements Document (IRD)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-011",
               "name": "Gateway Mass Properties Report (Quarterly)",
               "type": "Engineering Report",
-              "status": "Open - Concern",
+              "status": "Illustrative — Open Concern",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-006",
               "name": "Gateway-Orion Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-022",
               "name": "Gateway Concept of Operations (ConOps)",
               "type": "Operations Plan",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-023",
               "name": "Flight Operations Plan - Artemis IV (FOP-IV)",
               "type": "Operations Plan",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-014",
               "name": "I-HAB Preliminary Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-031",
               "name": "I-HAB Interface Verification Plan",
               "type": "Verification",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-032",
               "name": "ESPRIT Xenon Transfer Interface Analysis",
               "type": "Engineering Report",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-033",
               "name": "Canadarm3 Autonomous Operations Verification Plan",
               "type": "Verification",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "technical_evidence"
             }
           ],
@@ -9501,56 +9501,56 @@
               "id": "CD-021",
               "name": "PPE-HALO Pre-Launch Processing Plan",
               "type": "Operations Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-029",
               "name": "PPE-HALO Launch Campaign Plan",
               "type": "Launch Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-007",
               "name": "Gateway-HLS Starship Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "In Review",
+              "status": "Illustrative — In Review",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-023",
               "name": "Flight Operations Plan - Artemis IV (FOP-IV)",
               "type": "Operations Plan",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-009",
               "name": "Gateway-ESPRIT Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-010",
               "name": "Gateway-Canadarm3 Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "In Review",
+              "status": "Illustrative — In Review",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-033",
               "name": "Canadarm3 Autonomous Operations Verification Plan",
               "type": "Verification",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-034",
               "name": "UAE Airlock Safety Assessment",
               "type": "Safety",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "evidenceRole": "compliance_and_assurance"
             }
           ],
@@ -9602,7 +9602,7 @@
               "id": "CD-029",
               "name": "PPE-HALO Launch Campaign Plan",
               "type": "Launch Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             }
           ],
@@ -9655,21 +9655,21 @@
               "id": "CD-002",
               "name": "PPE System Requirements Specification (SRS)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-012",
               "name": "PPE Critical Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             },
             {
               "id": "CD-017",
               "name": "PPE Failure Modes and Effects Analysis (FMEA)",
               "type": "Reliability",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             }
           ],
@@ -9724,21 +9724,21 @@
               "id": "CD-003",
               "name": "HALO System Requirements Specification (SRS)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-006",
               "name": "Gateway-Orion Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-013",
               "name": "HALO Critical Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             }
           ],
@@ -9912,14 +9912,14 @@
               "id": "CD-020",
               "name": "PPE-HALO Environmental Test Plan",
               "type": "Test Plan",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-021",
               "name": "PPE-HALO Pre-Launch Processing Plan",
               "type": "Operations Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             }
           ],
@@ -9971,14 +9971,14 @@
               "id": "CD-020",
               "name": "PPE-HALO Environmental Test Plan",
               "type": "Test Plan",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "execution_support"
             },
             {
               "id": "CD-021",
               "name": "PPE-HALO Pre-Launch Processing Plan",
               "type": "Operations Plan",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "evidenceRole": "execution_support"
             }
           ],
@@ -10027,42 +10027,42 @@
               "id": "CD-015",
               "name": "Gateway Safety Requirements Document (SRD)",
               "type": "Safety",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "compliance_and_assurance"
             },
             {
               "id": "CD-025",
               "name": "Gateway Integrated Master Schedule (IMS)",
               "type": "Schedule",
-              "status": "Active",
+              "status": "Illustrative — Active",
               "evidenceRole": "schedule_authority"
             },
             {
               "id": "CD-026",
               "name": "Gateway Integrated Financial Plan (IFP)",
               "type": "Cost",
-              "status": "Active",
+              "status": "Illustrative — Active",
               "evidenceRole": "cost_basis_and_review"
             },
             {
               "id": "CD-001",
               "name": "Gateway Program Requirements Document (PRD)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-004",
               "name": "Gateway Interface Requirements Document (IRD)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-011",
               "name": "Gateway Mass Properties Report (Quarterly)",
               "type": "Engineering Report",
-              "status": "Open - Concern",
+              "status": "Illustrative — Open Concern",
               "evidenceRole": "technical_evidence"
             }
           ],
@@ -10114,21 +10114,21 @@
               "id": "CD-003",
               "name": "HALO System Requirements Specification (SRS)",
               "type": "Requirements",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-006",
               "name": "Gateway-Orion Interface Control Document (ICD)",
               "type": "ICD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "baseline_definition"
             },
             {
               "id": "CD-013",
               "name": "HALO Critical Design Review Package",
               "type": "Review Package",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "evidenceRole": "technical_evidence"
             }
           ],
@@ -10189,7 +10189,7 @@
               "name": "PPE Failure Modes and Effects Analysis (FMEA)",
               "type": "Reliability",
               "owner": "Maxar Technologies",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "2.5",
               "dueDate": "3/31/2023",
               "relatedWbs": "1.3",
@@ -10201,7 +10201,7 @@
               "name": "PPE-HALO Delta-V Budget and Propulsion Analysis",
               "type": "Engineering Report",
               "owner": "NASA JSC / Maxar",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "4.2",
               "dueDate": "6/30/2024",
               "relatedWbs": "1.3.3",
@@ -10213,7 +10213,7 @@
               "name": "PPE System Requirements Specification (SRS)",
               "type": "Requirements",
               "owner": "Maxar Technologies",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "4.1",
               "dueDate": "9/15/2022",
               "relatedWbs": "1.3",
@@ -10225,7 +10225,7 @@
               "name": "PPE Critical Design Review Package",
               "type": "Review Package",
               "owner": "Maxar Technologies",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "1",
               "dueDate": "9/15/2022",
               "relatedWbs": "1.3",
@@ -10278,7 +10278,7 @@
               "name": "HALO System Requirements Specification (SRS)",
               "type": "Requirements",
               "owner": "Northrop Grumman",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "3.8",
               "dueDate": "11/10/2022",
               "relatedWbs": "1.4",
@@ -10290,7 +10290,7 @@
               "name": "HALO Critical Design Review Package",
               "type": "Review Package",
               "owner": "Northrop Grumman",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "1",
               "dueDate": "11/10/2022",
               "relatedWbs": "1.4",
@@ -10302,7 +10302,7 @@
               "name": "HALO Preliminary Hazard Analysis (PHA)",
               "type": "Safety",
               "owner": "Northrop Grumman",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "3",
               "dueDate": "6/30/2023",
               "relatedWbs": "1.4",
@@ -10314,7 +10314,7 @@
               "name": "HALO Mass Reduction Engineering Review Report",
               "type": "Engineering Report",
               "owner": "Northrop Grumman / NASA",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "version": "1",
               "dueDate": "6/30/2025",
               "relatedWbs": "1.4",
@@ -10326,7 +10326,7 @@
               "name": "Gateway-Orion Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / Lockheed Martin",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "4",
               "dueDate": "9/30/2023",
               "relatedWbs": "1.4.7",
@@ -10338,7 +10338,7 @@
               "name": "HALO Failure Modes and Effects Analysis (FMEA)",
               "type": "Reliability",
               "owner": "Northrop Grumman",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "2.2",
               "dueDate": "9/30/2023",
               "relatedWbs": "1.4",
@@ -10386,7 +10386,7 @@
               "name": "UAE Airlock Safety Assessment",
               "type": "Safety",
               "owner": "MBRSC / Thales Alenia Space",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "version": "1.1",
               "dueDate": "9/30/2026",
               "relatedWbs": "1.7",
@@ -10437,7 +10437,7 @@
               "name": "I-HAB Preliminary Design Review Package",
               "type": "Review Package",
               "owner": "Thales Alenia Space / ESA",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "1",
               "dueDate": "12/31/2022",
               "relatedWbs": "1.5",
@@ -10449,7 +10449,7 @@
               "name": "I-HAB Interface Verification Plan",
               "type": "Verification",
               "owner": "ESA / NASA",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.7",
               "dueDate": "12/31/2026",
               "relatedWbs": "1.5.7",
@@ -10500,7 +10500,7 @@
               "name": "ESPRIT Xenon Transfer Interface Analysis",
               "type": "Engineering Report",
               "owner": "Thales Alenia Space / ESA",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.4",
               "dueDate": "12/31/2026",
               "relatedWbs": "1.6.3",
@@ -10547,7 +10547,7 @@
               "name": "Canadarm3 Autonomous Operations Verification Plan",
               "type": "Verification",
               "owner": "MDA Space / CSA",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.3",
               "dueDate": "6/30/2028",
               "relatedWbs": "1.8.5",
@@ -10595,7 +10595,7 @@
               "name": "PPE-HALO Launch Campaign Plan",
               "type": "Launch Plan",
               "owner": "Maxar / SpaceX / NASA",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.5",
               "dueDate": "9/30/2026",
               "relatedWbs": "1.10.1",
@@ -10650,7 +10650,7 @@
               "name": "Gateway Safety Requirements Document (SRD)",
               "type": "Safety",
               "owner": "NASA JSC Safety",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "2.1",
               "dueDate": "12/1/2021",
               "relatedWbs": "1.1.3",
@@ -10662,7 +10662,7 @@
               "name": "Gateway Program Environmental Impact Statement (EIS)",
               "type": "Environmental",
               "owner": "NASA",
-              "status": "Final",
+              "status": "Illustrative — Final",
               "version": "Final",
               "dueDate": "12/31/2021",
               "relatedWbs": "1.1.3",
@@ -10674,7 +10674,7 @@
               "name": "Gateway Integrated Master Schedule (IMS)",
               "type": "Schedule",
               "owner": "NASA JSC",
-              "status": "Active",
+              "status": "Illustrative — Active",
               "version": "45",
               "dueDate": "3/31/2025",
               "relatedWbs": "1.1.6",
@@ -10686,7 +10686,7 @@
               "name": "Gateway Integrated Financial Plan (IFP)",
               "type": "Cost",
               "owner": "NASA JSC",
-              "status": "Active",
+              "status": "Illustrative — Active",
               "version": "18",
               "dueDate": "3/31/2025",
               "relatedWbs": "1.1.1",
@@ -10698,7 +10698,7 @@
               "name": "International Partner Implementing Arrangements",
               "type": "Legal Agreement",
               "owner": "NASA HQ / State Dept",
-              "status": "Signed",
+              "status": "Illustrative — Signed",
               "version": "Final",
               "dueDate": "6/30/2021",
               "relatedWbs": "1.1.4",
@@ -10710,7 +10710,7 @@
               "name": "GAO Response Action Plan - Mass Risk (GAO-24-106878)",
               "type": "Corrective Action Plan",
               "owner": "NASA JSC",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "version": "1",
               "dueDate": "12/31/2024",
               "relatedWbs": "1.2.3",
@@ -10722,7 +10722,7 @@
               "name": "PPE-HALO Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / Maxar / Northrop",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "5.1",
               "dueDate": "3/15/2023",
               "relatedWbs": "1.2.2",
@@ -10734,7 +10734,7 @@
               "name": "Gateway Mass Properties Report (Quarterly)",
               "type": "Engineering Report",
               "owner": "NASA JSC SE&I",
-              "status": "Open - Concern",
+              "status": "Illustrative — Open Concern",
               "version": "8.3",
               "dueDate": "3/31/2025",
               "relatedWbs": "1.2.3",
@@ -10746,7 +10746,7 @@
               "name": "Gateway Program Requirements Document (PRD)",
               "type": "Requirements",
               "owner": "NASA JSC SE&I",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "3.2",
               "dueDate": "6/1/2022",
               "relatedWbs": "1.2.1",
@@ -10758,7 +10758,7 @@
               "name": "Gateway Interface Requirements Document (IRD)",
               "type": "Requirements",
               "owner": "NASA JSC SE&I",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "2.5",
               "dueDate": "6/30/2023",
               "relatedWbs": "1.2.2",
@@ -10770,7 +10770,7 @@
               "name": "Gateway-I-HAB Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / ESA",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "3.1",
               "dueDate": "6/30/2024",
               "relatedWbs": "1.2.2",
@@ -10782,7 +10782,7 @@
               "name": "Gateway-HLS Starship Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / SpaceX",
-              "status": "In Review",
+              "status": "Illustrative — In Review",
               "version": "2.2",
               "dueDate": "6/30/2025",
               "relatedWbs": "1.2.2",
@@ -10794,7 +10794,7 @@
               "name": "Gateway-Canadarm3 Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / CSA / MDA",
-              "status": "In Review",
+              "status": "Illustrative — In Review",
               "version": "1.8",
               "dueDate": "6/30/2025",
               "relatedWbs": "1.2.2",
@@ -10806,7 +10806,7 @@
               "name": "Gateway-ESPRIT Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / ESA",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "2.4",
               "dueDate": "9/30/2024",
               "relatedWbs": "1.2.2",
@@ -10818,7 +10818,7 @@
               "name": "PPE-HALO Environmental Test Plan",
               "type": "Test Plan",
               "owner": "Northrop Grumman",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "1.3",
               "dueDate": "6/30/2025",
               "relatedWbs": "1.9.2",
@@ -10830,7 +10830,7 @@
               "name": "PPE-HALO Pre-Launch Processing Plan",
               "type": "Operations Plan",
               "owner": "NASA KSC / SpaceX",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.8",
               "dueDate": "6/30/2026",
               "relatedWbs": "1.9.5",
@@ -10842,7 +10842,7 @@
               "name": "Gateway Data Management Plan",
               "type": "Data Management",
               "owner": "NASA JSC",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "2",
               "dueDate": "12/1/2022",
               "relatedWbs": "1.11.4",
@@ -10854,7 +10854,7 @@
               "name": "DSN Contact Time Allocation Agreement",
               "type": "Agreement",
               "owner": "NASA JPL / JSC",
-              "status": "In Review",
+              "status": "Illustrative — In Review",
               "version": "0.9",
               "dueDate": "9/30/2026",
               "relatedWbs": "1.11.2",
@@ -10866,7 +10866,7 @@
               "name": "Gateway Concept of Operations (ConOps)",
               "type": "Operations Plan",
               "owner": "NASA JSC MOD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "3.5",
               "dueDate": "12/31/2023",
               "relatedWbs": "1.12",
@@ -10878,7 +10878,7 @@
               "name": "Flight Operations Plan - Artemis IV (FOP-IV)",
               "type": "Operations Plan",
               "owner": "NASA JSC MOD",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "version": "1.2",
               "dueDate": "12/31/2027",
               "relatedWbs": "1.12.1",
@@ -10890,7 +10890,7 @@
               "name": "Gateway Crew Training Plan (CTP)",
               "type": "Training",
               "owner": "NASA JSC Crew Office",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "version": "1.4",
               "dueDate": "6/30/2026",
               "relatedWbs": "1.12.2",
@@ -10902,7 +10902,7 @@
               "name": "Gateway Emergency Procedures Handbook",
               "type": "Operations Plan",
               "owner": "NASA JSC MOD",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.6",
               "dueDate": "6/30/2027",
               "relatedWbs": "1.12.2",
@@ -10951,7 +10951,7 @@
               "name": "PPE Failure Modes and Effects Analysis (FMEA)",
               "type": "Reliability",
               "owner": "Maxar Technologies",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "2.5",
               "dueDate": "3/31/2023",
               "relatedWbs": "1.3",
@@ -10963,7 +10963,7 @@
               "name": "PPE-HALO Delta-V Budget and Propulsion Analysis",
               "type": "Engineering Report",
               "owner": "NASA JSC / Maxar",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "4.2",
               "dueDate": "6/30/2024",
               "relatedWbs": "1.3.3",
@@ -10975,7 +10975,7 @@
               "name": "PPE System Requirements Specification (SRS)",
               "type": "Requirements",
               "owner": "Maxar Technologies",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "4.1",
               "dueDate": "9/15/2022",
               "relatedWbs": "1.3",
@@ -10987,7 +10987,7 @@
               "name": "PPE Critical Design Review Package",
               "type": "Review Package",
               "owner": "Maxar Technologies",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "1",
               "dueDate": "9/15/2022",
               "relatedWbs": "1.3",
@@ -11029,7 +11029,7 @@
               "name": "HALO System Requirements Specification (SRS)",
               "type": "Requirements",
               "owner": "Northrop Grumman",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "3.8",
               "dueDate": "11/10/2022",
               "relatedWbs": "1.4",
@@ -11041,7 +11041,7 @@
               "name": "HALO Critical Design Review Package",
               "type": "Review Package",
               "owner": "Northrop Grumman",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "1",
               "dueDate": "11/10/2022",
               "relatedWbs": "1.4",
@@ -11053,7 +11053,7 @@
               "name": "HALO Preliminary Hazard Analysis (PHA)",
               "type": "Safety",
               "owner": "Northrop Grumman",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "3",
               "dueDate": "6/30/2023",
               "relatedWbs": "1.4",
@@ -11065,7 +11065,7 @@
               "name": "HALO Mass Reduction Engineering Review Report",
               "type": "Engineering Report",
               "owner": "Northrop Grumman / NASA",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "version": "1",
               "dueDate": "6/30/2025",
               "relatedWbs": "1.4",
@@ -11077,7 +11077,7 @@
               "name": "Gateway-Orion Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / Lockheed Martin",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "4",
               "dueDate": "9/30/2023",
               "relatedWbs": "1.4.7",
@@ -11089,7 +11089,7 @@
               "name": "HALO Failure Modes and Effects Analysis (FMEA)",
               "type": "Reliability",
               "owner": "Northrop Grumman",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "2.2",
               "dueDate": "9/30/2023",
               "relatedWbs": "1.4",
@@ -11131,7 +11131,7 @@
               "name": "I-HAB Preliminary Design Review Package",
               "type": "Review Package",
               "owner": "Thales Alenia Space / ESA",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "1",
               "dueDate": "12/31/2022",
               "relatedWbs": "1.5",
@@ -11143,7 +11143,7 @@
               "name": "I-HAB Interface Verification Plan",
               "type": "Verification",
               "owner": "ESA / NASA",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.7",
               "dueDate": "12/31/2026",
               "relatedWbs": "1.5.7",
@@ -11185,7 +11185,7 @@
               "name": "I-HAB Preliminary Design Review Package",
               "type": "Review Package",
               "owner": "Thales Alenia Space / ESA",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "1",
               "dueDate": "12/31/2022",
               "relatedWbs": "1.5",
@@ -11197,7 +11197,7 @@
               "name": "I-HAB Interface Verification Plan",
               "type": "Verification",
               "owner": "ESA / NASA",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.7",
               "dueDate": "12/31/2026",
               "relatedWbs": "1.5.7",
@@ -11239,7 +11239,7 @@
               "name": "UAE Airlock Safety Assessment",
               "type": "Safety",
               "owner": "MBRSC / Thales Alenia Space",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "version": "1.1",
               "dueDate": "9/30/2026",
               "relatedWbs": "1.7",
@@ -11281,7 +11281,7 @@
               "name": "Canadarm3 Autonomous Operations Verification Plan",
               "type": "Verification",
               "owner": "MDA Space / CSA",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.3",
               "dueDate": "6/30/2028",
               "relatedWbs": "1.8.5",

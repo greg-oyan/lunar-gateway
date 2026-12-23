@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-06-11T21:51:12.599Z",
+  "generatedAt": "2026-12-23T22:39:37.569Z",
   "rootId": "1.0",
   "defaultExpandedIds": [
     "1.0",
@@ -1806,19 +1806,19 @@
           ],
           "byStatus": [
             {
-              "label": "Active",
+              "label": "Illustrative — Active",
               "count": 2
             },
             {
-              "label": "Approved",
+              "label": "Illustrative — Baseline",
               "count": 1
             },
             {
-              "label": "Final",
+              "label": "Illustrative — Final",
               "count": 1
             },
             {
-              "label": "Signed",
+              "label": "Illustrative — Signed",
               "count": 1
             }
           ],
@@ -1828,7 +1828,7 @@
               "name": "Gateway Safety Requirements Document (SRD)",
               "type": "Safety",
               "owner": "NASA JSC Safety",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "2.1",
               "dueDate": "12/1/2021",
               "relatedWbs": "1.1.3",
@@ -1840,7 +1840,7 @@
               "name": "Gateway Program Environmental Impact Statement (EIS)",
               "type": "Environmental",
               "owner": "NASA",
-              "status": "Final",
+              "status": "Illustrative — Final",
               "version": "Final",
               "dueDate": "12/31/2021",
               "relatedWbs": "1.1.3",
@@ -1852,7 +1852,7 @@
               "name": "Gateway Integrated Master Schedule (IMS)",
               "type": "Schedule",
               "owner": "NASA JSC",
-              "status": "Active",
+              "status": "Illustrative — Active",
               "version": "45",
               "dueDate": "3/31/2025",
               "relatedWbs": "1.1.6",
@@ -1864,7 +1864,7 @@
               "name": "Gateway Integrated Financial Plan (IFP)",
               "type": "Cost",
               "owner": "NASA JSC",
-              "status": "Active",
+              "status": "Illustrative — Active",
               "version": "18",
               "dueDate": "3/31/2025",
               "relatedWbs": "1.1.1",
@@ -1876,7 +1876,7 @@
               "name": "International Partner Implementing Arrangements",
               "type": "Legal Agreement",
               "owner": "NASA HQ / State Dept",
-              "status": "Signed",
+              "status": "Illustrative — Signed",
               "version": "Final",
               "dueDate": "6/30/2021",
               "relatedWbs": "1.1.4",
@@ -1982,7 +1982,7 @@
           ]
         }
       },
-      "searchText": "1.1 program management nasa jsc program-level management functions including control, reporting, contracts, safety, and international coordination for the gateway program office (gpo) at jsc. this work area covers program management. in plain terms, program-level management functions including control, reporting, contracts, safety, and international coordination for the gateway program office (gpo) at jsc. it rolls up 7 lower-level wbs elements. this branch currently links to 2 active risks out of 2 total tracked risks. its linked schedule runs 2019-08-01 to 2027-04-30 across 10 tasks. the branch also carries 5 tracked documents that help define or control the work. lunar gateway program cancellation or major restructuring nasa hq open - strategic risk international partner budget instability nasa hq / state dept open gateway safety requirements document (srd) safety approved gateway program environmental impact statement (eis) environmental final gateway integrated master schedule (ims) schedule active gateway integrated financial plan (ifp) cost active international partner implementing arrangements legal agreement signed integrated baseline review - ppe contract (maxar) nasa jsc gateway environmental impact statement (nepa eis) nasa / nepa team system safety review panel phase 1 - through cdr nasa jsc safety independent cost estimate execution and pca development nasa jsc / aerospace corp integrated baseline review - halo contract (northrop) nasa jsc non-advocate review (nar) pre-pca aerospace corporation program commitment agreement baseline approval nasa jsc system safety review panel phase 2 - post cdr to launch nasa jsc safety annual program performance review fy2025 nasa jsc halo independent technical authority review nasa jsc safety baseline cost estimate bce the approved documented cost estimate against which program cost performance is measured; established at program commitment agreement (pca) milestone m-009 configuration control board ccb formal review body that governs changes to the program baseline; changes above threshold require ccb approval before implementation contract data requirements list cdrl list of data items required to be delivered under a contract; specifies format frequency and recipient for each deliverable; governs all technical document deliveries contracting officer technical representative cotr government representative designated to monitor technical performance on a contract and serve as technical liaison between the government and contractor cost performance index cpi evm metric equal to bcwp divided by acwp; cpi less than 1.0 indicates cost overrun; northrop grumman halo cpi below 1.0 per 2023 contractor charges (r-003) earned value management evm project management technique integrating scope schedule and cost using bcws bcwp and acwp; required for all gateway cost-reimbursable contracts above threshold gateway program office gpo nasa program office at johnson space center responsible for managing all elements of the lunar gateway program; led by program manager reporting to esd aa implementing arrangement ia bilateral agreement between nasa and a partner space agency defining contributions responsibilities and crew access rights for gateway; signed with esa jaxa csa mbrsc integrated baseline review ibr formal review verifying that contractor performance measurement baseline is realistic traceable and executable; ppe ibr at t-005; halo ibr at t-006 integrated master schedule ims comprehensive networked schedule integrating all program activities from all contracts and organizations; 165+ tasks; maintained in primavera p6; document cd-025 non-advocate review nar independent technical and cost review performed before a program commitment agreement; gateway nar performed by aerospace corporation (t-008) completing at m-008 program commitment agreement pca nasa internal document establishing approved scope cost and schedule baseline for a program; gateway pca baseline at m-009; approved by nasa esd associate administrator schedule performance index spi evm metric equal to bcwp divided by bcws; spi less than 1.0 indicates schedule slippage; monitored monthly per t-004 and cd-025"
+      "searchText": "1.1 program management nasa jsc program-level management functions including control, reporting, contracts, safety, and international coordination for the gateway program office (gpo) at jsc. this work area covers program management. in plain terms, program-level management functions including control, reporting, contracts, safety, and international coordination for the gateway program office (gpo) at jsc. it rolls up 7 lower-level wbs elements. this branch currently links to 2 active risks out of 2 total tracked risks. its linked schedule runs 2019-08-01 to 2027-04-30 across 10 tasks. the branch also carries 5 tracked documents that help define or control the work. lunar gateway program cancellation or major restructuring nasa hq open - strategic risk international partner budget instability nasa hq / state dept open gateway safety requirements document (srd) safety illustrative — baseline gateway program environmental impact statement (eis) environmental illustrative — final gateway integrated master schedule (ims) schedule illustrative — active gateway integrated financial plan (ifp) cost illustrative — active international partner implementing arrangements legal agreement illustrative — signed integrated baseline review - ppe contract (maxar) nasa jsc gateway environmental impact statement (nepa eis) nasa / nepa team system safety review panel phase 1 - through cdr nasa jsc safety independent cost estimate execution and pca development nasa jsc / aerospace corp integrated baseline review - halo contract (northrop) nasa jsc non-advocate review (nar) pre-pca aerospace corporation program commitment agreement baseline approval nasa jsc system safety review panel phase 2 - post cdr to launch nasa jsc safety annual program performance review fy2025 nasa jsc halo independent technical authority review nasa jsc safety baseline cost estimate bce the approved documented cost estimate against which program cost performance is measured; established at program commitment agreement (pca) milestone m-009 configuration control board ccb formal review body that governs changes to the program baseline; changes above threshold require ccb approval before implementation contract data requirements list cdrl list of data items required to be delivered under a contract; specifies format frequency and recipient for each deliverable; governs all technical document deliveries contracting officer technical representative cotr government representative designated to monitor technical performance on a contract and serve as technical liaison between the government and contractor cost performance index cpi evm metric equal to bcwp divided by acwp; cpi less than 1.0 indicates cost overrun; northrop grumman halo cpi below 1.0 per 2023 contractor charges (r-003) earned value management evm project management technique integrating scope schedule and cost using bcws bcwp and acwp; required for all gateway cost-reimbursable contracts above threshold gateway program office gpo nasa program office at johnson space center responsible for managing all elements of the lunar gateway program; led by program manager reporting to esd aa implementing arrangement ia bilateral agreement between nasa and a partner space agency defining contributions responsibilities and crew access rights for gateway; signed with esa jaxa csa mbrsc integrated baseline review ibr formal review verifying that contractor performance measurement baseline is realistic traceable and executable; ppe ibr at t-005; halo ibr at t-006 integrated master schedule ims comprehensive networked schedule integrating all program activities from all contracts and organizations; 165+ tasks; maintained in primavera p6; document cd-025 non-advocate review nar independent technical and cost review performed before a program commitment agreement; gateway nar performed by aerospace corporation (t-008) completing at m-008 program commitment agreement pca nasa internal document establishing approved scope cost and schedule baseline for a program; gateway pca baseline at m-009; approved by nasa esd associate administrator schedule performance index spi evm metric equal to bcwp divided by bcws; spi less than 1.0 indicates schedule slippage; monitored monthly per t-004 and cd-025"
     },
     {
       "id": "1.1.1",
@@ -2247,7 +2247,7 @@
           ],
           "byStatus": [
             {
-              "label": "Active",
+              "label": "Illustrative — Active",
               "count": 1
             }
           ],
@@ -2257,7 +2257,7 @@
               "name": "Gateway Integrated Financial Plan (IFP)",
               "type": "Cost",
               "owner": "NASA JSC",
-              "status": "Active",
+              "status": "Illustrative — Active",
               "version": "18",
               "dueDate": "3/31/2025",
               "relatedWbs": "1.1.1",
@@ -2279,7 +2279,7 @@
           ]
         }
       },
-      "searchText": "1.1.1 program control and reporting nasa jsc earned value management (evm), program-level cost and schedule reporting, integrated baseline reviews (ibr), and program performance metrics. this work area covers program control and reporting. in plain terms, earned value management (evm), program-level cost and schedule reporting, integrated baseline reviews (ibr), and program performance metrics. it does not break down into smaller wbs elements in this dataset. there are no linked risks in the current register for this branch. its linked schedule runs 2021-10-01 to 2025-12-31 across 4 tasks. the branch also carries 1 tracked documents that help define or control the work. gateway integrated financial plan (ifp) cost active independent cost estimate execution and pca development nasa jsc / aerospace corp non-advocate review (nar) pre-pca aerospace corporation program commitment agreement baseline approval nasa jsc annual program performance review fy2025 nasa jsc non-advocate review nar independent technical and cost review performed before a program commitment agreement; gateway nar performed by aerospace corporation (t-008) completing at m-008"
+      "searchText": "1.1.1 program control and reporting nasa jsc earned value management (evm), program-level cost and schedule reporting, integrated baseline reviews (ibr), and program performance metrics. this work area covers program control and reporting. in plain terms, earned value management (evm), program-level cost and schedule reporting, integrated baseline reviews (ibr), and program performance metrics. it does not break down into smaller wbs elements in this dataset. there are no linked risks in the current register for this branch. its linked schedule runs 2021-10-01 to 2025-12-31 across 4 tasks. the branch also carries 1 tracked documents that help define or control the work. gateway integrated financial plan (ifp) cost illustrative — active independent cost estimate execution and pca development nasa jsc / aerospace corp non-advocate review (nar) pre-pca aerospace corporation program commitment agreement baseline approval nasa jsc annual program performance review fy2025 nasa jsc non-advocate review nar independent technical and cost review performed before a program commitment agreement; gateway nar performed by aerospace corporation (t-008) completing at m-008"
     },
     {
       "id": "1.1.2",
@@ -2778,11 +2778,11 @@
           ],
           "byStatus": [
             {
-              "label": "Approved",
+              "label": "Illustrative — Baseline",
               "count": 1
             },
             {
-              "label": "Final",
+              "label": "Illustrative — Final",
               "count": 1
             }
           ],
@@ -2792,7 +2792,7 @@
               "name": "Gateway Safety Requirements Document (SRD)",
               "type": "Safety",
               "owner": "NASA JSC Safety",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "2.1",
               "dueDate": "12/1/2021",
               "relatedWbs": "1.1.3",
@@ -2804,7 +2804,7 @@
               "name": "Gateway Program Environmental Impact Statement (EIS)",
               "type": "Environmental",
               "owner": "NASA",
-              "status": "Final",
+              "status": "Illustrative — Final",
               "version": "Final",
               "dueDate": "12/31/2021",
               "relatedWbs": "1.1.3",
@@ -2818,7 +2818,7 @@
           "items": []
         }
       },
-      "searchText": "1.1.3 safety and mission assurance nasa jsc independent safety reviews, hazard analysis, reliability and quality assurance oversight, human rating compliance (npr 8705.2c), and nuclear safety (if applicable). this work area covers safety and mission assurance. in plain terms, independent safety reviews, hazard analysis, reliability and quality assurance oversight, human rating compliance (npr 8705.2c), and nuclear safety (if applicable). it does not break down into smaller wbs elements in this dataset. there are no linked risks in the current register for this branch. its linked schedule runs 2020-01-01 to 2027-04-30 across 4 tasks. the branch also carries 2 tracked documents that help define or control the work. gateway safety requirements document (srd) safety approved gateway program environmental impact statement (eis) environmental final gateway environmental impact statement (nepa eis) nasa / nepa team system safety review panel phase 1 - through cdr nasa jsc safety system safety review panel phase 2 - post cdr to launch nasa jsc safety halo independent technical authority review nasa jsc safety"
+      "searchText": "1.1.3 safety and mission assurance nasa jsc independent safety reviews, hazard analysis, reliability and quality assurance oversight, human rating compliance (npr 8705.2c), and nuclear safety (if applicable). this work area covers safety and mission assurance. in plain terms, independent safety reviews, hazard analysis, reliability and quality assurance oversight, human rating compliance (npr 8705.2c), and nuclear safety (if applicable). it does not break down into smaller wbs elements in this dataset. there are no linked risks in the current register for this branch. its linked schedule runs 2020-01-01 to 2027-04-30 across 4 tasks. the branch also carries 2 tracked documents that help define or control the work. gateway safety requirements document (srd) safety illustrative — baseline gateway program environmental impact statement (eis) environmental illustrative — final gateway environmental impact statement (nepa eis) nasa / nepa team system safety review panel phase 1 - through cdr nasa jsc safety system safety review panel phase 2 - post cdr to launch nasa jsc safety halo independent technical authority review nasa jsc safety"
     },
     {
       "id": "1.1.4",
@@ -3040,7 +3040,7 @@
           ],
           "byStatus": [
             {
-              "label": "Signed",
+              "label": "Illustrative — Signed",
               "count": 1
             }
           ],
@@ -3050,7 +3050,7 @@
               "name": "International Partner Implementing Arrangements",
               "type": "Legal Agreement",
               "owner": "NASA HQ / State Dept",
-              "status": "Signed",
+              "status": "Illustrative — Signed",
               "version": "Final",
               "dueDate": "6/30/2021",
               "relatedWbs": "1.1.4",
@@ -3072,7 +3072,7 @@
           ]
         }
       },
-      "searchText": "1.1.4 international partner coordination nasa jsc formal coordination with esa, jaxa, csa, and mbrsc via joint coordination boards, implementing arrangements, and semiannual partner reviews. this work area covers international partner coordination. in plain terms, formal coordination with esa, jaxa, csa, and mbrsc via joint coordination boards, implementing arrangements, and semiannual partner reviews. it does not break down into smaller wbs elements in this dataset. this branch currently links to 1 active risks out of 1 total tracked risks. no schedule tasks are linked to this branch in the current master schedule extract. the branch also carries 1 tracked documents that help define or control the work. international partner budget instability nasa hq / state dept open international partner implementing arrangements legal agreement signed implementing arrangement ia bilateral agreement between nasa and a partner space agency defining contributions responsibilities and crew access rights for gateway; signed with esa jaxa csa mbrsc"
+      "searchText": "1.1.4 international partner coordination nasa jsc formal coordination with esa, jaxa, csa, and mbrsc via joint coordination boards, implementing arrangements, and semiannual partner reviews. this work area covers international partner coordination. in plain terms, formal coordination with esa, jaxa, csa, and mbrsc via joint coordination boards, implementing arrangements, and semiannual partner reviews. it does not break down into smaller wbs elements in this dataset. this branch currently links to 1 active risks out of 1 total tracked risks. no schedule tasks are linked to this branch in the current master schedule extract. the branch also carries 1 tracked documents that help define or control the work. international partner budget instability nasa hq / state dept open international partner implementing arrangements legal agreement illustrative — signed implementing arrangement ia bilateral agreement between nasa and a partner space agency defining contributions responsibilities and crew access rights for gateway; signed with esa jaxa csa mbrsc"
     },
     {
       "id": "1.1.5",
@@ -3479,7 +3479,7 @@
           ],
           "byStatus": [
             {
-              "label": "Active",
+              "label": "Illustrative — Active",
               "count": 1
             }
           ],
@@ -3489,7 +3489,7 @@
               "name": "Gateway Integrated Master Schedule (IMS)",
               "type": "Schedule",
               "owner": "NASA JSC",
-              "status": "Active",
+              "status": "Illustrative — Active",
               "version": "45",
               "dueDate": "3/31/2025",
               "relatedWbs": "1.1.6",
@@ -3539,7 +3539,7 @@
           ]
         }
       },
-      "searchText": "1.1.6 schedule and earned value management nasa jsc integrated master schedule (ims) maintenance in primavera p6, critical path analysis, schedule risk assessments, and monthly evm data analysis. this work area covers schedule and earned value management. in plain terms, integrated master schedule (ims) maintenance in primavera p6, critical path analysis, schedule risk assessments, and monthly evm data analysis. it does not break down into smaller wbs elements in this dataset. there are no linked risks in the current register for this branch. no schedule tasks are linked to this branch in the current master schedule extract. the branch also carries 1 tracked documents that help define or control the work. gateway integrated master schedule (ims) schedule active baseline cost estimate bce the approved documented cost estimate against which program cost performance is measured; established at program commitment agreement (pca) milestone m-009 cost performance index cpi evm metric equal to bcwp divided by acwp; cpi less than 1.0 indicates cost overrun; northrop grumman halo cpi below 1.0 per 2023 contractor charges (r-003) earned value management evm project management technique integrating scope schedule and cost using bcws bcwp and acwp; required for all gateway cost-reimbursable contracts above threshold integrated master schedule ims comprehensive networked schedule integrating all program activities from all contracts and organizations; 165+ tasks; maintained in primavera p6; document cd-025 schedule performance index spi evm metric equal to bcwp divided by bcws; spi less than 1.0 indicates schedule slippage; monitored monthly per t-004 and cd-025"
+      "searchText": "1.1.6 schedule and earned value management nasa jsc integrated master schedule (ims) maintenance in primavera p6, critical path analysis, schedule risk assessments, and monthly evm data analysis. this work area covers schedule and earned value management. in plain terms, integrated master schedule (ims) maintenance in primavera p6, critical path analysis, schedule risk assessments, and monthly evm data analysis. it does not break down into smaller wbs elements in this dataset. there are no linked risks in the current register for this branch. no schedule tasks are linked to this branch in the current master schedule extract. the branch also carries 1 tracked documents that help define or control the work. gateway integrated master schedule (ims) schedule illustrative — active baseline cost estimate bce the approved documented cost estimate against which program cost performance is measured; established at program commitment agreement (pca) milestone m-009 cost performance index cpi evm metric equal to bcwp divided by acwp; cpi less than 1.0 indicates cost overrun; northrop grumman halo cpi below 1.0 per 2023 contractor charges (r-003) earned value management evm project management technique integrating scope schedule and cost using bcws bcwp and acwp; required for all gateway cost-reimbursable contracts above threshold integrated master schedule ims comprehensive networked schedule integrating all program activities from all contracts and organizations; 165+ tasks; maintained in primavera p6; document cd-025 schedule performance index spi evm metric equal to bcwp divided by bcws; spi less than 1.0 indicates schedule slippage; monitored monthly per t-004 and cd-025"
     },
     {
       "id": "1.1.7",
@@ -4310,19 +4310,19 @@
           ],
           "byStatus": [
             {
-              "label": "Approved",
+              "label": "Illustrative — Baseline",
               "count": 5
             },
             {
-              "label": "In Review",
+              "label": "Illustrative — In Review",
               "count": 2
             },
             {
-              "label": "In Work",
+              "label": "Illustrative — In Work",
               "count": 1
             },
             {
-              "label": "Open - Concern",
+              "label": "Illustrative — Open Concern",
               "count": 1
             }
           ],
@@ -4332,7 +4332,7 @@
               "name": "GAO Response Action Plan - Mass Risk (GAO-24-106878)",
               "type": "Corrective Action Plan",
               "owner": "NASA JSC",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "version": "1",
               "dueDate": "12/31/2024",
               "relatedWbs": "1.2.3",
@@ -4344,7 +4344,7 @@
               "name": "PPE-HALO Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / Maxar / Northrop",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "5.1",
               "dueDate": "3/15/2023",
               "relatedWbs": "1.2.2",
@@ -4356,7 +4356,7 @@
               "name": "Gateway Mass Properties Report (Quarterly)",
               "type": "Engineering Report",
               "owner": "NASA JSC SE&I",
-              "status": "Open - Concern",
+              "status": "Illustrative — Open Concern",
               "version": "8.3",
               "dueDate": "3/31/2025",
               "relatedWbs": "1.2.3",
@@ -4368,7 +4368,7 @@
               "name": "Gateway Program Requirements Document (PRD)",
               "type": "Requirements",
               "owner": "NASA JSC SE&I",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "3.2",
               "dueDate": "6/1/2022",
               "relatedWbs": "1.2.1",
@@ -4380,7 +4380,7 @@
               "name": "Gateway Interface Requirements Document (IRD)",
               "type": "Requirements",
               "owner": "NASA JSC SE&I",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "2.5",
               "dueDate": "6/30/2023",
               "relatedWbs": "1.2.2",
@@ -4392,7 +4392,7 @@
               "name": "Gateway-I-HAB Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / ESA",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "3.1",
               "dueDate": "6/30/2024",
               "relatedWbs": "1.2.2",
@@ -4404,7 +4404,7 @@
               "name": "Gateway-HLS Starship Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / SpaceX",
-              "status": "In Review",
+              "status": "Illustrative — In Review",
               "version": "2.2",
               "dueDate": "6/30/2025",
               "relatedWbs": "1.2.2",
@@ -4416,7 +4416,7 @@
               "name": "Gateway-Canadarm3 Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / CSA / MDA",
-              "status": "In Review",
+              "status": "Illustrative — In Review",
               "version": "1.8",
               "dueDate": "6/30/2025",
               "relatedWbs": "1.2.2",
@@ -4428,7 +4428,7 @@
               "name": "Gateway-ESPRIT Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / ESA",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "2.4",
               "dueDate": "9/30/2024",
               "relatedWbs": "1.2.2",
@@ -4562,7 +4562,7 @@
           ]
         }
       },
-      "searchText": "1.2 systems engineering and integration nasa jsc end-to-end systems engineering covering requirements, interfaces, mass, analysis, risk, human factors, technology maturation, and verification and validation planning. this work area covers systems engineering and integration. in plain terms, end-to-end systems engineering covering requirements, interfaces, mass, analysis, risk, human factors, technology maturation, and verification and validation planning. it rolls up 8 lower-level wbs elements. this branch currently links to 1 active risks out of 1 total tracked risks. its linked schedule runs 2018-01-01 to 2028-02-28 across 16 tasks. the branch also carries 9 tracked documents that help define or control the work. ppe-halo combined stack mass exceedance nasa jsc systems engineering open - active mitigation gao response action plan - mass risk (gao-24-106878) corrective action plan in work ppe-halo interface control document (icd) icd approved gateway mass properties report (quarterly) engineering report open - concern gateway program requirements document (prd) requirements approved gateway interface requirements document (ird) requirements approved gateway-i-hab interface control document (icd) icd approved gateway-hls starship interface control document (icd) icd in review gateway-canadarm3 interface control document (icd) icd in review gateway-esprit interface control document (icd) icd approved gateway architecture studies and concept development nasa jsc technology maturation plan and trl advancement nasa jsc / aes gateway system requirements review (srr) nasa jsc gateway system definition review (sdr) nasa jsc interface control document set phase 1 - ppe and halo nasa jsc human factors and habitability assessment nasa jsc hrp interface control document set phase 2 - partner modules nasa jsc mass properties baseline report establishment nasa jsc verification and validation plan baseline nasa jsc mass properties quarterly status reports fy2023 nasa jsc gateway-hls interface control document revision nasa jsc / spacex mass properties quarterly status reports fy2024 nasa jsc ppe controllability analysis for starship hls docking maxar technologies / nasa jsc mass reduction tiger team - gao-24-106878 response nasa jsc / maxar / northrop systems engineering support to integration assembly and test nasa jsc nrho insertion and orbit verification gsfc fdf / maxar center of gravity cg the point at which a bodys total weight is concentrated; critical for ppe attitude control authority calculations especially when starship hls is docked (r-002) critical design review cdr formal review at which design is sufficiently mature to proceed to fabrication; ppe cdr at m-010; halo cdr at m-011; i-hab cdr at m-016 current best estimate cbe current mass or cost estimate reflecting latest design information before margins are applied; contrasted with predicted mass or cost at completion delta-v dv change in velocity; measure of propulsive effort for orbital maneuvers in meters per second; nrho station-keeping requires ~10 m/s per year per t-038 analysis design reference mission drm specific mission scenario used as basis for system design requirements; gateway drm encompasses nrho operations artemis crewed missions and visiting vehicle support failure mode and effects analysis fmea systematic analysis identifying potential failure modes their causes and effects on system performance; ppe fmea is cd-017; halo fmea is cd-018 government accountability office gao independent congressional watchdog; issued gao-24-106878 (july 2024) identifying ppe-halo mass risk (r-001) and schedule concerns; drove t-009 and t-015 human landing system hls lunar lander vehicle; spacex starship selected as nasa hls; docks at gateway for crew transfer to lunar surface; 18x mass ratio to ppe design value identified in r-002 human rating hr process of certifying a spacecraft or system as safe for human occupancy; gateway elements must comply with npr 8705.2c and nasa-std-3001; drives t-022 and t-023 interface control document icd technical document defining interface between two systems; governs mechanical electrical thermal and data interfaces; gateway ird and all element icds tracked in cd-004 through cd-010 near-rectilinear halo orbit nrho highly elliptical lunar orbit; perilune ~3366 km altitude; apolune ~71100 km; period 6.56 days; near-stable requiring only ~10 m/s per year stationkeeping preliminary design review pdr formal review establishing design is mature enough to proceed to detailed design; ppe pdr at t-028; halo pdr at t-048; i-hab pdr at m-012 probabilistic risk assessment pra quantitative risk analysis using fault trees and event trees to estimate probability and consequence of undesired outcomes; drives wbs 1.2.5 reliability work requirements traceability matrix rtm document mapping system requirements to test procedures and verification evidence; maintained in doors per cd-001; updated at each program review system requirements review srr first formal program technical review verifying system-level requirements are complete consistent and testable; gateway srr at m-002 per t-011 technology readiness level trl nasa 9-level scale for technology maturity; trl 6 required at cdr; trl 9 proven in operational environment; canadarm3 ai autonomy (r-011) must reach trl 6 at cdr verification and validation plan v&v plan document defining how all system requirements will be verified via test analysis inspection or demonstration; gateway v&v plan is cd-021 updated version"
+      "searchText": "1.2 systems engineering and integration nasa jsc end-to-end systems engineering covering requirements, interfaces, mass, analysis, risk, human factors, technology maturation, and verification and validation planning. this work area covers systems engineering and integration. in plain terms, end-to-end systems engineering covering requirements, interfaces, mass, analysis, risk, human factors, technology maturation, and verification and validation planning. it rolls up 8 lower-level wbs elements. this branch currently links to 1 active risks out of 1 total tracked risks. its linked schedule runs 2018-01-01 to 2028-02-28 across 16 tasks. the branch also carries 9 tracked documents that help define or control the work. ppe-halo combined stack mass exceedance nasa jsc systems engineering open - active mitigation gao response action plan - mass risk (gao-24-106878) corrective action plan illustrative — in work ppe-halo interface control document (icd) icd illustrative — baseline gateway mass properties report (quarterly) engineering report illustrative — open concern gateway program requirements document (prd) requirements illustrative — baseline gateway interface requirements document (ird) requirements illustrative — baseline gateway-i-hab interface control document (icd) icd illustrative — baseline gateway-hls starship interface control document (icd) icd illustrative — in review gateway-canadarm3 interface control document (icd) icd illustrative — in review gateway-esprit interface control document (icd) icd illustrative — baseline gateway architecture studies and concept development nasa jsc technology maturation plan and trl advancement nasa jsc / aes gateway system requirements review (srr) nasa jsc gateway system definition review (sdr) nasa jsc interface control document set phase 1 - ppe and halo nasa jsc human factors and habitability assessment nasa jsc hrp interface control document set phase 2 - partner modules nasa jsc mass properties baseline report establishment nasa jsc verification and validation plan baseline nasa jsc mass properties quarterly status reports fy2023 nasa jsc gateway-hls interface control document revision nasa jsc / spacex mass properties quarterly status reports fy2024 nasa jsc ppe controllability analysis for starship hls docking maxar technologies / nasa jsc mass reduction tiger team - gao-24-106878 response nasa jsc / maxar / northrop systems engineering support to integration assembly and test nasa jsc nrho insertion and orbit verification gsfc fdf / maxar center of gravity cg the point at which a bodys total weight is concentrated; critical for ppe attitude control authority calculations especially when starship hls is docked (r-002) critical design review cdr formal review at which design is sufficiently mature to proceed to fabrication; ppe cdr at m-010; halo cdr at m-011; i-hab cdr at m-016 current best estimate cbe current mass or cost estimate reflecting latest design information before margins are applied; contrasted with predicted mass or cost at completion delta-v dv change in velocity; measure of propulsive effort for orbital maneuvers in meters per second; nrho station-keeping requires ~10 m/s per year per t-038 analysis design reference mission drm specific mission scenario used as basis for system design requirements; gateway drm encompasses nrho operations artemis crewed missions and visiting vehicle support failure mode and effects analysis fmea systematic analysis identifying potential failure modes their causes and effects on system performance; ppe fmea is cd-017; halo fmea is cd-018 government accountability office gao independent congressional watchdog; issued gao-24-106878 (july 2024) identifying ppe-halo mass risk (r-001) and schedule concerns; drove t-009 and t-015 human landing system hls lunar lander vehicle; spacex starship selected as nasa hls; docks at gateway for crew transfer to lunar surface; 18x mass ratio to ppe design value identified in r-002 human rating hr process of certifying a spacecraft or system as safe for human occupancy; gateway elements must comply with npr 8705.2c and nasa-std-3001; drives t-022 and t-023 interface control document icd technical document defining interface between two systems; governs mechanical electrical thermal and data interfaces; gateway ird and all element icds tracked in cd-004 through cd-010 near-rectilinear halo orbit nrho highly elliptical lunar orbit; perilune ~3366 km altitude; apolune ~71100 km; period 6.56 days; near-stable requiring only ~10 m/s per year stationkeeping preliminary design review pdr formal review establishing design is mature enough to proceed to detailed design; ppe pdr at t-028; halo pdr at t-048; i-hab pdr at m-012 probabilistic risk assessment pra quantitative risk analysis using fault trees and event trees to estimate probability and consequence of undesired outcomes; drives wbs 1.2.5 reliability work requirements traceability matrix rtm document mapping system requirements to test procedures and verification evidence; maintained in doors per cd-001; updated at each program review system requirements review srr first formal program technical review verifying system-level requirements are complete consistent and testable; gateway srr at m-002 per t-011 technology readiness level trl nasa 9-level scale for technology maturity; trl 6 required at cdr; trl 9 proven in operational environment; canadarm3 ai autonomy (r-011) must reach trl 6 at cdr verification and validation plan v&v plan document defining how all system requirements will be verified via test analysis inspection or demonstration; gateway v&v plan is cd-021 updated version"
     },
     {
       "id": "1.2.1",
@@ -4801,7 +4801,7 @@
           ],
           "byStatus": [
             {
-              "label": "Approved",
+              "label": "Illustrative — Baseline",
               "count": 1
             }
           ],
@@ -4811,7 +4811,7 @@
               "name": "Gateway Program Requirements Document (PRD)",
               "type": "Requirements",
               "owner": "NASA JSC SE&I",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "3.2",
               "dueDate": "6/1/2022",
               "relatedWbs": "1.2.1",
@@ -4854,7 +4854,7 @@
           ]
         }
       },
-      "searchText": "1.2.1 requirements management nasa jsc gateway system-level and derived requirements development, allocation, verification planning, and maintenance of the requirements traceability matrix (rtm). this work area covers requirements management. in plain terms, gateway system-level and derived requirements development, allocation, verification planning, and maintenance of the requirements traceability matrix (rtm). it does not break down into smaller wbs elements in this dataset. there are no linked risks in the current register for this branch. its linked schedule runs 2019-03-01 to 2027-04-30 across 3 tasks. the branch also carries 1 tracked documents that help define or control the work. gateway program requirements document (prd) requirements approved gateway system requirements review (srr) nasa jsc gateway system definition review (sdr) nasa jsc systems engineering support to integration assembly and test nasa jsc critical design review cdr formal review at which design is sufficiently mature to proceed to fabrication; ppe cdr at m-010; halo cdr at m-011; i-hab cdr at m-016 preliminary design review pdr formal review establishing design is mature enough to proceed to detailed design; ppe pdr at t-028; halo pdr at t-048; i-hab pdr at m-012 requirements traceability matrix rtm document mapping system requirements to test procedures and verification evidence; maintained in doors per cd-001; updated at each program review system requirements review srr first formal program technical review verifying system-level requirements are complete consistent and testable; gateway srr at m-002 per t-011"
+      "searchText": "1.2.1 requirements management nasa jsc gateway system-level and derived requirements development, allocation, verification planning, and maintenance of the requirements traceability matrix (rtm). this work area covers requirements management. in plain terms, gateway system-level and derived requirements development, allocation, verification planning, and maintenance of the requirements traceability matrix (rtm). it does not break down into smaller wbs elements in this dataset. there are no linked risks in the current register for this branch. its linked schedule runs 2019-03-01 to 2027-04-30 across 3 tasks. the branch also carries 1 tracked documents that help define or control the work. gateway program requirements document (prd) requirements illustrative — baseline gateway system requirements review (srr) nasa jsc gateway system definition review (sdr) nasa jsc systems engineering support to integration assembly and test nasa jsc critical design review cdr formal review at which design is sufficiently mature to proceed to fabrication; ppe cdr at m-010; halo cdr at m-011; i-hab cdr at m-016 preliminary design review pdr formal review establishing design is mature enough to proceed to detailed design; ppe pdr at t-028; halo pdr at t-048; i-hab pdr at m-012 requirements traceability matrix rtm document mapping system requirements to test procedures and verification evidence; maintained in doors per cd-001; updated at each program review system requirements review srr first formal program technical review verifying system-level requirements are complete consistent and testable; gateway srr at m-002 per t-011"
     },
     {
       "id": "1.2.2",
@@ -5080,11 +5080,11 @@
           ],
           "byStatus": [
             {
-              "label": "Approved",
+              "label": "Illustrative — Baseline",
               "count": 4
             },
             {
-              "label": "In Review",
+              "label": "Illustrative — In Review",
               "count": 2
             }
           ],
@@ -5094,7 +5094,7 @@
               "name": "PPE-HALO Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / Maxar / Northrop",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "5.1",
               "dueDate": "3/15/2023",
               "relatedWbs": "1.2.2",
@@ -5106,7 +5106,7 @@
               "name": "Gateway Interface Requirements Document (IRD)",
               "type": "Requirements",
               "owner": "NASA JSC SE&I",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "2.5",
               "dueDate": "6/30/2023",
               "relatedWbs": "1.2.2",
@@ -5118,7 +5118,7 @@
               "name": "Gateway-I-HAB Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / ESA",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "3.1",
               "dueDate": "6/30/2024",
               "relatedWbs": "1.2.2",
@@ -5130,7 +5130,7 @@
               "name": "Gateway-HLS Starship Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / SpaceX",
-              "status": "In Review",
+              "status": "Illustrative — In Review",
               "version": "2.2",
               "dueDate": "6/30/2025",
               "relatedWbs": "1.2.2",
@@ -5142,7 +5142,7 @@
               "name": "Gateway-Canadarm3 Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / CSA / MDA",
-              "status": "In Review",
+              "status": "Illustrative — In Review",
               "version": "1.8",
               "dueDate": "6/30/2025",
               "relatedWbs": "1.2.2",
@@ -5154,7 +5154,7 @@
               "name": "Gateway-ESPRIT Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / ESA",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "2.4",
               "dueDate": "9/30/2024",
               "relatedWbs": "1.2.2",
@@ -5176,7 +5176,7 @@
           ]
         }
       },
-      "searchText": "1.2.2 interface control nasa jsc interface control documents (icds) between all gateway elements, visiting vehicles, and partner modules; includes mechanical, electrical, thermal, and data interfaces. this work area covers interface control. in plain terms, interface control documents (icds) between all gateway elements, visiting vehicles, and partner modules; includes mechanical, electrical, thermal, and data interfaces. it does not break down into smaller wbs elements in this dataset. there are no linked risks in the current register for this branch. its linked schedule runs 2020-01-01 to 2025-06-30 across 3 tasks. the branch also carries 6 tracked documents that help define or control the work. ppe-halo interface control document (icd) icd approved gateway interface requirements document (ird) requirements approved gateway-i-hab interface control document (icd) icd approved gateway-hls starship interface control document (icd) icd in review gateway-canadarm3 interface control document (icd) icd in review gateway-esprit interface control document (icd) icd approved interface control document set phase 1 - ppe and halo nasa jsc interface control document set phase 2 - partner modules nasa jsc gateway-hls interface control document revision nasa jsc / spacex interface control document icd technical document defining interface between two systems; governs mechanical electrical thermal and data interfaces; gateway ird and all element icds tracked in cd-004 through cd-010"
+      "searchText": "1.2.2 interface control nasa jsc interface control documents (icds) between all gateway elements, visiting vehicles, and partner modules; includes mechanical, electrical, thermal, and data interfaces. this work area covers interface control. in plain terms, interface control documents (icds) between all gateway elements, visiting vehicles, and partner modules; includes mechanical, electrical, thermal, and data interfaces. it does not break down into smaller wbs elements in this dataset. there are no linked risks in the current register for this branch. its linked schedule runs 2020-01-01 to 2025-06-30 across 3 tasks. the branch also carries 6 tracked documents that help define or control the work. ppe-halo interface control document (icd) icd illustrative — baseline gateway interface requirements document (ird) requirements illustrative — baseline gateway-i-hab interface control document (icd) icd illustrative — baseline gateway-hls starship interface control document (icd) icd illustrative — in review gateway-canadarm3 interface control document (icd) icd illustrative — in review gateway-esprit interface control document (icd) icd illustrative — baseline interface control document set phase 1 - ppe and halo nasa jsc interface control document set phase 2 - partner modules nasa jsc gateway-hls interface control document revision nasa jsc / spacex interface control document icd technical document defining interface between two systems; governs mechanical electrical thermal and data interfaces; gateway ird and all element icds tracked in cd-004 through cd-010"
     },
     {
       "id": "1.2.3",
@@ -5450,11 +5450,11 @@
           ],
           "byStatus": [
             {
-              "label": "In Work",
+              "label": "Illustrative — In Work",
               "count": 1
             },
             {
-              "label": "Open - Concern",
+              "label": "Illustrative — Open Concern",
               "count": 1
             }
           ],
@@ -5464,7 +5464,7 @@
               "name": "GAO Response Action Plan - Mass Risk (GAO-24-106878)",
               "type": "Corrective Action Plan",
               "owner": "NASA JSC",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "version": "1",
               "dueDate": "12/31/2024",
               "relatedWbs": "1.2.3",
@@ -5476,7 +5476,7 @@
               "name": "Gateway Mass Properties Report (Quarterly)",
               "type": "Engineering Report",
               "owner": "NASA JSC SE&I",
-              "status": "Open - Concern",
+              "status": "Illustrative — Open Concern",
               "version": "8.3",
               "dueDate": "3/31/2025",
               "relatedWbs": "1.2.3",
@@ -5512,7 +5512,7 @@
           ]
         }
       },
-      "searchText": "1.2.3 mass properties management nasa jsc mass margin tracking, current best estimate (cbe) reporting, center-of-gravity analysis, and mass reduction coordination; primary risk per gao-24-106878. this work area covers mass properties management. in plain terms, mass margin tracking, current best estimate (cbe) reporting, center-of-gravity analysis, and mass reduction coordination; primary risk per gao-24-106878. it does not break down into smaller wbs elements in this dataset. this branch currently links to 1 active risks out of 1 total tracked risks. its linked schedule runs 2022-01-01 to 2025-09-30 across 4 tasks. the branch also carries 2 tracked documents that help define or control the work. ppe-halo combined stack mass exceedance nasa jsc systems engineering open - active mitigation gao response action plan - mass risk (gao-24-106878) corrective action plan in work gateway mass properties report (quarterly) engineering report open - concern mass properties baseline report establishment nasa jsc mass properties quarterly status reports fy2023 nasa jsc mass properties quarterly status reports fy2024 nasa jsc mass reduction tiger team - gao-24-106878 response nasa jsc / maxar / northrop center of gravity cg the point at which a bodys total weight is concentrated; critical for ppe attitude control authority calculations especially when starship hls is docked (r-002) current best estimate cbe current mass or cost estimate reflecting latest design information before margins are applied; contrasted with predicted mass or cost at completion government accountability office gao independent congressional watchdog; issued gao-24-106878 (july 2024) identifying ppe-halo mass risk (r-001) and schedule concerns; drove t-009 and t-015"
+      "searchText": "1.2.3 mass properties management nasa jsc mass margin tracking, current best estimate (cbe) reporting, center-of-gravity analysis, and mass reduction coordination; primary risk per gao-24-106878. this work area covers mass properties management. in plain terms, mass margin tracking, current best estimate (cbe) reporting, center-of-gravity analysis, and mass reduction coordination; primary risk per gao-24-106878. it does not break down into smaller wbs elements in this dataset. this branch currently links to 1 active risks out of 1 total tracked risks. its linked schedule runs 2022-01-01 to 2025-09-30 across 4 tasks. the branch also carries 2 tracked documents that help define or control the work. ppe-halo combined stack mass exceedance nasa jsc systems engineering open - active mitigation gao response action plan - mass risk (gao-24-106878) corrective action plan illustrative — in work gateway mass properties report (quarterly) engineering report illustrative — open concern mass properties baseline report establishment nasa jsc mass properties quarterly status reports fy2023 nasa jsc mass properties quarterly status reports fy2024 nasa jsc mass reduction tiger team - gao-24-106878 response nasa jsc / maxar / northrop center of gravity cg the point at which a bodys total weight is concentrated; critical for ppe attitude control authority calculations especially when starship hls is docked (r-002) current best estimate cbe current mass or cost estimate reflecting latest design information before margins are applied; contrasted with predicted mass or cost at completion government accountability office gao independent congressional watchdog; issued gao-24-106878 (july 2024) identifying ppe-halo mass risk (r-001) and schedule concerns; drove t-009 and t-015"
     },
     {
       "id": "1.2.4",
@@ -7305,7 +7305,7 @@
           ],
           "byStatus": [
             {
-              "label": "Approved",
+              "label": "Illustrative — Baseline",
               "count": 4
             }
           ],
@@ -7315,7 +7315,7 @@
               "name": "PPE Failure Modes and Effects Analysis (FMEA)",
               "type": "Reliability",
               "owner": "Maxar Technologies",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "2.5",
               "dueDate": "3/31/2023",
               "relatedWbs": "1.3",
@@ -7327,7 +7327,7 @@
               "name": "PPE-HALO Delta-V Budget and Propulsion Analysis",
               "type": "Engineering Report",
               "owner": "NASA JSC / Maxar",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "4.2",
               "dueDate": "6/30/2024",
               "relatedWbs": "1.3.3",
@@ -7339,7 +7339,7 @@
               "name": "PPE System Requirements Specification (SRS)",
               "type": "Requirements",
               "owner": "Maxar Technologies",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "4.1",
               "dueDate": "9/15/2022",
               "relatedWbs": "1.3",
@@ -7351,7 +7351,7 @@
               "name": "PPE Critical Design Review Package",
               "type": "Review Package",
               "owner": "Maxar Technologies",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "1",
               "dueDate": "9/15/2022",
               "relatedWbs": "1.3",
@@ -7422,7 +7422,7 @@
           ]
         }
       },
-      "searchText": "1.3 power and propulsion element maxar technologies solar electric propulsion spacecraft providing primary power (~60 kw bol), thrust, attitude control, and communications relay. maxar technologies ffp contract ($375m). this work area covers power and propulsion element. in plain terms, solar electric propulsion spacecraft providing primary power (~60 kw bol), thrust, attitude control, and communications relay. maxar technologies ffp contract ($375m). it rolls up 8 lower-level wbs elements. this branch currently links to 5 active risks out of 5 total tracked risks. its linked schedule runs 2019-05-23 to 2028-01-31 across 23 tasks. the branch also carries 4 tracked documents that help define or control the work. ppe controllability inadequacy with docked starship hls maxar technologies / nasa jsc open - under analysis ppe aeps thruster anomaly during transit or demo maxar technologies open micrometeoroid and orbital debris impact during uncrewed dwell nasa jsc safety open xenon propellant supply chain constraint maxar technologies open gateway power budget shortfall during peak multi-docked configuration maxar technologies / nasa jsc open ppe failure modes and effects analysis (fmea) reliability approved ppe-halo delta-v budget and propulsion analysis engineering report approved ppe system requirements specification (srs) requirements approved ppe critical design review package review package approved ppe contract award - maxar technologies ffp $375m nasa jsc ppe system requirements review maxar technologies ppe preliminary design review maxar technologies ppe gnc and adcs software development maxar technologies ppe command and data handling software development maxar technologies aeps hall-effect thruster procurement and acceptance test aerojet rocketdyne ppe autonomous fault management software development maxar technologies ppe critical design review maxar technologies ppe primary structure fabrication maxar technologies ppe solar power array (rosa) manufacturing maxar / mma design ppe xenon tank and propellant feed system fabrication maxar technologies ppe thermal control system fabrication and integration maxar technologies ppe communications and tracking system integration maxar technologies ppe bus assembly and subsystem integration maxar technologies ppe solar electric propulsion subsystem integration maxar technologies ppe avionics and software integration maxar technologies ppe spacecraft functional test maxar technologies ppe electromagnetic compatibility and rf testing maxar technologies ppe pre-shipment review maxar technologies / nasa jsc ppe transport and delivery to ngis gilbert az maxar technologies ppe post-delivery acceptance test at ngis northrop grumman / maxar ppe solo operations and aeps 12-month demonstration maxar / nasa jsc mod ppe-halo low-thrust nrho lunar transit maxar / gsfc fdf advanced electric propulsion system aeps nasa-developed hall-effect ion thruster producing 12.5 kw each; four thrusters installed on ppe for nrho orbit maintenance and transit; developed by aerojet rocketdyne under nasa glenn research center contract command and data handling c&dh spacecraft subsystem responsible for receiving commands distributing to subsystems collecting telemetry and storing data; ppe c&dh in wbs 1.3.7 hall-effect thruster het type of ion thruster using crossed electric and magnetic fields to ionize and accelerate xenon propellant; high specific impulse ~3000s; used in ppe aeps system multi-layer insulation mli thermal insulation blanket consisting of multiple thin layers of reflective material; used extensively on ppe (1.3.6) and all gateway modules for cis-lunar thermal protection power and propulsion element ppe solar electric propulsion bus providing primary gateway power (~60 kw bol) thrust and attitude control; built by maxar technologies under $375m ffp contract roll-out solar array rosa flexible solar array blanket that deploys from a spool; higher power density than rigid panels; iss rosa flight demonstration heritage; used in ppe (1.3.2) solar electric propulsion sep propulsion system using solar electricity to ionize and accelerate xenon propellant via hall-effect thrusters; high specific impulse ~3000s; ppe primary propulsion xenon xe noble gas used as propellant in hall-effect and ion thrusters; ppe carries xenon for 15-year nrho life; esprit lunar view (1.6.2) stores xenon for ppe refueling"
+      "searchText": "1.3 power and propulsion element maxar technologies solar electric propulsion spacecraft providing primary power (~60 kw bol), thrust, attitude control, and communications relay. maxar technologies ffp contract ($375m). this work area covers power and propulsion element. in plain terms, solar electric propulsion spacecraft providing primary power (~60 kw bol), thrust, attitude control, and communications relay. maxar technologies ffp contract ($375m). it rolls up 8 lower-level wbs elements. this branch currently links to 5 active risks out of 5 total tracked risks. its linked schedule runs 2019-05-23 to 2028-01-31 across 23 tasks. the branch also carries 4 tracked documents that help define or control the work. ppe controllability inadequacy with docked starship hls maxar technologies / nasa jsc open - under analysis ppe aeps thruster anomaly during transit or demo maxar technologies open micrometeoroid and orbital debris impact during uncrewed dwell nasa jsc safety open xenon propellant supply chain constraint maxar technologies open gateway power budget shortfall during peak multi-docked configuration maxar technologies / nasa jsc open ppe failure modes and effects analysis (fmea) reliability illustrative — baseline ppe-halo delta-v budget and propulsion analysis engineering report illustrative — baseline ppe system requirements specification (srs) requirements illustrative — baseline ppe critical design review package review package illustrative — baseline ppe contract award - maxar technologies ffp $375m nasa jsc ppe system requirements review maxar technologies ppe preliminary design review maxar technologies ppe gnc and adcs software development maxar technologies ppe command and data handling software development maxar technologies aeps hall-effect thruster procurement and acceptance test aerojet rocketdyne ppe autonomous fault management software development maxar technologies ppe critical design review maxar technologies ppe primary structure fabrication maxar technologies ppe solar power array (rosa) manufacturing maxar / mma design ppe xenon tank and propellant feed system fabrication maxar technologies ppe thermal control system fabrication and integration maxar technologies ppe communications and tracking system integration maxar technologies ppe bus assembly and subsystem integration maxar technologies ppe solar electric propulsion subsystem integration maxar technologies ppe avionics and software integration maxar technologies ppe spacecraft functional test maxar technologies ppe electromagnetic compatibility and rf testing maxar technologies ppe pre-shipment review maxar technologies / nasa jsc ppe transport and delivery to ngis gilbert az maxar technologies ppe post-delivery acceptance test at ngis northrop grumman / maxar ppe solo operations and aeps 12-month demonstration maxar / nasa jsc mod ppe-halo low-thrust nrho lunar transit maxar / gsfc fdf advanced electric propulsion system aeps nasa-developed hall-effect ion thruster producing 12.5 kw each; four thrusters installed on ppe for nrho orbit maintenance and transit; developed by aerojet rocketdyne under nasa glenn research center contract command and data handling c&dh spacecraft subsystem responsible for receiving commands distributing to subsystems collecting telemetry and storing data; ppe c&dh in wbs 1.3.7 hall-effect thruster het type of ion thruster using crossed electric and magnetic fields to ionize and accelerate xenon propellant; high specific impulse ~3000s; used in ppe aeps system multi-layer insulation mli thermal insulation blanket consisting of multiple thin layers of reflective material; used extensively on ppe (1.3.6) and all gateway modules for cis-lunar thermal protection power and propulsion element ppe solar electric propulsion bus providing primary gateway power (~60 kw bol) thrust and attitude control; built by maxar technologies under $375m ffp contract roll-out solar array rosa flexible solar array blanket that deploys from a spool; higher power density than rigid panels; iss rosa flight demonstration heritage; used in ppe (1.3.2) solar electric propulsion sep propulsion system using solar electricity to ionize and accelerate xenon propellant via hall-effect thrusters; high specific impulse ~3000s; ppe primary propulsion xenon xe noble gas used as propellant in hall-effect and ion thrusters; ppe carries xenon for 15-year nrho life; esprit lunar view (1.6.2) stores xenon for ppe refueling"
     },
     {
       "id": "1.3.1",
@@ -8114,7 +8114,7 @@
           ],
           "byStatus": [
             {
-              "label": "Approved",
+              "label": "Illustrative — Baseline",
               "count": 1
             }
           ],
@@ -8124,7 +8124,7 @@
               "name": "PPE-HALO Delta-V Budget and Propulsion Analysis",
               "type": "Engineering Report",
               "owner": "NASA JSC / Maxar",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "4.2",
               "dueDate": "6/30/2024",
               "relatedWbs": "1.3.3",
@@ -8167,7 +8167,7 @@
           ]
         }
       },
-      "searchText": "1.3.3 ppe solar electric propulsion system maxar technologies advanced electric propulsion system (aeps) hall-effect ion thrusters (4 x 12.5 kw), xenon propellant tanks, feed system, and power processing units. this work area covers ppe solar electric propulsion system. in plain terms, advanced electric propulsion system (aeps) hall-effect ion thrusters (4 x 12.5 kw), xenon propellant tanks, feed system, and power processing units. it does not break down into smaller wbs elements in this dataset. this branch currently links to 2 active risks out of 2 total tracked risks. its linked schedule runs 2021-06-01 to 2028-01-31 across 4 tasks. the branch also carries 1 tracked documents that help define or control the work. ppe aeps thruster anomaly during transit or demo maxar technologies open xenon propellant supply chain constraint maxar technologies open ppe-halo delta-v budget and propulsion analysis engineering report approved aeps hall-effect thruster procurement and acceptance test aerojet rocketdyne ppe xenon tank and propellant feed system fabrication maxar technologies ppe solar electric propulsion subsystem integration maxar technologies ppe-halo low-thrust nrho lunar transit maxar / gsfc fdf advanced electric propulsion system aeps nasa-developed hall-effect ion thruster producing 12.5 kw each; four thrusters installed on ppe for nrho orbit maintenance and transit; developed by aerojet rocketdyne under nasa glenn research center contract hall-effect thruster het type of ion thruster using crossed electric and magnetic fields to ionize and accelerate xenon propellant; high specific impulse ~3000s; used in ppe aeps system solar electric propulsion sep propulsion system using solar electricity to ionize and accelerate xenon propellant via hall-effect thrusters; high specific impulse ~3000s; ppe primary propulsion xenon xe noble gas used as propellant in hall-effect and ion thrusters; ppe carries xenon for 15-year nrho life; esprit lunar view (1.6.2) stores xenon for ppe refueling"
+      "searchText": "1.3.3 ppe solar electric propulsion system maxar technologies advanced electric propulsion system (aeps) hall-effect ion thrusters (4 x 12.5 kw), xenon propellant tanks, feed system, and power processing units. this work area covers ppe solar electric propulsion system. in plain terms, advanced electric propulsion system (aeps) hall-effect ion thrusters (4 x 12.5 kw), xenon propellant tanks, feed system, and power processing units. it does not break down into smaller wbs elements in this dataset. this branch currently links to 2 active risks out of 2 total tracked risks. its linked schedule runs 2021-06-01 to 2028-01-31 across 4 tasks. the branch also carries 1 tracked documents that help define or control the work. ppe aeps thruster anomaly during transit or demo maxar technologies open xenon propellant supply chain constraint maxar technologies open ppe-halo delta-v budget and propulsion analysis engineering report illustrative — baseline aeps hall-effect thruster procurement and acceptance test aerojet rocketdyne ppe xenon tank and propellant feed system fabrication maxar technologies ppe solar electric propulsion subsystem integration maxar technologies ppe-halo low-thrust nrho lunar transit maxar / gsfc fdf advanced electric propulsion system aeps nasa-developed hall-effect ion thruster producing 12.5 kw each; four thrusters installed on ppe for nrho orbit maintenance and transit; developed by aerojet rocketdyne under nasa glenn research center contract hall-effect thruster het type of ion thruster using crossed electric and magnetic fields to ionize and accelerate xenon propellant; high specific impulse ~3000s; used in ppe aeps system solar electric propulsion sep propulsion system using solar electricity to ionize and accelerate xenon propellant via hall-effect thrusters; high specific impulse ~3000s; ppe primary propulsion xenon xe noble gas used as propellant in hall-effect and ion thrusters; ppe carries xenon for 15-year nrho life; esprit lunar view (1.6.2) stores xenon for ppe refueling"
     },
     {
       "id": "1.3.4",
@@ -9959,11 +9959,11 @@
           ],
           "byStatus": [
             {
-              "label": "Approved",
+              "label": "Illustrative — Baseline",
               "count": 5
             },
             {
-              "label": "In Work",
+              "label": "Illustrative — In Work",
               "count": 1
             }
           ],
@@ -9973,7 +9973,7 @@
               "name": "HALO System Requirements Specification (SRS)",
               "type": "Requirements",
               "owner": "Northrop Grumman",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "3.8",
               "dueDate": "11/10/2022",
               "relatedWbs": "1.4",
@@ -9985,7 +9985,7 @@
               "name": "HALO Critical Design Review Package",
               "type": "Review Package",
               "owner": "Northrop Grumman",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "1",
               "dueDate": "11/10/2022",
               "relatedWbs": "1.4",
@@ -9997,7 +9997,7 @@
               "name": "HALO Preliminary Hazard Analysis (PHA)",
               "type": "Safety",
               "owner": "Northrop Grumman",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "3",
               "dueDate": "6/30/2023",
               "relatedWbs": "1.4",
@@ -10009,7 +10009,7 @@
               "name": "HALO Mass Reduction Engineering Review Report",
               "type": "Engineering Report",
               "owner": "Northrop Grumman / NASA",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "version": "1",
               "dueDate": "6/30/2025",
               "relatedWbs": "1.4",
@@ -10021,7 +10021,7 @@
               "name": "Gateway-Orion Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / Lockheed Martin",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "4",
               "dueDate": "9/30/2023",
               "relatedWbs": "1.4.7",
@@ -10033,7 +10033,7 @@
               "name": "HALO Failure Modes and Effects Analysis (FMEA)",
               "type": "Reliability",
               "owner": "Northrop Grumman",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "2.2",
               "dueDate": "9/30/2023",
               "relatedWbs": "1.4",
@@ -10097,7 +10097,7 @@
           ]
         }
       },
-      "searchText": "1.4 habitation and logistics outpost northrop grumman first pressurized crew module providing short-duration habitation, docking ports, logistics storage, and life support. northrop grumman prime ($1.122b total). this work area covers habitation and logistics outpost. in plain terms, first pressurized crew module providing short-duration habitation, docking ports, logistics storage, and life support. northrop grumman prime ($1.122b total). it rolls up 9 lower-level wbs elements. this branch currently links to 4 active risks out of 4 total tracked risks. its linked schedule runs 2020-06-05 to 2028-04-30 across 28 tasks. the branch also carries 6 tracked documents that help define or control the work. halo firm-fixed-price contract further cost overrun nasa jsc contracts open - monitoring crew radiation exposure exceeding career dose limits nasa jsc human research program open crew rescue capability gap during crewed visit nasa jsc open halo eclss performance shortfall requiring rework northrop grumman open halo system requirements specification (srs) requirements approved halo critical design review package review package approved halo preliminary hazard analysis (pha) safety approved halo mass reduction engineering review report engineering report in work gateway-orion interface control document (icd) icd approved halo failure modes and effects analysis (fmea) reliability approved halo phase a-b contract award - northrop grumman $187m nasa jsc halo pressure vessel fabrication at tas turin italy thales alenia space halo eclss subsystem development and breadboard test northrop grumman halo preliminary design review northrop grumman halo avionics hardware development and qualification northrop grumman halo docking port manufacturing and acceptance test northrop grumman halo communications system development and integration northrop grumman halo fabrication and integration contract award $935m nasa jsc halo flight software development northrop grumman halo interior outfitting and crew systems fabrication northrop grumman halo electrical power system integration at tas northrop grumman / tas halo thermal control system manufacturing northrop grumman halo critical design review northrop grumman halo radiation shielding integration northrop grumman halo eclss qualification testing northrop grumman halo pressure vessel delivery from tas turin to ngis thales alenia space halo module system integration at ngis gilbert az northrop grumman halo docking port integration at ngis northrop grumman halo interior outfitting installation at ngis northrop grumman halo eclss installation and checkout at ngis northrop grumman halo software integration and test (swit) northrop grumman halo radiation shielding installation at ngis northrop grumman halo mission-specific software load and configuration northrop grumman halo system-level functional test northrop grumman halo pre-shipment review northrop grumman / nasa jsc halo final closeout and hazardous material review northrop grumman halo declared ready for environmental test nasa jsc halo declared ready for first crewed visit nasa jsc environmental control and life support system eclss system providing breathable atmosphere water recovery temperature control fire detection and waste management for crew; halo eclss in 1.4.2; i-hab eclss in 1.5.2 fault detection isolation and recovery fdir onboard software detecting hardware failures isolating the fault and initiating autonomous recovery; critical for 200-day uncrewed gateway operations between crewed missions habitation and logistics outpost halo first crewed pressurized module; built by northrop grumman (structure by tas turin); $1.122b total; 5 ids docking ports; launched 2027 co-stacked with ppe international docking standard ids common docking interface standard derived from idss allowing different nations vehicles to dock with each other; all gateway ports use ids; drives t-056 and t-066 northrop grumman innovation systems ngis division of northrop grumman corporation serving as halo prime contractor; integration facility at gilbert arizona used for ppe-halo integration t-118 through t-125 orion multi-purpose crew vehicle orion nasa crewed spacecraft for artemis missions built by lockheed martin; docks at gateway halo port for crew transfer; first crewed docking at m-030 on artemis iv thales alenia space tas prime contractor for halo structure i-hab esprit and uae airlock; italian-french joint venture between thales and leonardo; extensive iss module heritage"
+      "searchText": "1.4 habitation and logistics outpost northrop grumman first pressurized crew module providing short-duration habitation, docking ports, logistics storage, and life support. northrop grumman prime ($1.122b total). this work area covers habitation and logistics outpost. in plain terms, first pressurized crew module providing short-duration habitation, docking ports, logistics storage, and life support. northrop grumman prime ($1.122b total). it rolls up 9 lower-level wbs elements. this branch currently links to 4 active risks out of 4 total tracked risks. its linked schedule runs 2020-06-05 to 2028-04-30 across 28 tasks. the branch also carries 6 tracked documents that help define or control the work. halo firm-fixed-price contract further cost overrun nasa jsc contracts open - monitoring crew radiation exposure exceeding career dose limits nasa jsc human research program open crew rescue capability gap during crewed visit nasa jsc open halo eclss performance shortfall requiring rework northrop grumman open halo system requirements specification (srs) requirements illustrative — baseline halo critical design review package review package illustrative — baseline halo preliminary hazard analysis (pha) safety illustrative — baseline halo mass reduction engineering review report engineering report illustrative — in work gateway-orion interface control document (icd) icd illustrative — baseline halo failure modes and effects analysis (fmea) reliability illustrative — baseline halo phase a-b contract award - northrop grumman $187m nasa jsc halo pressure vessel fabrication at tas turin italy thales alenia space halo eclss subsystem development and breadboard test northrop grumman halo preliminary design review northrop grumman halo avionics hardware development and qualification northrop grumman halo docking port manufacturing and acceptance test northrop grumman halo communications system development and integration northrop grumman halo fabrication and integration contract award $935m nasa jsc halo flight software development northrop grumman halo interior outfitting and crew systems fabrication northrop grumman halo electrical power system integration at tas northrop grumman / tas halo thermal control system manufacturing northrop grumman halo critical design review northrop grumman halo radiation shielding integration northrop grumman halo eclss qualification testing northrop grumman halo pressure vessel delivery from tas turin to ngis thales alenia space halo module system integration at ngis gilbert az northrop grumman halo docking port integration at ngis northrop grumman halo interior outfitting installation at ngis northrop grumman halo eclss installation and checkout at ngis northrop grumman halo software integration and test (swit) northrop grumman halo radiation shielding installation at ngis northrop grumman halo mission-specific software load and configuration northrop grumman halo system-level functional test northrop grumman halo pre-shipment review northrop grumman / nasa jsc halo final closeout and hazardous material review northrop grumman halo declared ready for environmental test nasa jsc halo declared ready for first crewed visit nasa jsc environmental control and life support system eclss system providing breathable atmosphere water recovery temperature control fire detection and waste management for crew; halo eclss in 1.4.2; i-hab eclss in 1.5.2 fault detection isolation and recovery fdir onboard software detecting hardware failures isolating the fault and initiating autonomous recovery; critical for 200-day uncrewed gateway operations between crewed missions habitation and logistics outpost halo first crewed pressurized module; built by northrop grumman (structure by tas turin); $1.122b total; 5 ids docking ports; launched 2027 co-stacked with ppe international docking standard ids common docking interface standard derived from idss allowing different nations vehicles to dock with each other; all gateway ports use ids; drives t-056 and t-066 northrop grumman innovation systems ngis division of northrop grumman corporation serving as halo prime contractor; integration facility at gilbert arizona used for ppe-halo integration t-118 through t-125 orion multi-purpose crew vehicle orion nasa crewed spacecraft for artemis missions built by lockheed martin; docks at gateway halo port for crew transfer; first crewed docking at m-030 on artemis iv thales alenia space tas prime contractor for halo structure i-hab esprit and uae airlock; italian-french joint venture between thales and leonardo; extensive iss module heritage"
     },
     {
       "id": "1.4.1",
@@ -11554,7 +11554,7 @@
           ],
           "byStatus": [
             {
-              "label": "Approved",
+              "label": "Illustrative — Baseline",
               "count": 1
             }
           ],
@@ -11564,7 +11564,7 @@
               "name": "Gateway-Orion Interface Control Document (ICD)",
               "type": "ICD",
               "owner": "NASA JSC / Lockheed Martin",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "4",
               "dueDate": "9/30/2023",
               "relatedWbs": "1.4.7",
@@ -11593,7 +11593,7 @@
           ]
         }
       },
-      "searchText": "1.4.7 halo docking and berthing mechanisms northrop grumman five international docking standard (ids)-compatible ports for orion, hls, i-hab, esprit, and lunar airlock; active and passive docking capability. this work area covers halo docking and berthing mechanisms. in plain terms, five international docking standard (ids)-compatible ports for orion, hls, i-hab, esprit, and lunar airlock; active and passive docking capability. it does not break down into smaller wbs elements in this dataset. there are no linked risks in the current register for this branch. its linked schedule runs 2021-07-01 to 2025-06-30 across 2 tasks. the branch also carries 1 tracked documents that help define or control the work. gateway-orion interface control document (icd) icd approved halo docking port manufacturing and acceptance test northrop grumman halo docking port integration at ngis northrop grumman international docking standard ids common docking interface standard derived from idss allowing different nations vehicles to dock with each other; all gateway ports use ids; drives t-056 and t-066 orion multi-purpose crew vehicle orion nasa crewed spacecraft for artemis missions built by lockheed martin; docks at gateway halo port for crew transfer; first crewed docking at m-030 on artemis iv"
+      "searchText": "1.4.7 halo docking and berthing mechanisms northrop grumman five international docking standard (ids)-compatible ports for orion, hls, i-hab, esprit, and lunar airlock; active and passive docking capability. this work area covers halo docking and berthing mechanisms. in plain terms, five international docking standard (ids)-compatible ports for orion, hls, i-hab, esprit, and lunar airlock; active and passive docking capability. it does not break down into smaller wbs elements in this dataset. there are no linked risks in the current register for this branch. its linked schedule runs 2021-07-01 to 2025-06-30 across 2 tasks. the branch also carries 1 tracked documents that help define or control the work. gateway-orion interface control document (icd) icd illustrative — baseline halo docking port manufacturing and acceptance test northrop grumman halo docking port integration at ngis northrop grumman international docking standard ids common docking interface standard derived from idss allowing different nations vehicles to dock with each other; all gateway ports use ids; drives t-056 and t-066 orion multi-purpose crew vehicle orion nasa crewed spacecraft for artemis missions built by lockheed martin; docks at gateway halo port for crew transfer; first crewed docking at m-030 on artemis iv"
     },
     {
       "id": "1.4.8",
@@ -12460,11 +12460,11 @@
           ],
           "byStatus": [
             {
-              "label": "Approved",
+              "label": "Illustrative — Baseline",
               "count": 1
             },
             {
-              "label": "Draft",
+              "label": "Illustrative — Draft",
               "count": 1
             }
           ],
@@ -12474,7 +12474,7 @@
               "name": "I-HAB Preliminary Design Review Package",
               "type": "Review Package",
               "owner": "Thales Alenia Space / ESA",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "1",
               "dueDate": "12/31/2022",
               "relatedWbs": "1.5",
@@ -12486,7 +12486,7 @@
               "name": "I-HAB Interface Verification Plan",
               "type": "Verification",
               "owner": "ESA / NASA",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.7",
               "dueDate": "12/31/2026",
               "relatedWbs": "1.5.7",
@@ -12515,7 +12515,7 @@
           ]
         }
       },
-      "searchText": "1.5 international habitation module esa/jaxa - thales alenia space esa-led habitation module with jaxa eclss contribution; significantly expands crew habitation volume and life support for longer artemis lunar missions. this work area covers international habitation module. in plain terms, esa-led habitation module with jaxa eclss contribution; significantly expands crew habitation volume and life support for longer artemis lunar missions. it rolls up 8 lower-level wbs elements. this branch currently links to 1 active risks out of 1 total tracked risks. its linked schedule runs 2020-10-14 to 2028-10-10 across 12 tasks. the branch also carries 2 tracked documents that help define or control the work. i-hab schedule slip affecting artemis iv co-manifest esa / nasa jsc open i-hab preliminary design review package review package approved i-hab interface verification plan verification draft i-hab phase a-b design studies at esa and tas esa / thales alenia space i-hab preliminary design review thales alenia space / esa i-hab jaxa eclss manufacturing and qualification jaxa / thales alenia space i-hab critical design review thales alenia space / esa i-hab primary structure fabrication at tas turin thales alenia space i-hab thermal control system manufacturing thales alenia space i-hab interior outfitting and crew systems thales alenia space i-hab radiation shielding integration at tas thales alenia space i-hab environmental testing (esa-managed) esa / tas i-hab delivery to kennedy space center esa / nasa ksc i-hab sls co-manifest integration at ksc esa / nasa ksc / boeing i-hab separation and crew-assisted berthing at gateway nasa jsc mod / artemis iv crew european space agency esa multi-national european space organization; contributing i-hab and esprit to gateway; formal implementing arrangement with nasa; managed from estec netherlands japan aerospace exploration agency jaxa japanese space agency contributing eclss hardware for i-hab (wbs 1.5.2) valued at approximately ¥15b; also contributing jaxa rover for lunar surface exploration"
+      "searchText": "1.5 international habitation module esa/jaxa - thales alenia space esa-led habitation module with jaxa eclss contribution; significantly expands crew habitation volume and life support for longer artemis lunar missions. this work area covers international habitation module. in plain terms, esa-led habitation module with jaxa eclss contribution; significantly expands crew habitation volume and life support for longer artemis lunar missions. it rolls up 8 lower-level wbs elements. this branch currently links to 1 active risks out of 1 total tracked risks. its linked schedule runs 2020-10-14 to 2028-10-10 across 12 tasks. the branch also carries 2 tracked documents that help define or control the work. i-hab schedule slip affecting artemis iv co-manifest esa / nasa jsc open i-hab preliminary design review package review package illustrative — baseline i-hab interface verification plan verification illustrative — draft i-hab phase a-b design studies at esa and tas esa / thales alenia space i-hab preliminary design review thales alenia space / esa i-hab jaxa eclss manufacturing and qualification jaxa / thales alenia space i-hab critical design review thales alenia space / esa i-hab primary structure fabrication at tas turin thales alenia space i-hab thermal control system manufacturing thales alenia space i-hab interior outfitting and crew systems thales alenia space i-hab radiation shielding integration at tas thales alenia space i-hab environmental testing (esa-managed) esa / tas i-hab delivery to kennedy space center esa / nasa ksc i-hab sls co-manifest integration at ksc esa / nasa ksc / boeing i-hab separation and crew-assisted berthing at gateway nasa jsc mod / artemis iv crew european space agency esa multi-national european space organization; contributing i-hab and esprit to gateway; formal implementing arrangement with nasa; managed from estec netherlands japan aerospace exploration agency jaxa japanese space agency contributing eclss hardware for i-hab (wbs 1.5.2) valued at approximately ¥15b; also contributing jaxa rover for lunar surface exploration"
     },
     {
       "id": "1.5.1",
@@ -13865,7 +13865,7 @@
           ],
           "byStatus": [
             {
-              "label": "Draft",
+              "label": "Illustrative — Draft",
               "count": 1
             }
           ],
@@ -13875,7 +13875,7 @@
               "name": "I-HAB Interface Verification Plan",
               "type": "Verification",
               "owner": "ESA / NASA",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.7",
               "dueDate": "12/31/2026",
               "relatedWbs": "1.5.7",
@@ -13889,7 +13889,7 @@
           "items": []
         }
       },
-      "searchText": "1.5.7 i-hab launch integration and co-manifesting esa / nasa co-manifested sls payload adapter, structural separation system, and integration with artemis iv launch campaign at ksc. this work area covers i-hab launch integration and co-manifesting. in plain terms, co-manifested sls payload adapter, structural separation system, and integration with artemis iv launch campaign at ksc. it does not break down into smaller wbs elements in this dataset. there are no linked risks in the current register for this branch. its linked schedule runs 2028-04-01 to 2028-10-10 across 3 tasks. the branch also carries 1 tracked documents that help define or control the work. i-hab interface verification plan verification draft i-hab delivery to kennedy space center esa / nasa ksc i-hab sls co-manifest integration at ksc esa / nasa ksc / boeing i-hab separation and crew-assisted berthing at gateway nasa jsc mod / artemis iv crew"
+      "searchText": "1.5.7 i-hab launch integration and co-manifesting esa / nasa co-manifested sls payload adapter, structural separation system, and integration with artemis iv launch campaign at ksc. this work area covers i-hab launch integration and co-manifesting. in plain terms, co-manifested sls payload adapter, structural separation system, and integration with artemis iv launch campaign at ksc. it does not break down into smaller wbs elements in this dataset. there are no linked risks in the current register for this branch. its linked schedule runs 2028-04-01 to 2028-10-10 across 3 tasks. the branch also carries 1 tracked documents that help define or control the work. i-hab interface verification plan verification illustrative — draft i-hab delivery to kennedy space center esa / nasa ksc i-hab sls co-manifest integration at ksc esa / nasa ksc / boeing i-hab separation and crew-assisted berthing at gateway nasa jsc mod / artemis iv crew"
     },
     {
       "id": "1.5.8",
@@ -14477,7 +14477,7 @@
           ],
           "byStatus": [
             {
-              "label": "Draft",
+              "label": "Illustrative — Draft",
               "count": 1
             }
           ],
@@ -14487,7 +14487,7 @@
               "name": "ESPRIT Xenon Transfer Interface Analysis",
               "type": "Engineering Report",
               "owner": "Thales Alenia Space / ESA",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.4",
               "dueDate": "12/31/2026",
               "relatedWbs": "1.6.3",
@@ -14509,7 +14509,7 @@
           ]
         }
       },
-      "searchText": "1.6 esprit module esa - thales alenia space esa contribution consisting of lunar link (launched 2027 with halo) and lunar view (2029) providing communications relay and xenon propellant refueling. this work area covers esprit module. in plain terms, esa contribution consisting of lunar link (launched 2027 with halo) and lunar view (2029) providing communications relay and xenon propellant refueling. it rolls up 6 lower-level wbs elements. this branch currently links to 1 active risks out of 1 total tracked risks. its linked schedule runs 2020-01-01 to 2029-10-31 across 11 tasks. the branch also carries 1 tracked documents that help define or control the work. xenon on-orbit transfer technology readiness gap esa / thales alenia space open esprit xenon transfer interface analysis engineering report draft esprit lunar link design and fabrication at tas thales alenia space esprit lunar view module preliminary design phase thales alenia space / ohb esprit xenon tank and propellant transfer system design and build thales alenia space esprit deep space optical communications terminal development esa / ohb esprit lunar view detailed design - post oct 2024 amendment thales alenia space / ohb esprit lunar link delivery for halo integration at ngis thales alenia space esprit lunar link integration onto halo at ngis thales alenia space / northrop esprit lunar view module fabrication at tas thales alenia space esprit lunar view environmental test thales alenia space esprit lunar view nrho transit and autonomous docking nasa jsc mod / esa esprit xenon propellant transfer demonstration to ppe nasa jsc / esa european system providing refueling infrastructure and telecommunications esprit esa contribution consisting of lunar link (launched 2027 pre-attached to halo) and lunar view module (2029) providing communications and xenon propellant refueling"
+      "searchText": "1.6 esprit module esa - thales alenia space esa contribution consisting of lunar link (launched 2027 with halo) and lunar view (2029) providing communications relay and xenon propellant refueling. this work area covers esprit module. in plain terms, esa contribution consisting of lunar link (launched 2027 with halo) and lunar view (2029) providing communications relay and xenon propellant refueling. it rolls up 6 lower-level wbs elements. this branch currently links to 1 active risks out of 1 total tracked risks. its linked schedule runs 2020-01-01 to 2029-10-31 across 11 tasks. the branch also carries 1 tracked documents that help define or control the work. xenon on-orbit transfer technology readiness gap esa / thales alenia space open esprit xenon transfer interface analysis engineering report illustrative — draft esprit lunar link design and fabrication at tas thales alenia space esprit lunar view module preliminary design phase thales alenia space / ohb esprit xenon tank and propellant transfer system design and build thales alenia space esprit deep space optical communications terminal development esa / ohb esprit lunar view detailed design - post oct 2024 amendment thales alenia space / ohb esprit lunar link delivery for halo integration at ngis thales alenia space esprit lunar link integration onto halo at ngis thales alenia space / northrop esprit lunar view module fabrication at tas thales alenia space esprit lunar view environmental test thales alenia space esprit lunar view nrho transit and autonomous docking nasa jsc mod / esa esprit xenon propellant transfer demonstration to ppe nasa jsc / esa european system providing refueling infrastructure and telecommunications esprit esa contribution consisting of lunar link (launched 2027 pre-attached to halo) and lunar view module (2029) providing communications and xenon propellant refueling"
     },
     {
       "id": "1.6.1",
@@ -15200,7 +15200,7 @@
           ],
           "byStatus": [
             {
-              "label": "Draft",
+              "label": "Illustrative — Draft",
               "count": 1
             }
           ],
@@ -15210,7 +15210,7 @@
               "name": "ESPRIT Xenon Transfer Interface Analysis",
               "type": "Engineering Report",
               "owner": "Thales Alenia Space / ESA",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.4",
               "dueDate": "12/31/2026",
               "relatedWbs": "1.6.3",
@@ -15224,7 +15224,7 @@
           "items": []
         }
       },
-      "searchText": "1.6.3 xenon propellant storage and transfer thales alenia space high-pressure xenon storage tanks, on-orbit transfer lines, valves, and interface hardware for ppe solar electric propulsion system resupply. this work area covers xenon propellant storage and transfer. in plain terms, high-pressure xenon storage tanks, on-orbit transfer lines, valves, and interface hardware for ppe solar electric propulsion system resupply. it does not break down into smaller wbs elements in this dataset. this branch currently links to 1 active risks out of 1 total tracked risks. its linked schedule runs 2022-01-01 to 2029-10-31 across 2 tasks. the branch also carries 1 tracked documents that help define or control the work. xenon on-orbit transfer technology readiness gap esa / thales alenia space open esprit xenon transfer interface analysis engineering report draft esprit xenon tank and propellant transfer system design and build thales alenia space esprit xenon propellant transfer demonstration to ppe nasa jsc / esa"
+      "searchText": "1.6.3 xenon propellant storage and transfer thales alenia space high-pressure xenon storage tanks, on-orbit transfer lines, valves, and interface hardware for ppe solar electric propulsion system resupply. this work area covers xenon propellant storage and transfer. in plain terms, high-pressure xenon storage tanks, on-orbit transfer lines, valves, and interface hardware for ppe solar electric propulsion system resupply. it does not break down into smaller wbs elements in this dataset. this branch currently links to 1 active risks out of 1 total tracked risks. its linked schedule runs 2022-01-01 to 2029-10-31 across 2 tasks. the branch also carries 1 tracked documents that help define or control the work. xenon on-orbit transfer technology readiness gap esa / thales alenia space open esprit xenon transfer interface analysis engineering report illustrative — draft esprit xenon tank and propellant transfer system design and build thales alenia space esprit xenon propellant transfer demonstration to ppe nasa jsc / esa"
     },
     {
       "id": "1.6.4",
@@ -16147,7 +16147,7 @@
           ],
           "byStatus": [
             {
-              "label": "In Work",
+              "label": "Illustrative — In Work",
               "count": 1
             }
           ],
@@ -16157,7 +16157,7 @@
               "name": "UAE Airlock Safety Assessment",
               "type": "Safety",
               "owner": "MBRSC / Thales Alenia Space",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "version": "1.1",
               "dueDate": "9/30/2026",
               "relatedWbs": "1.7",
@@ -16186,7 +16186,7 @@
           ]
         }
       },
-      "searchText": "1.7 lunar airlock mbrsc - thales alenia space airlock module contributed by mohammed bin rashid space centre (uae) enabling extravehicular activity (eva) directly from gateway; announced january 2024. this work area covers lunar airlock. in plain terms, airlock module contributed by mohammed bin rashid space centre (uae) enabling extravehicular activity (eva) directly from gateway; announced january 2024. it rolls up 7 lower-level wbs elements. this branch currently links to 1 active risks out of 1 total tracked risks. its linked schedule runs 2024-01-15 to 2030-11-30 across 10 tasks. the branch also carries 1 tracked documents that help define or control the work. uae airlock development schedule slip or descope mbrsc / nasa jsc open uae airlock safety assessment safety in work uae airlock program initiation and requirements definition mbrsc / thales alenia space uae airlock preliminary design review thales alenia space / mbrsc uae airlock critical design review thales alenia space / mbrsc uae airlock pressure vessel fabrication at tas thales alenia space uae airlock eva support systems development thales alenia space uae airlock thermal control system development thales alenia space uae airlock integration and assembly at tas thales alenia space / mbrsc uae airlock environmental testing thales alenia space uae airlock on-orbit installation and activation nasa jsc mod / mbrsc uae airlock crew-assisted docking and commissioning nasa jsc mod / mbrsc extravehicular activity eva spacewalk performed by crew outside pressurized spacecraft; enabled from gateway via uae airlock (1.7); canadarm3 (1.8) provides crew eva support and inspection mohammed bin rashid space centre mbrsc uae government space agency contributing gateway lunar airlock (wbs 1.7); announced january 2024; first uae human spaceflight hardware contribution"
+      "searchText": "1.7 lunar airlock mbrsc - thales alenia space airlock module contributed by mohammed bin rashid space centre (uae) enabling extravehicular activity (eva) directly from gateway; announced january 2024. this work area covers lunar airlock. in plain terms, airlock module contributed by mohammed bin rashid space centre (uae) enabling extravehicular activity (eva) directly from gateway; announced january 2024. it rolls up 7 lower-level wbs elements. this branch currently links to 1 active risks out of 1 total tracked risks. its linked schedule runs 2024-01-15 to 2030-11-30 across 10 tasks. the branch also carries 1 tracked documents that help define or control the work. uae airlock development schedule slip or descope mbrsc / nasa jsc open uae airlock safety assessment safety illustrative — in work uae airlock program initiation and requirements definition mbrsc / thales alenia space uae airlock preliminary design review thales alenia space / mbrsc uae airlock critical design review thales alenia space / mbrsc uae airlock pressure vessel fabrication at tas thales alenia space uae airlock eva support systems development thales alenia space uae airlock thermal control system development thales alenia space uae airlock integration and assembly at tas thales alenia space / mbrsc uae airlock environmental testing thales alenia space uae airlock on-orbit installation and activation nasa jsc mod / mbrsc uae airlock crew-assisted docking and commissioning nasa jsc mod / mbrsc extravehicular activity eva spacewalk performed by crew outside pressurized spacecraft; enabled from gateway via uae airlock (1.7); canadarm3 (1.8) provides crew eva support and inspection mohammed bin rashid space centre mbrsc uae government space agency contributing gateway lunar airlock (wbs 1.7); announced january 2024; first uae human spaceflight hardware contribution"
     },
     {
       "id": "1.7.1",
@@ -17773,7 +17773,7 @@
           ],
           "byStatus": [
             {
-              "label": "Draft",
+              "label": "Illustrative — Draft",
               "count": 1
             }
           ],
@@ -17783,7 +17783,7 @@
               "name": "Canadarm3 Autonomous Operations Verification Plan",
               "type": "Verification",
               "owner": "MDA Space / CSA",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.3",
               "dueDate": "6/30/2028",
               "relatedWbs": "1.8.5",
@@ -17826,7 +17826,7 @@
           ]
         }
       },
-      "searchText": "1.8 canadarm3 csa - mda space canadian space agency robotic system including 17m large arm, small dexterous arm, and ai autonomy software for external maintenance and element assembly. this work area covers canadarm3. in plain terms, canadian space agency robotic system including 17m large arm, small dexterous arm, and ai autonomy software for external maintenance and element assembly. it rolls up 6 lower-level wbs elements. this branch currently links to 1 active risks out of 1 total tracked risks. its linked schedule runs 2021-01-01 to 2030-06-30 across 11 tasks. the branch also carries 1 tracked documents that help define or control the work. canadarm3 ai autonomy software maturity below required trl mda space / csa open canadarm3 autonomous operations verification plan verification draft canadarm3 large arm design fabrication and test (mda) mda space canadarm3 small dexterous arm design fabrication and test mda space canadarm3 ai and autonomous operations software development mda space canadarm3 ground control system development at csa csa canadarm3 external robotic interface hardware for all modules mda space canadarm3 end-to-end integration and verification mda space canadarm3 environmental testing mda space / csa canadarm3 flight acceptance test mda space / nasa canadarm3 delivery and launch on sls artemis v csa / nasa canadarm3 on-orbit commissioning and first light mda space / nasa jsc mod canadarm3 first operational tasking and commissioning complete mda space / nasa jsc mod canadarm3 ca3 next-generation robotic arm system contributed by csa including 17m large arm and small dexterous arm with ai autonomy; built by mda space canadian space agency csa government space agency of canada; contributing canadarm3 robotic system to gateway under implementing arrangement; crew access rights provided in exchange dexterous robotic system drs canadarm3 small arm enabling fine manipulation servicing and inspection; ai-enabled; key component of wbs 1.8.2 mda space mda canadian aerospace company (formerly macdonald dettwiler and associates); building canadarm3 under csa contract; heritage from iss canadarm2 and ssrms"
+      "searchText": "1.8 canadarm3 csa - mda space canadian space agency robotic system including 17m large arm, small dexterous arm, and ai autonomy software for external maintenance and element assembly. this work area covers canadarm3. in plain terms, canadian space agency robotic system including 17m large arm, small dexterous arm, and ai autonomy software for external maintenance and element assembly. it rolls up 6 lower-level wbs elements. this branch currently links to 1 active risks out of 1 total tracked risks. its linked schedule runs 2021-01-01 to 2030-06-30 across 11 tasks. the branch also carries 1 tracked documents that help define or control the work. canadarm3 ai autonomy software maturity below required trl mda space / csa open canadarm3 autonomous operations verification plan verification illustrative — draft canadarm3 large arm design fabrication and test (mda) mda space canadarm3 small dexterous arm design fabrication and test mda space canadarm3 ai and autonomous operations software development mda space canadarm3 ground control system development at csa csa canadarm3 external robotic interface hardware for all modules mda space canadarm3 end-to-end integration and verification mda space canadarm3 environmental testing mda space / csa canadarm3 flight acceptance test mda space / nasa canadarm3 delivery and launch on sls artemis v csa / nasa canadarm3 on-orbit commissioning and first light mda space / nasa jsc mod canadarm3 first operational tasking and commissioning complete mda space / nasa jsc mod canadarm3 ca3 next-generation robotic arm system contributed by csa including 17m large arm and small dexterous arm with ai autonomy; built by mda space canadian space agency csa government space agency of canada; contributing canadarm3 robotic system to gateway under implementing arrangement; crew access rights provided in exchange dexterous robotic system drs canadarm3 small arm enabling fine manipulation servicing and inspection; ai-enabled; key component of wbs 1.8.2 mda space mda canadian aerospace company (formerly macdonald dettwiler and associates); building canadarm3 under csa contract; heritage from iss canadarm2 and ssrms"
     },
     {
       "id": "1.8.1",
@@ -18851,7 +18851,7 @@
           ],
           "byStatus": [
             {
-              "label": "Draft",
+              "label": "Illustrative — Draft",
               "count": 1
             }
           ],
@@ -18861,7 +18861,7 @@
               "name": "Canadarm3 Autonomous Operations Verification Plan",
               "type": "Verification",
               "owner": "MDA Space / CSA",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.3",
               "dueDate": "6/30/2028",
               "relatedWbs": "1.8.5",
@@ -18875,7 +18875,7 @@
           "items": []
         }
       },
-      "searchText": "1.8.5 canadarm3 software and artificial intelligence mda space autonomous robotic operations software, ai-enabled inspection algorithms, anomaly detection, and incremental fault recovery autonomy. this work area covers canadarm3 software and artificial intelligence. in plain terms, autonomous robotic operations software, ai-enabled inspection algorithms, anomaly detection, and incremental fault recovery autonomy. it does not break down into smaller wbs elements in this dataset. this branch currently links to 1 active risks out of 1 total tracked risks. its linked schedule runs 2022-01-01 to 2029-09-30 across 1 tasks. the branch also carries 1 tracked documents that help define or control the work. canadarm3 ai autonomy software maturity below required trl mda space / csa open canadarm3 autonomous operations verification plan verification draft canadarm3 ai and autonomous operations software development mda space"
+      "searchText": "1.8.5 canadarm3 software and artificial intelligence mda space autonomous robotic operations software, ai-enabled inspection algorithms, anomaly detection, and incremental fault recovery autonomy. this work area covers canadarm3 software and artificial intelligence. in plain terms, autonomous robotic operations software, ai-enabled inspection algorithms, anomaly detection, and incremental fault recovery autonomy. it does not break down into smaller wbs elements in this dataset. this branch currently links to 1 active risks out of 1 total tracked risks. its linked schedule runs 2022-01-01 to 2029-09-30 across 1 tasks. the branch also carries 1 tracked documents that help define or control the work. canadarm3 ai autonomy software maturity below required trl mda space / csa open canadarm3 autonomous operations verification plan verification illustrative — draft canadarm3 ai and autonomous operations software development mda space"
     },
     {
       "id": "1.8.6",
@@ -19710,11 +19710,11 @@
           ],
           "byStatus": [
             {
-              "label": "Approved",
+              "label": "Illustrative — Baseline",
               "count": 1
             },
             {
-              "label": "Draft",
+              "label": "Illustrative — Draft",
               "count": 1
             }
           ],
@@ -19724,7 +19724,7 @@
               "name": "PPE-HALO Environmental Test Plan",
               "type": "Test Plan",
               "owner": "Northrop Grumman",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "1.3",
               "dueDate": "6/30/2025",
               "relatedWbs": "1.9.2",
@@ -19736,7 +19736,7 @@
               "name": "PPE-HALO Pre-Launch Processing Plan",
               "type": "Operations Plan",
               "owner": "NASA KSC / SpaceX",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.8",
               "dueDate": "6/30/2026",
               "relatedWbs": "1.9.5",
@@ -19772,7 +19772,7 @@
           ]
         }
       },
-      "searchText": "1.9 integration assembly and test nasa jsc / northrop grumman end-to-end integration and environmental testing of gateway elements at ngis gilbert az and ksc; includes gse, hazardous operations, and contamination control. this work area covers integration assembly and test. in plain terms, end-to-end integration and environmental testing of gateway elements at ngis gilbert az and ksc; includes gse, hazardous operations, and contamination control. it rolls up 8 lower-level wbs elements. this branch currently links to 2 active risks out of 2 total tracked risks. its linked schedule runs 2024-01-01 to 2028-04-30 across 13 tasks. the branch also carries 2 tracked documents that help define or control the work. environmental test anomaly requiring hardware rework nasa jsc / ngis open residual supply chain disruption affecting long-lead electronics northrop grumman / maxar monitoring ppe-halo environmental test plan test plan approved ppe-halo pre-launch processing plan operations plan draft contamination control plan implementation throughout ia-t nasa jsc ppe-halo mechanical integration at ngis gilbert az northrop grumman ppe-halo integrated system test northrop grumman / nasa jsc ppe-halo acoustic and vibration environmental test northrop grumman ppe-halo thermal vacuum environmental test northrop grumman / nasa ppe-halo electromagnetic compatibility rf testing northrop grumman esprit lunar link final integration onto halo assembly thales alenia space / northrop ppe-halo pre-shipment review nasa jsc / northrop ppe-halo transport to kennedy space center northrop grumman / nasa ksc ksc payload processing at payload hazardous servicing facility spacex / nasa ksc ppe-halo xenon and rcs propellant loading spacex / nasa ksc launch site hazardous servicing final operations spacex / nasa ksc ppe-halo initial on-orbit test nasa jsc mod ground support equipment gse test and handling equipment used at manufacturing facilities and launch sites; not flight hardware but critical for processing; wbs 1.9.6 kennedy space center ksc nasa launch facility in florida; launch site for ppe-halo on falcon heavy (t-126 through t-132); payload processing per t-127 at phsf payload hazardous servicing facility phsf ksc facility for propellant loading and hazardous operations on spacecraft; ppe-halo processed at phsf per t-127 and t-128 before falcon heavy launch"
+      "searchText": "1.9 integration assembly and test nasa jsc / northrop grumman end-to-end integration and environmental testing of gateway elements at ngis gilbert az and ksc; includes gse, hazardous operations, and contamination control. this work area covers integration assembly and test. in plain terms, end-to-end integration and environmental testing of gateway elements at ngis gilbert az and ksc; includes gse, hazardous operations, and contamination control. it rolls up 8 lower-level wbs elements. this branch currently links to 2 active risks out of 2 total tracked risks. its linked schedule runs 2024-01-01 to 2028-04-30 across 13 tasks. the branch also carries 2 tracked documents that help define or control the work. environmental test anomaly requiring hardware rework nasa jsc / ngis open residual supply chain disruption affecting long-lead electronics northrop grumman / maxar monitoring ppe-halo environmental test plan test plan illustrative — baseline ppe-halo pre-launch processing plan operations plan illustrative — draft contamination control plan implementation throughout ia-t nasa jsc ppe-halo mechanical integration at ngis gilbert az northrop grumman ppe-halo integrated system test northrop grumman / nasa jsc ppe-halo acoustic and vibration environmental test northrop grumman ppe-halo thermal vacuum environmental test northrop grumman / nasa ppe-halo electromagnetic compatibility rf testing northrop grumman esprit lunar link final integration onto halo assembly thales alenia space / northrop ppe-halo pre-shipment review nasa jsc / northrop ppe-halo transport to kennedy space center northrop grumman / nasa ksc ksc payload processing at payload hazardous servicing facility spacex / nasa ksc ppe-halo xenon and rcs propellant loading spacex / nasa ksc launch site hazardous servicing final operations spacex / nasa ksc ppe-halo initial on-orbit test nasa jsc mod ground support equipment gse test and handling equipment used at manufacturing facilities and launch sites; not flight hardware but critical for processing; wbs 1.9.6 kennedy space center ksc nasa launch facility in florida; launch site for ppe-halo on falcon heavy (t-126 through t-132); payload processing per t-127 at phsf payload hazardous servicing facility phsf ksc facility for propellant loading and hazardous operations on spacecraft; ppe-halo processed at phsf per t-127 and t-128 before falcon heavy launch"
     },
     {
       "id": "1.9.1",
@@ -20219,7 +20219,7 @@
           ],
           "byStatus": [
             {
-              "label": "Approved",
+              "label": "Illustrative — Baseline",
               "count": 1
             }
           ],
@@ -20229,7 +20229,7 @@
               "name": "PPE-HALO Environmental Test Plan",
               "type": "Test Plan",
               "owner": "Northrop Grumman",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "1.3",
               "dueDate": "6/30/2025",
               "relatedWbs": "1.9.2",
@@ -20243,7 +20243,7 @@
           "items": []
         }
       },
-      "searchText": "1.9.2 environmental testing nasa jsc / ngis acoustic, vibration, thermal vacuum, electromagnetic compatibility (emc), and structural qualification testing of ppe-halo integrated stack. this work area covers environmental testing. in plain terms, acoustic, vibration, thermal vacuum, electromagnetic compatibility (emc), and structural qualification testing of ppe-halo integrated stack. it does not break down into smaller wbs elements in this dataset. this branch currently links to 1 active risks out of 1 total tracked risks. its linked schedule runs 2026-02-01 to 2026-09-30 across 2 tasks. the branch also carries 1 tracked documents that help define or control the work. environmental test anomaly requiring hardware rework nasa jsc / ngis open ppe-halo environmental test plan test plan approved ppe-halo acoustic and vibration environmental test northrop grumman ppe-halo thermal vacuum environmental test northrop grumman / nasa"
+      "searchText": "1.9.2 environmental testing nasa jsc / ngis acoustic, vibration, thermal vacuum, electromagnetic compatibility (emc), and structural qualification testing of ppe-halo integrated stack. this work area covers environmental testing. in plain terms, acoustic, vibration, thermal vacuum, electromagnetic compatibility (emc), and structural qualification testing of ppe-halo integrated stack. it does not break down into smaller wbs elements in this dataset. this branch currently links to 1 active risks out of 1 total tracked risks. its linked schedule runs 2026-02-01 to 2026-09-30 across 2 tasks. the branch also carries 1 tracked documents that help define or control the work. environmental test anomaly requiring hardware rework nasa jsc / ngis open ppe-halo environmental test plan test plan illustrative — baseline ppe-halo acoustic and vibration environmental test northrop grumman ppe-halo thermal vacuum environmental test northrop grumman / nasa"
     },
     {
       "id": "1.9.3",
@@ -20813,7 +20813,7 @@
           ],
           "byStatus": [
             {
-              "label": "Draft",
+              "label": "Illustrative — Draft",
               "count": 1
             }
           ],
@@ -20823,7 +20823,7 @@
               "name": "PPE-HALO Pre-Launch Processing Plan",
               "type": "Operations Plan",
               "owner": "NASA KSC / SpaceX",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.8",
               "dueDate": "6/30/2026",
               "relatedWbs": "1.9.5",
@@ -20852,7 +20852,7 @@
           ]
         }
       },
-      "searchText": "1.9.5 pre-launch processing at launch site spacex / nasa ksc transportation to kennedy space center phsf, mate to falcon heavy fairing, final checkouts, encapsulation, and countdown preparations. this work area covers pre-launch processing at launch site. in plain terms, transportation to kennedy space center phsf, mate to falcon heavy fairing, final checkouts, encapsulation, and countdown preparations. it does not break down into smaller wbs elements in this dataset. there are no linked risks in the current register for this branch. its linked schedule runs 2027-01-01 to 2027-03-31 across 2 tasks. the branch also carries 1 tracked documents that help define or control the work. ppe-halo pre-launch processing plan operations plan draft ppe-halo transport to kennedy space center northrop grumman / nasa ksc ksc payload processing at payload hazardous servicing facility spacex / nasa ksc kennedy space center ksc nasa launch facility in florida; launch site for ppe-halo on falcon heavy (t-126 through t-132); payload processing per t-127 at phsf payload hazardous servicing facility phsf ksc facility for propellant loading and hazardous operations on spacecraft; ppe-halo processed at phsf per t-127 and t-128 before falcon heavy launch"
+      "searchText": "1.9.5 pre-launch processing at launch site spacex / nasa ksc transportation to kennedy space center phsf, mate to falcon heavy fairing, final checkouts, encapsulation, and countdown preparations. this work area covers pre-launch processing at launch site. in plain terms, transportation to kennedy space center phsf, mate to falcon heavy fairing, final checkouts, encapsulation, and countdown preparations. it does not break down into smaller wbs elements in this dataset. there are no linked risks in the current register for this branch. its linked schedule runs 2027-01-01 to 2027-03-31 across 2 tasks. the branch also carries 1 tracked documents that help define or control the work. ppe-halo pre-launch processing plan operations plan illustrative — draft ppe-halo transport to kennedy space center northrop grumman / nasa ksc ksc payload processing at payload hazardous servicing facility spacex / nasa ksc kennedy space center ksc nasa launch facility in florida; launch site for ppe-halo on falcon heavy (t-126 through t-132); payload processing per t-127 at phsf payload hazardous servicing facility phsf ksc facility for propellant loading and hazardous operations on spacecraft; ppe-halo processed at phsf per t-127 and t-128 before falcon heavy launch"
     },
     {
       "id": "1.9.6",
@@ -21878,7 +21878,7 @@
           ],
           "byStatus": [
             {
-              "label": "Draft",
+              "label": "Illustrative — Draft",
               "count": 1
             }
           ],
@@ -21888,7 +21888,7 @@
               "name": "PPE-HALO Launch Campaign Plan",
               "type": "Launch Plan",
               "owner": "Maxar / SpaceX / NASA",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.5",
               "dueDate": "9/30/2026",
               "relatedWbs": "1.10.1",
@@ -21938,7 +21938,7 @@
           ]
         }
       },
-      "searchText": "1.10 launch services spacex / nasa launch vehicle procurement and mission integration services for all gateway elements across multiple launches 2027-2031. this work area covers launch services. in plain terms, launch vehicle procurement and mission integration services for all gateway elements across multiple launches 2027-2031. it rolls up 6 lower-level wbs elements. this branch currently links to 2 active risks out of 2 total tracked risks. its linked schedule runs 2025-01-01 to 2030-10-01 across 10 tasks. the branch also carries 1 tracked documents that help define or control the work. falcon heavy launch window constraint or manifest slip spacex / nasa launch services open sls block 1b unavailability for artemis iv i-hab launch nasa msfc / boeing open ppe-halo launch campaign plan launch plan draft launch site range safety documentation and certification nasa ksc / usaf launch readiness review - ppe-halo falcon heavy nasa jsc falcon heavy vehicle mate and launch pad operations spacex ppe-halo launch on falcon heavy - l-day spacex artemis iv launch readiness review nasa jsc artemis iv launch - sls block 1b with orion and i-hab nasa / boeing esprit lunar view launch campaign preparation esa / commercial launch provider esprit lunar view launch esa / spacex (tbc) uae airlock launch campaign preparation mbrsc / nasa ksc uae airlock launch nasa / commercial tbd exploration upper stage eus upper stage for sls block 1b providing additional performance to lunar orbit; required for i-hab co-manifested launch on artemis iv; development risk identified as r-013 falcon heavy fh spacex heavy-lift launch vehicle using three falcon 9 first stage cores; used for ppe-halo launch; $331.8m contract; expendable block 5 configuration for gateway mission launch readiness review lrr final major review before launch certifying vehicle spacecraft ground systems and operations team are ready; ppe-halo lrr at m-023 per t-131 space launch system sls nasa heavy-lift launch vehicle; block 1b with exploration upper stage used for artemis iv carrying orion crew and i-hab co-manifested; nasa/boeing contract trans-lunar injection tli propulsive maneuver accelerating spacecraft from earth parking orbit to lunar transfer trajectory; ppe-halo placed on nrho transit trajectory after t-132 falcon heavy launch"
+      "searchText": "1.10 launch services spacex / nasa launch vehicle procurement and mission integration services for all gateway elements across multiple launches 2027-2031. this work area covers launch services. in plain terms, launch vehicle procurement and mission integration services for all gateway elements across multiple launches 2027-2031. it rolls up 6 lower-level wbs elements. this branch currently links to 2 active risks out of 2 total tracked risks. its linked schedule runs 2025-01-01 to 2030-10-01 across 10 tasks. the branch also carries 1 tracked documents that help define or control the work. falcon heavy launch window constraint or manifest slip spacex / nasa launch services open sls block 1b unavailability for artemis iv i-hab launch nasa msfc / boeing open ppe-halo launch campaign plan launch plan illustrative — draft launch site range safety documentation and certification nasa ksc / usaf launch readiness review - ppe-halo falcon heavy nasa jsc falcon heavy vehicle mate and launch pad operations spacex ppe-halo launch on falcon heavy - l-day spacex artemis iv launch readiness review nasa jsc artemis iv launch - sls block 1b with orion and i-hab nasa / boeing esprit lunar view launch campaign preparation esa / commercial launch provider esprit lunar view launch esa / spacex (tbc) uae airlock launch campaign preparation mbrsc / nasa ksc uae airlock launch nasa / commercial tbd exploration upper stage eus upper stage for sls block 1b providing additional performance to lunar orbit; required for i-hab co-manifested launch on artemis iv; development risk identified as r-013 falcon heavy fh spacex heavy-lift launch vehicle using three falcon 9 first stage cores; used for ppe-halo launch; $331.8m contract; expendable block 5 configuration for gateway mission launch readiness review lrr final major review before launch certifying vehicle spacecraft ground systems and operations team are ready; ppe-halo lrr at m-023 per t-131 space launch system sls nasa heavy-lift launch vehicle; block 1b with exploration upper stage used for artemis iv carrying orion crew and i-hab co-manifested; nasa/boeing contract trans-lunar injection tli propulsive maneuver accelerating spacecraft from earth parking orbit to lunar transfer trajectory; ppe-halo placed on nrho transit trajectory after t-132 falcon heavy launch"
     },
     {
       "id": "1.10.1",
@@ -22214,7 +22214,7 @@
           ],
           "byStatus": [
             {
-              "label": "Draft",
+              "label": "Illustrative — Draft",
               "count": 1
             }
           ],
@@ -22224,7 +22224,7 @@
               "name": "PPE-HALO Launch Campaign Plan",
               "type": "Launch Plan",
               "owner": "Maxar / SpaceX / NASA",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.5",
               "dueDate": "9/30/2026",
               "relatedWbs": "1.10.1",
@@ -22260,7 +22260,7 @@
           ]
         }
       },
-      "searchText": "1.10.1 ppe-halo launch (falcon heavy block 5) spacex spacex falcon heavy block 5 expendable launch of ppe-halo stack; $331.8m firm-fixed-price contract; net april 2027 from ksc lc-39a. this work area covers ppe-halo launch (falcon heavy block 5). in plain terms, spacex falcon heavy block 5 expendable launch of ppe-halo stack; $331.8m firm-fixed-price contract; net april 2027 from ksc lc-39a. it does not break down into smaller wbs elements in this dataset. this branch currently links to 1 active risks out of 1 total tracked risks. its linked schedule runs 2026-11-01 to 2027-04-30 across 3 tasks. the branch also carries 1 tracked documents that help define or control the work. falcon heavy launch window constraint or manifest slip spacex / nasa launch services open ppe-halo launch campaign plan launch plan draft launch readiness review - ppe-halo falcon heavy nasa jsc falcon heavy vehicle mate and launch pad operations spacex ppe-halo launch on falcon heavy - l-day spacex falcon heavy fh spacex heavy-lift launch vehicle using three falcon 9 first stage cores; used for ppe-halo launch; $331.8m contract; expendable block 5 configuration for gateway mission launch readiness review lrr final major review before launch certifying vehicle spacecraft ground systems and operations team are ready; ppe-halo lrr at m-023 per t-131 trans-lunar injection tli propulsive maneuver accelerating spacecraft from earth parking orbit to lunar transfer trajectory; ppe-halo placed on nrho transit trajectory after t-132 falcon heavy launch"
+      "searchText": "1.10.1 ppe-halo launch (falcon heavy block 5) spacex spacex falcon heavy block 5 expendable launch of ppe-halo stack; $331.8m firm-fixed-price contract; net april 2027 from ksc lc-39a. this work area covers ppe-halo launch (falcon heavy block 5). in plain terms, spacex falcon heavy block 5 expendable launch of ppe-halo stack; $331.8m firm-fixed-price contract; net april 2027 from ksc lc-39a. it does not break down into smaller wbs elements in this dataset. this branch currently links to 1 active risks out of 1 total tracked risks. its linked schedule runs 2026-11-01 to 2027-04-30 across 3 tasks. the branch also carries 1 tracked documents that help define or control the work. falcon heavy launch window constraint or manifest slip spacex / nasa launch services open ppe-halo launch campaign plan launch plan illustrative — draft launch readiness review - ppe-halo falcon heavy nasa jsc falcon heavy vehicle mate and launch pad operations spacex ppe-halo launch on falcon heavy - l-day spacex falcon heavy fh spacex heavy-lift launch vehicle using three falcon 9 first stage cores; used for ppe-halo launch; $331.8m contract; expendable block 5 configuration for gateway mission launch readiness review lrr final major review before launch certifying vehicle spacecraft ground systems and operations team are ready; ppe-halo lrr at m-023 per t-131 trans-lunar injection tli propulsive maneuver accelerating spacecraft from earth parking orbit to lunar transfer trajectory; ppe-halo placed on nrho transit trajectory after t-132 falcon heavy launch"
     },
     {
       "id": "1.10.2",
@@ -23718,11 +23718,11 @@
           ],
           "byStatus": [
             {
-              "label": "Approved",
+              "label": "Illustrative — Baseline",
               "count": 1
             },
             {
-              "label": "In Review",
+              "label": "Illustrative — In Review",
               "count": 1
             }
           ],
@@ -23732,7 +23732,7 @@
               "name": "Gateway Data Management Plan",
               "type": "Data Management",
               "owner": "NASA JSC",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "2",
               "dueDate": "12/1/2022",
               "relatedWbs": "1.11.4",
@@ -23744,7 +23744,7 @@
               "name": "DSN Contact Time Allocation Agreement",
               "type": "Agreement",
               "owner": "NASA JPL / JSC",
-              "status": "In Review",
+              "status": "Illustrative — In Review",
               "version": "0.9",
               "dueDate": "9/30/2026",
               "relatedWbs": "1.11.2",
@@ -23794,7 +23794,7 @@
           ]
         }
       },
-      "searchText": "1.11 ground systems nasa jsc / jpl / gsfc ground-based infrastructure including mission control, deep space network integration, flight dynamics, data management, and partner interfaces. this work area covers ground systems. in plain terms, ground-based infrastructure including mission control, deep space network integration, flight dynamics, data management, and partner interfaces. it rolls up 6 lower-level wbs elements. this branch currently links to 1 active risks out of 1 total tracked risks. its linked schedule runs 2022-01-01 to 2027-12-31 across 7 tasks. the branch also carries 2 tracked documents that help define or control the work. dsn capacity contention during crewed operations nasa jpl / jsc open gateway data management plan data management approved dsn contact time allocation agreement agreement in review mcc-h gateway flight control room development nasa jsc mission data management system development nasa jsc fdf nrho trajectory operations software development nasa gsfc cybersecurity and information assurance accreditation nasa jsc international partner ground system interface implementation nasa jsc dsn contact time allocation and link budget certification nasa jpl ground systems end-to-end integration test nasa jsc authority to operate ato cybersecurity accreditation under fisma (federal information security modernization act) certifying that a system is authorized for operation after security risk assessment deep space network dsn nasa global antenna network providing communications with deep space missions; operated by jpl from goldstone ca madrid spain and canberra australia; gateway integration per t-142 federal information security modernization act fisma us law requiring federal agencies to develop implement and maintain information security programs; gateway mcc-h requires fisma-compliant accreditation (ato) per t-145 flight dynamics facility fdf facility at gsfc providing nrho trajectory determination stationkeeping maneuver planning orbit maintenance and conjunction assessment; critical for t-134 and t-135 mission control center houston mcc-h nasa johnson space center facility housing flight control rooms; dedicated gateway flight control room being developed under t-141; hosts ~50 controller workstations"
+      "searchText": "1.11 ground systems nasa jsc / jpl / gsfc ground-based infrastructure including mission control, deep space network integration, flight dynamics, data management, and partner interfaces. this work area covers ground systems. in plain terms, ground-based infrastructure including mission control, deep space network integration, flight dynamics, data management, and partner interfaces. it rolls up 6 lower-level wbs elements. this branch currently links to 1 active risks out of 1 total tracked risks. its linked schedule runs 2022-01-01 to 2027-12-31 across 7 tasks. the branch also carries 2 tracked documents that help define or control the work. dsn capacity contention during crewed operations nasa jpl / jsc open gateway data management plan data management illustrative — baseline dsn contact time allocation agreement agreement illustrative — in review mcc-h gateway flight control room development nasa jsc mission data management system development nasa jsc fdf nrho trajectory operations software development nasa gsfc cybersecurity and information assurance accreditation nasa jsc international partner ground system interface implementation nasa jsc dsn contact time allocation and link budget certification nasa jpl ground systems end-to-end integration test nasa jsc authority to operate ato cybersecurity accreditation under fisma (federal information security modernization act) certifying that a system is authorized for operation after security risk assessment deep space network dsn nasa global antenna network providing communications with deep space missions; operated by jpl from goldstone ca madrid spain and canberra australia; gateway integration per t-142 federal information security modernization act fisma us law requiring federal agencies to develop implement and maintain information security programs; gateway mcc-h requires fisma-compliant accreditation (ato) per t-145 flight dynamics facility fdf facility at gsfc providing nrho trajectory determination stationkeeping maneuver planning orbit maintenance and conjunction assessment; critical for t-134 and t-135 mission control center houston mcc-h nasa johnson space center facility housing flight control rooms; dedicated gateway flight control room being developed under t-141; hosts ~50 controller workstations"
     },
     {
       "id": "1.11.1",
@@ -24300,7 +24300,7 @@
           ],
           "byStatus": [
             {
-              "label": "In Review",
+              "label": "Illustrative — In Review",
               "count": 1
             }
           ],
@@ -24310,7 +24310,7 @@
               "name": "DSN Contact Time Allocation Agreement",
               "type": "Agreement",
               "owner": "NASA JPL / JSC",
-              "status": "In Review",
+              "status": "Illustrative — In Review",
               "version": "0.9",
               "dueDate": "9/30/2026",
               "relatedWbs": "1.11.2",
@@ -24332,7 +24332,7 @@
           ]
         }
       },
-      "searchText": "1.11.2 deep space network integration nasa jpl dsn antenna scheduling agreements, ka/x-band link budget certification, contact time allocation, and operational interagency agreements. this work area covers deep space network integration. in plain terms, dsn antenna scheduling agreements, ka/x-band link budget certification, contact time allocation, and operational interagency agreements. it does not break down into smaller wbs elements in this dataset. this branch currently links to 1 active risks out of 1 total tracked risks. its linked schedule runs 2025-01-01 to 2027-03-31 across 1 tasks. the branch also carries 1 tracked documents that help define or control the work. dsn capacity contention during crewed operations nasa jpl / jsc open dsn contact time allocation agreement agreement in review dsn contact time allocation and link budget certification nasa jpl deep space network dsn nasa global antenna network providing communications with deep space missions; operated by jpl from goldstone ca madrid spain and canberra australia; gateway integration per t-142"
+      "searchText": "1.11.2 deep space network integration nasa jpl dsn antenna scheduling agreements, ka/x-band link budget certification, contact time allocation, and operational interagency agreements. this work area covers deep space network integration. in plain terms, dsn antenna scheduling agreements, ka/x-band link budget certification, contact time allocation, and operational interagency agreements. it does not break down into smaller wbs elements in this dataset. this branch currently links to 1 active risks out of 1 total tracked risks. its linked schedule runs 2025-01-01 to 2027-03-31 across 1 tasks. the branch also carries 1 tracked documents that help define or control the work. dsn capacity contention during crewed operations nasa jpl / jsc open dsn contact time allocation agreement agreement illustrative — in review dsn contact time allocation and link budget certification nasa jpl deep space network dsn nasa global antenna network providing communications with deep space missions; operated by jpl from goldstone ca madrid spain and canberra australia; gateway integration per t-142"
     },
     {
       "id": "1.11.3",
@@ -24803,7 +24803,7 @@
           ],
           "byStatus": [
             {
-              "label": "Approved",
+              "label": "Illustrative — Baseline",
               "count": 1
             }
           ],
@@ -24813,7 +24813,7 @@
               "name": "Gateway Data Management Plan",
               "type": "Data Management",
               "owner": "NASA JSC",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "2",
               "dueDate": "12/1/2022",
               "relatedWbs": "1.11.4",
@@ -24827,7 +24827,7 @@
           "items": []
         }
       },
-      "searchText": "1.11.4 mission data management systems nasa jsc telemetry processing, data archiving and distribution, science data downlink pipeline, and onboard software upload capability. this work area covers mission data management systems. in plain terms, telemetry processing, data archiving and distribution, science data downlink pipeline, and onboard software upload capability. it does not break down into smaller wbs elements in this dataset. there are no linked risks in the current register for this branch. its linked schedule runs 2022-01-01 to 2026-12-31 across 1 tasks. the branch also carries 1 tracked documents that help define or control the work. gateway data management plan data management approved mission data management system development nasa jsc"
+      "searchText": "1.11.4 mission data management systems nasa jsc telemetry processing, data archiving and distribution, science data downlink pipeline, and onboard software upload capability. this work area covers mission data management systems. in plain terms, telemetry processing, data archiving and distribution, science data downlink pipeline, and onboard software upload capability. it does not break down into smaller wbs elements in this dataset. there are no linked risks in the current register for this branch. its linked schedule runs 2022-01-01 to 2026-12-31 across 1 tasks. the branch also carries 1 tracked documents that help define or control the work. gateway data management plan data management illustrative — baseline mission data management system development nasa jsc"
     },
     {
       "id": "1.11.5",
@@ -25825,15 +25825,15 @@
           ],
           "byStatus": [
             {
-              "label": "In Work",
+              "label": "Illustrative — In Work",
               "count": 2
             },
             {
-              "label": "Approved",
+              "label": "Illustrative — Baseline",
               "count": 1
             },
             {
-              "label": "Draft",
+              "label": "Illustrative — Draft",
               "count": 1
             }
           ],
@@ -25843,7 +25843,7 @@
               "name": "Gateway Concept of Operations (ConOps)",
               "type": "Operations Plan",
               "owner": "NASA JSC MOD",
-              "status": "Approved",
+              "status": "Illustrative — Baseline",
               "version": "3.5",
               "dueDate": "12/31/2023",
               "relatedWbs": "1.12",
@@ -25855,7 +25855,7 @@
               "name": "Flight Operations Plan - Artemis IV (FOP-IV)",
               "type": "Operations Plan",
               "owner": "NASA JSC MOD",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "version": "1.2",
               "dueDate": "12/31/2027",
               "relatedWbs": "1.12.1",
@@ -25867,7 +25867,7 @@
               "name": "Gateway Crew Training Plan (CTP)",
               "type": "Training",
               "owner": "NASA JSC Crew Office",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "version": "1.4",
               "dueDate": "6/30/2026",
               "relatedWbs": "1.12.2",
@@ -25879,7 +25879,7 @@
               "name": "Gateway Emergency Procedures Handbook",
               "type": "Operations Plan",
               "owner": "NASA JSC MOD",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.6",
               "dueDate": "6/30/2027",
               "relatedWbs": "1.12.2",
@@ -25915,7 +25915,7 @@
           ]
         }
       },
-      "searchText": "1.12 mission operations nasa jsc personnel, training, procedures, mission planning, science coordination, crew health, and visiting vehicle operations for gateway crewed and uncrewed phases. this work area covers mission operations. in plain terms, personnel, training, procedures, mission planning, science coordination, crew health, and visiting vehicle operations for gateway crewed and uncrewed phases. it rolls up 8 lower-level wbs elements. this branch currently links to 1 active risks out of 1 total tracked risks. its linked schedule runs 2024-01-01 to 2028-11-10 across 12 tasks. the branch also carries 4 tracked documents that help define or control the work. communication blackout periods in nrho affecting crew safety nasa jsc mod open gateway concept of operations (conops) operations plan approved flight operations plan - artemis iv (fop-iv) operations plan in work gateway crew training plan (ctp) training in work gateway emergency procedures handbook operations plan draft crew health and medical protocols for nrho environment nasa jsc hrp gateway flight rules development nasa jsc mod gateway crew training curriculum development nasa jsc crew office international operations coordination framework development nasa jsc science and payload operations plan development nasa jsc / science office visiting vehicle operations support planning nasa jsc mod flight operations team recruitment and certification nasa jsc gateway emergency procedures development and verification nasa jsc mod artemis iv crew gateway training campaign nasa jsc crew office mission simulation campaign for artemis iv readiness nasa jsc mod orion first docking at halo - first crewed gateway visit nasa jsc mod first crewed activation of gateway systems artemis iv artemis iv crew / nasa jsc mod concept of operations conops document describing the operational concept for a system including users activities workflows and environment; gateway conops is cd-022 flight operations team fot flight directors flight controllers and supporting specialists providing 24/7 coverage during crewed gateway missions; certification completed under t-150 mission operations directorate mod nasa jsc directorate responsible for flight operations for all human spaceflight missions; responsible for gateway wbs 1.12 staffing and training"
+      "searchText": "1.12 mission operations nasa jsc personnel, training, procedures, mission planning, science coordination, crew health, and visiting vehicle operations for gateway crewed and uncrewed phases. this work area covers mission operations. in plain terms, personnel, training, procedures, mission planning, science coordination, crew health, and visiting vehicle operations for gateway crewed and uncrewed phases. it rolls up 8 lower-level wbs elements. this branch currently links to 1 active risks out of 1 total tracked risks. its linked schedule runs 2024-01-01 to 2028-11-10 across 12 tasks. the branch also carries 4 tracked documents that help define or control the work. communication blackout periods in nrho affecting crew safety nasa jsc mod open gateway concept of operations (conops) operations plan illustrative — baseline flight operations plan - artemis iv (fop-iv) operations plan illustrative — in work gateway crew training plan (ctp) training illustrative — in work gateway emergency procedures handbook operations plan illustrative — draft crew health and medical protocols for nrho environment nasa jsc hrp gateway flight rules development nasa jsc mod gateway crew training curriculum development nasa jsc crew office international operations coordination framework development nasa jsc science and payload operations plan development nasa jsc / science office visiting vehicle operations support planning nasa jsc mod flight operations team recruitment and certification nasa jsc gateway emergency procedures development and verification nasa jsc mod artemis iv crew gateway training campaign nasa jsc crew office mission simulation campaign for artemis iv readiness nasa jsc mod orion first docking at halo - first crewed gateway visit nasa jsc mod first crewed activation of gateway systems artemis iv artemis iv crew / nasa jsc mod concept of operations conops document describing the operational concept for a system including users activities workflows and environment; gateway conops is cd-022 flight operations team fot flight directors flight controllers and supporting specialists providing 24/7 coverage during crewed gateway missions; certification completed under t-150 mission operations directorate mod nasa jsc directorate responsible for flight operations for all human spaceflight missions; responsible for gateway wbs 1.12 staffing and training"
     },
     {
       "id": "1.12.1",
@@ -26143,7 +26143,7 @@
           ],
           "byStatus": [
             {
-              "label": "In Work",
+              "label": "Illustrative — In Work",
               "count": 1
             }
           ],
@@ -26153,7 +26153,7 @@
               "name": "Flight Operations Plan - Artemis IV (FOP-IV)",
               "type": "Operations Plan",
               "owner": "NASA JSC MOD",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "version": "1.2",
               "dueDate": "12/31/2027",
               "relatedWbs": "1.12.1",
@@ -26175,7 +26175,7 @@
           ]
         }
       },
-      "searchText": "1.12.1 flight operations team nasa jsc flight directors, flight controllers, mission operations directorate (mod) staffing, shift scheduling, and certification program for crewed gateway missions. this work area covers flight operations team. in plain terms, flight directors, flight controllers, mission operations directorate (mod) staffing, shift scheduling, and certification program for crewed gateway missions. it does not break down into smaller wbs elements in this dataset. there are no linked risks in the current register for this branch. its linked schedule runs 2025-06-01 to 2028-11-10 across 3 tasks. the branch also carries 1 tracked documents that help define or control the work. flight operations plan - artemis iv (fop-iv) operations plan in work flight operations team recruitment and certification nasa jsc orion first docking at halo - first crewed gateway visit nasa jsc mod first crewed activation of gateway systems artemis iv artemis iv crew / nasa jsc mod flight operations team fot flight directors flight controllers and supporting specialists providing 24/7 coverage during crewed gateway missions; certification completed under t-150"
+      "searchText": "1.12.1 flight operations team nasa jsc flight directors, flight controllers, mission operations directorate (mod) staffing, shift scheduling, and certification program for crewed gateway missions. this work area covers flight operations team. in plain terms, flight directors, flight controllers, mission operations directorate (mod) staffing, shift scheduling, and certification program for crewed gateway missions. it does not break down into smaller wbs elements in this dataset. there are no linked risks in the current register for this branch. its linked schedule runs 2025-06-01 to 2028-11-10 across 3 tasks. the branch also carries 1 tracked documents that help define or control the work. flight operations plan - artemis iv (fop-iv) operations plan illustrative — in work flight operations team recruitment and certification nasa jsc orion first docking at halo - first crewed gateway visit nasa jsc mod first crewed activation of gateway systems artemis iv artemis iv crew / nasa jsc mod flight operations team fot flight directors flight controllers and supporting specialists providing 24/7 coverage during crewed gateway missions; certification completed under t-150"
     },
     {
       "id": "1.12.2",
@@ -26386,11 +26386,11 @@
           ],
           "byStatus": [
             {
-              "label": "Draft",
+              "label": "Illustrative — Draft",
               "count": 1
             },
             {
-              "label": "In Work",
+              "label": "Illustrative — In Work",
               "count": 1
             }
           ],
@@ -26400,7 +26400,7 @@
               "name": "Gateway Crew Training Plan (CTP)",
               "type": "Training",
               "owner": "NASA JSC Crew Office",
-              "status": "In Work",
+              "status": "Illustrative — In Work",
               "version": "1.4",
               "dueDate": "6/30/2026",
               "relatedWbs": "1.12.2",
@@ -26412,7 +26412,7 @@
               "name": "Gateway Emergency Procedures Handbook",
               "type": "Operations Plan",
               "owner": "NASA JSC MOD",
-              "status": "Draft",
+              "status": "Illustrative — Draft",
               "version": "0.6",
               "dueDate": "6/30/2027",
               "relatedWbs": "1.12.2",
@@ -26426,7 +26426,7 @@
           "items": []
         }
       },
-      "searchText": "1.12.2 crew training and procedures nasa jsc gateway systems training for artemis crews, eva training, emergency procedures development, and flight procedures verification and validation. this work area covers crew training and procedures. in plain terms, gateway systems training for artemis crews, eva training, emergency procedures development, and flight procedures verification and validation. it does not break down into smaller wbs elements in this dataset. there are no linked risks in the current register for this branch. its linked schedule runs 2025-01-01 to 2028-09-30 across 3 tasks. the branch also carries 2 tracked documents that help define or control the work. gateway crew training plan (ctp) training in work gateway emergency procedures handbook operations plan draft gateway crew training curriculum development nasa jsc crew office gateway emergency procedures development and verification nasa jsc mod artemis iv crew gateway training campaign nasa jsc crew office"
+      "searchText": "1.12.2 crew training and procedures nasa jsc gateway systems training for artemis crews, eva training, emergency procedures development, and flight procedures verification and validation. this work area covers crew training and procedures. in plain terms, gateway systems training for artemis crews, eva training, emergency procedures development, and flight procedures verification and validation. it does not break down into smaller wbs elements in this dataset. there are no linked risks in the current register for this branch. its linked schedule runs 2025-01-01 to 2028-09-30 across 3 tasks. the branch also carries 2 tracked documents that help define or control the work. gateway crew training plan (ctp) training illustrative — in work gateway emergency procedures handbook operations plan illustrative — draft gateway crew training curriculum development nasa jsc crew office gateway emergency procedures development and verification nasa jsc mod artemis iv crew gateway training campaign nasa jsc crew office"
     },
     {
       "id": "1.12.3",

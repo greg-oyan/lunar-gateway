@@ -411,6 +411,8 @@ function sourceTone(authorityTier) {
   switch (authorityTier) {
     case 'authoritative_public':
       return 'brand';
+    case 'illustrative_by_greg_oyan':
+      return 'plum';
     case 'internal_controlled':
       return 'forest';
     case 'internal_working':
@@ -426,12 +428,14 @@ function sourceTypeLabel(authorityTier) {
   switch (authorityTier) {
     case 'authoritative_public':
       return 'Public source';
+    case 'illustrative_by_greg_oyan':
+      return 'Illustrative, by Greg Oyan';
     case 'internal_controlled':
-      return 'Controlled internal source';
+      return 'Illustrative, by Greg Oyan';
     case 'internal_working':
-      return 'Working internal source';
+      return 'Illustrative, by Greg Oyan';
     case 'credible_partner':
-      return 'Partner source';
+      return 'Public source (partner)';
     default:
       return 'Linked source';
   }

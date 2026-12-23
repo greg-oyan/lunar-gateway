@@ -67,6 +67,11 @@ test.describe('All 8 pages smoke & accessibility', () => {
         return bad;
       });
       expect(unnamed, `Unnamed interactive controls on ${path}`).toEqual([]);
+
+      // Verify illustrative disclaimer and GAO pause notice appear on every page
+      const bodyText = await page.locator('body').innerText();
+      expect(bodyText).toContain('Illustrative data built from public NASA material. Not actual contract values or an official government position.');
+      expect(bodyText).toContain('Plan as of early 2026 - NASA paused Gateway in March 2026 (GAO-26-108556');
     });
   }
 });

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-06-11T21:51:12.786Z",
+  "generatedAt": "2026-12-23T22:39:37.651Z",
   "app": {
     "title": "Gateway Cost Explorer",
     "subtitle": "This is where the program cost comes from, how it is distributed over time, and why the estimate looks the way it does.",
@@ -1475,22 +1475,22 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         },
         {
@@ -1866,15 +1866,15 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -2052,15 +2052,15 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -2167,15 +2167,15 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -2282,15 +2282,15 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -2397,15 +2397,15 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -2512,15 +2512,15 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -2627,15 +2627,15 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -2742,15 +2742,15 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -3010,15 +3010,15 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         },
         {
@@ -3214,15 +3214,15 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         },
         {
@@ -3337,15 +3337,15 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         },
         {
@@ -3472,15 +3472,15 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         },
         {
@@ -3595,15 +3595,15 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         },
         {
@@ -3718,15 +3718,15 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         },
         {
@@ -3841,15 +3841,15 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         },
         {
@@ -3964,15 +3964,15 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         },
         {
@@ -4087,15 +4087,15 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         },
         {
@@ -4373,15 +4373,15 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -4577,15 +4577,15 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -4700,15 +4700,15 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -4823,15 +4823,15 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -4946,15 +4946,15 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -5069,15 +5069,15 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -5192,15 +5192,15 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -5315,15 +5315,15 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -5438,15 +5438,15 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -7149,8 +7149,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -7345,8 +7345,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -7460,8 +7460,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -7575,8 +7575,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -7690,8 +7690,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -7805,8 +7805,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -7920,8 +7920,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -8035,8 +8035,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -8150,8 +8150,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -8371,8 +8371,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -8555,8 +8555,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -8678,8 +8678,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -8801,8 +8801,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -8924,8 +8924,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -9047,8 +9047,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -9170,8 +9170,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -9392,8 +9392,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -9578,8 +9578,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -9693,8 +9693,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -9808,8 +9808,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -9923,8 +9923,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -10038,8 +10038,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -10153,8 +10153,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -10268,8 +10268,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -10489,8 +10489,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -10673,8 +10673,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -10796,8 +10796,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -10919,8 +10919,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -11042,8 +11042,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -11165,8 +11165,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -11288,8 +11288,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -11578,15 +11578,15 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -11774,15 +11774,15 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -11912,15 +11912,15 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -12027,15 +12027,15 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -12142,15 +12142,15 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -12269,15 +12269,15 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -12418,15 +12418,15 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -12545,15 +12545,15 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -12660,15 +12660,15 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -12894,8 +12894,8 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ],
@@ -13083,8 +13083,8 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ],
@@ -13198,8 +13198,8 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ],
@@ -13313,8 +13313,8 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ],
@@ -13428,8 +13428,8 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ],
@@ -13543,8 +13543,8 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ],
@@ -13658,8 +13658,8 @@
         {
           "id": "INT-003",
           "title": "Gateway Integrated Master Schedule Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv"
         }
       ],
@@ -13932,15 +13932,15 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -14131,15 +14131,15 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -14269,15 +14269,15 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -14407,15 +14407,15 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -14534,15 +14534,15 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -14661,15 +14661,15 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -14788,15 +14788,15 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
           "id": "INT-004",
           "title": "Gateway Section B Pricing Extract",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_working",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv"
         }
       ],
@@ -15071,8 +15071,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -15290,8 +15290,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -15417,8 +15417,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -15532,8 +15532,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -15670,8 +15670,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -15808,8 +15808,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -15935,8 +15935,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -16050,8 +16050,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -16177,8 +16177,8 @@
         {
           "id": "INT-001",
           "title": "Gateway Cost Analysis Requirements Description (CARD)",
-          "publisher": "NASA JSC",
-          "authorityTier": "internal_controlled",
+          "publisher": "Greg Oyan (illustrative)",
+          "authorityTier": "illustrative_by_greg_oyan",
           "href": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf"
         },
         {
@@ -16256,8 +16256,8 @@
         "sourceArtifact": "../Contract_Cost_Schedule%20Documents/docs/gateway_data_authority_guide.rtf"
       }
     ],
-    "costBasisExcerpt": "Times New Roman; Arial; Courier New; ;;;; Normal; Heading 1; Heading 2; Heading 3; NASA LUNAR GATEWAY PROGRAM COST BASIS OF ESTIMATE AND TRACEABILITY GUIDE Version 1.0 Updated: March 17, 2026 Supporting files: gateway_cost_estimate.csv, gateway_cost_phasing.csv, gateway_cost_estimate_detail.csv, gateway_section_b_pricing.csv, gateway_source_reference_register.csv 1. Purpose This document explains how the Gateway cost support layer was rebuilt into a presentation-grade and analytically defensible authority source. The goal is to make the cost files understandable on their own, traceable to specific source material, and usable as the authority layer beneath the web applications. The rebuild keeps the existing strong CARD in place as the primary internal scope and methodology anchor. This document does not replace the CARD.",
-    "authorityGuideExcerpt": "Times New Roman; Arial; ;;;; Normal; Heading 1; Heading 2; GATEWAY DATA AUTHORITY GUIDE Version 1.0 Updated: March 17, 2026 1. Purpose This guide explains how the non-cost support files were strengthened so they function as authority-side source artifacts rather than thin app feeder tables. 2. Risk Register Standard The risk register now carries explicit source IDs, risk category, basis type, review date, confidence level, and a short traceability note."
+    "costBasisExcerpt": "Times New Roman; Arial; Courier New; ;;;; Normal; Heading 1; Heading 2; Heading 3; NASA LUNAR GATEWAY PROGRAM COST BASIS OF ESTIMATE AND TRACEABILITY GUIDE Illustrative example created by Greg Oyan from public sources. Not a NASA document. Version 1.0 Updated: March 17, 2026 Supporting files: gateway_cost_estimate.csv, gateway_cost_phasing.csv, gateway_cost_estimate_detail.csv, gateway_section_b_pricing.csv, gateway_source_reference_register.csv 1. Purpose This document explains how the Gateway cost support layer was rebuilt into a presentation-grade and analytically defensible authority source. The goal is to make the cost files understandable on their own, traceable to specific source material, and usable as the authority layer beneath the web applications.",
+    "authorityGuideExcerpt": "Times New Roman; Arial; ;;;; Normal; Heading 1; Heading 2; GATEWAY DATA AUTHORITY GUIDE Illustrative example created by Greg Oyan from public sources. Not a NASA document. Version 1.0 Updated: March 17, 2026 1. Purpose This guide explains how the non-cost support files were strengthened so they function as authority-side source artifacts rather than thin app feeder tables."
   },
   "traceability": {
     "summary": "This estimate is strongest when the reader can distinguish direct priced evidence, direct public sourcing, partner reference values, and modeled allocation. The app makes those distinctions visible instead of flattening them.",
@@ -16373,14 +16373,15 @@
     "sources": [
       {
         "id": "INT-001",
+        "sourceGroup": "Illustrative, by Greg Oyan",
         "title": "Gateway Cost Analysis Requirements Description (CARD)",
-        "publisher": "NASA JSC",
+        "publisher": "Greg Oyan (illustrative)",
         "pubDate": "2022-06-01",
-        "authorityTier": "internal_controlled",
+        "authorityTier": "illustrative_by_greg_oyan",
         "sourceType": "rtf",
         "location": "Contract_Cost_Schedule Documents/docs/gateway_CARD.rtf",
-        "relevance": "Primary internal scope, assumptions, and cost-method baseline",
-        "notes": "Preserved as existing strong document; used as baseline for methodology and scope separation.",
+        "relevance": "Illustrative scope, assumptions, and cost-method baseline",
+        "notes": "Illustrative document created by Greg Oyan from public sources; not a NASA JSC document.",
         "localHref": "../Contract_Cost_Schedule%20Documents/docs/gateway_CARD.rtf",
         "externalHref": null,
         "linkedCategoryIds": [
@@ -16461,14 +16462,15 @@
       },
       {
         "id": "INT-003",
+        "sourceGroup": "Illustrative, by Greg Oyan",
         "title": "Gateway Integrated Master Schedule Extract",
-        "publisher": "NASA JSC",
+        "publisher": "Greg Oyan (illustrative)",
         "pubDate": "2025-03-31",
-        "authorityTier": "internal_working",
+        "authorityTier": "illustrative_by_greg_oyan",
         "sourceType": "csv",
         "location": "Contract_Cost_Schedule Documents/data/gateway_master_schedule.csv",
-        "relevance": "Schedule-driven phasing, milestone NET dates, and integration logic",
-        "notes": "Used to phase cost by year and support milestone/risk traceability.",
+        "relevance": "Illustrative schedule phasing, milestone NET dates, and integration logic",
+        "notes": "Illustrative schedule table created by Greg Oyan from public sources; not a NASA JSC document.",
         "localHref": "../Contract_Cost_Schedule%20Documents/data/gateway_master_schedule.csv",
         "externalHref": null,
         "linkedCategoryIds": [
@@ -16519,14 +16521,15 @@
       },
       {
         "id": "INT-004",
+        "sourceGroup": "Illustrative, by Greg Oyan",
         "title": "Gateway Section B Pricing Extract",
-        "publisher": "NASA JSC",
+        "publisher": "Greg Oyan (illustrative)",
         "pubDate": "2025-03-31",
-        "authorityTier": "internal_working",
+        "authorityTier": "illustrative_by_greg_oyan",
         "sourceType": "csv",
         "location": "Contract_Cost_Schedule Documents/data/gateway_section_b_pricing.csv",
-        "relevance": "Priced line items, reserves, and support-service anchors",
-        "notes": "Used as direct priced evidence where contract-backed values were available.",
+        "relevance": "Illustrative priced line items, reserves, and support-service anchors",
+        "notes": "Illustrative pricing table created by Greg Oyan from public sources; not a NASA JSC document.",
         "localHref": "../Contract_Cost_Schedule%20Documents/data/gateway_section_b_pricing.csv",
         "externalHref": null,
         "linkedCategoryIds": [
@@ -16576,6 +16579,7 @@
       },
       {
         "id": "WEB-006",
+        "sourceGroup": "Public source",
         "title": "Artemis Programs: NASA Should Document and Communicate Plans to Address Gateway's Mass Risk",
         "publisher": "GAO",
         "pubDate": "2024-07-31",
@@ -16619,6 +16623,7 @@
       },
       {
         "id": "WEB-002",
+        "sourceGroup": "Public source",
         "title": "NASA Awards Northrop Grumman Artemis Contract for Gateway Crew Cabin",
         "publisher": "NASA",
         "pubDate": "2020-06-05",
@@ -16652,6 +16657,7 @@
       },
       {
         "id": "WEB-003",
+        "sourceGroup": "Public source",
         "title": "NASA, Northrop Grumman Finalize Moon Outpost Living Quarters Contract",
         "publisher": "NASA",
         "pubDate": "2021-07-09",
@@ -16685,6 +16691,7 @@
       },
       {
         "id": "WEB-007",
+        "sourceGroup": "Public source",
         "title": "FY 2025 Congressional Justification",
         "publisher": "NASA",
         "pubDate": "2024-04-15",
@@ -16718,6 +16725,7 @@
       },
       {
         "id": "WEB-001",
+        "sourceGroup": "Public source",
         "title": "NASA Awards Artemis Contract for Lunar Gateway Power, Propulsion",
         "publisher": "NASA",
         "pubDate": "2019-05-23",
@@ -16750,6 +16758,7 @@
       },
       {
         "id": "WEB-010",
+        "sourceGroup": "Public source",
         "title": "Thales Alenia Space on its way to reach the Moon",
         "publisher": "Thales Alenia Space",
         "pubDate": "2020-10-14",
@@ -16782,6 +16791,7 @@
       },
       {
         "id": "WEB-005",
+        "sourceGroup": "Public source",
         "title": "NASA, United Arab Emirates Announce Artemis Lunar Gateway Airlock",
         "publisher": "NASA",
         "pubDate": "2024-01-07",
@@ -16813,6 +16823,7 @@
       },
       {
         "id": "WEB-004",
+        "sourceGroup": "Public source",
         "title": "NASA Awards Contract to Launch Initial Elements for Lunar Outpost",
         "publisher": "NASA",
         "pubDate": "2021-02-09",
@@ -16843,6 +16854,7 @@
       },
       {
         "id": "WEB-008",
+        "sourceGroup": "Public source",
         "title": "2019-20 Departmental Results Report",
         "publisher": "Canadian Space Agency",
         "pubDate": "2020-12-31",
@@ -16873,6 +16885,7 @@
       },
       {
         "id": "WEB-009",
+        "sourceGroup": "Public source",
         "title": "The Canadian Space Agency begins design of Canadarm3",
         "publisher": "Canadian Space Agency",
         "pubDate": "2022-03-10",
@@ -16903,6 +16916,7 @@
       },
       {
         "id": "WEB-011",
+        "sourceGroup": "Public source",
         "title": "Thales Alenia Space: at the heart of lunar industrial challenges",
         "publisher": "Thales Alenia Space",
         "pubDate": "2021-01-07",
@@ -16933,6 +16947,7 @@
       },
       {
         "id": "WEB-012",
+        "sourceGroup": "Public source",
         "title": "ESPRIT module for Lunar Gateway orbital outpost set for a significant upgrade",
         "publisher": "Thales Alenia Space",
         "pubDate": "2024-10-14",
@@ -16963,14 +16978,15 @@
       },
       {
         "id": "INT-002",
+        "sourceGroup": "Illustrative, by Greg Oyan",
         "title": "Gateway WBS Dictionary",
-        "publisher": "NASA JSC",
+        "publisher": "Greg Oyan (illustrative)",
         "pubDate": "2022-06-01",
-        "authorityTier": "internal_controlled",
+        "authorityTier": "illustrative_by_greg_oyan",
         "sourceType": "rtf",
         "location": "Contract_Cost_Schedule Documents/docs/gateway_wbs_dictionary.rtf",
-        "relevance": "Primary internal WBS definition source",
-        "notes": "Preserved as existing strong document; used for rollup naming and WBS intent.",
+        "relevance": "Illustrative WBS definition source",
+        "notes": "Illustrative document created by Greg Oyan from public sources; not a NASA JSC document.",
         "localHref": "../Contract_Cost_Schedule%20Documents/docs/gateway_wbs_dictionary.rtf",
         "externalHref": null,
         "linkedCategoryIds": [],

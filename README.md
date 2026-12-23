@@ -14,7 +14,7 @@ Built to demonstrate what one analyst working with AI coding tools can produce f
 
 ## What this is
 
-I'm not a software engineer. I'm an operations research analyst. Over a few months I took a 142-page public NASA technical document and used AI coding tools to build out a full acquisition package and turn it into a navigable web ecosystem — the kind of connected view that normally takes a team of people many months to produce.
+I'm not a software engineer. Over a few months I took a 142-page public NASA technical document and used AI coding tools to build out a full acquisition package and turn it into a navigable web ecosystem — the kind of connected view that normally takes a team of people many months to produce.
 
 This repository is the result. It's evidence for a simple claim: the wall between thinking and building is collapsing, and domain expertise plus AI tooling can now carry an idea from concept to working software without an engineering team.
 
