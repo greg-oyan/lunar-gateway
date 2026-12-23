@@ -360,6 +360,23 @@ test('Immersive simulation scrubs assembly gates, colors the station and capture
   expect(errors).toEqual([]);
 });
 
+test('Camera controls can be reached by scrolling the HUD on a short phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 450 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.locator('#launch-start').click();
+  const hud = page.locator('#hud.show');
+  const camera = page.getByRole('button', { name: 'Person for scale' });
+  await expect(hud).toBeVisible();
+  await expect(camera).not.toBeInViewport();
+  const { x, y } = await hud.boundingBox();
+  await page.mouse.move(x + 20, y + 24);
+  await page.mouse.wheel(0, 720);
+  await expect(camera).toBeInViewport();
+  await camera.click();
+  await expect(camera).toHaveAttribute('aria-pressed', 'true');
+});
+
 test('Simulation offers a usable 2D orbit when WebGL 2 is unavailable', async ({ page }) => {
   const errors = collectPageErrors(page);
   await page.addInitScript(() => {

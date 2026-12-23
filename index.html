@@ -522,6 +522,7 @@
     #sim-fallback svg[hidden], body.tour-mode #assembly { display: none; }
     @media (max-width: 640px) {
       #hud { top: 10px; left: 10px; padding: 12px; max-height: 48dvh; overflow: auto; }
+      body:not(.tour-mode) #hud.show { pointer-events: auto; }
       #hud .h-val, #hud .h-alert { font-size: 20px; }
       #hud .h-phase { font-size: 14px; }
       #assembly { right: 14px; bottom: 66px; }
