@@ -1,0 +1,9 @@
+# Illustrative schedule network
+
+The original `predecessor` and `critical_flag` CSV fields remain for legacy readers. Current builds use `predecessor_links` (space-separated `ID:TYPE±DAYS`) and calculate criticality. A missing link field defaults to finish-to-start with zero lag. The 148 non-overlapping links retain that relationship. The [classification report](schedule-link-classification-report.csv) accounts for all 59 changed relationships; no task or milestone dates moved.
+
+Finish-to-start (FS) constrains the successor's start by the predecessor's finish; start-to-start (SS) constrains the successor's start by the predecessor's start; finish-to-finish (FF) constrains the successor's finish by the predecessor's finish. Lag is added to the predecessor endpoint; negative lag is a lead. These are minimum constraints, so the dates may allow gaps beyond the specified lag.
+
+The overlap classifications are interpretations of the illustrative plan windows, not verified NASA execution logic. Negative FS lag preserves the supplied windows when changing the dependency type would hide a gate or calendar discrepancy. In particular, the HALO readiness → mechanical integration and pre-shipment → launch readiness review links need review; their leads preserve the conflicts without suggesting the sequence is valid in practice.
+
+CPM uses elapsed calendar days between the stored start and end, so same-day milestones have zero duration. The legacy duration column is unchanged. Early and late CPM dates are offsets from a model day zero, not a new baseline or a forecast: the published milestone dates are displayed unchanged. All activities are bounded by the modeled project finish, including the 31 with no listed successors. Total float measures how long a task may shift in this network without delaying that finish; free float also respects successors' early dates. Float does not account for staffing, working calendars, or constraints absent from the data.

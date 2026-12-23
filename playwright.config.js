@@ -4,6 +4,7 @@ const port = Number(process.env.PW_PORT || 4073);
 
 export default defineConfig({
   testDir: './tests',
+  testIgnore: '**/*.test.mjs',
   timeout: 30_000,
   expect: {
     timeout: 10_000,

@@ -39,6 +39,7 @@ const dateTimeFormatter = new Intl.DateTimeFormat('en-US', {
 const state = {
   data: null,
   milestonesById: new Map(),
+  tasksById: new Map(),
   phasesById: new Map(),
   yearsById: new Map(),
   driversById: new Map(),
@@ -101,6 +102,7 @@ function tagClass(tone) {
 
 function buildMaps(data) {
   state.milestonesById = new Map(data.milestones.map((item) => [item.id, item]));
+  state.tasksById = new Map((data.tasks || []).map((item) => [item.id, item]));
   state.phasesById = new Map(data.phases.map((item) => [item.id, item]));
   state.yearsById = new Map(data.years.map((item) => [String(item.year), item]));
   state.driversById = new Map(data.drivers.map((item) => [item.id, item]));
@@ -131,6 +133,11 @@ function isMilestoneInScope(milestoneId, scopedIds = getScopedMilestoneIdSet()) 
 
 function getSelectedMilestone() {
   return state.selection?.type === 'milestone' ? state.milestonesById.get(state.selection.id) || null : null;
+}
+
+function getSelectedTask() {
+  const id = state.selection?.type === 'task' ? state.selection.id : getSelectedMilestone()?.relatedTaskId;
+  return state.tasksById.get(id) || null;
 }
 
 function getSelectedPhase() {
@@ -184,10 +191,11 @@ function getSelectedContext() {
     };
   }
 
+  const task = getSelectedTask();
   return {
     milestone: null,
     phase: null,
-    wbsId: '',
+    wbsId: task?.wbsId || '',
     riskId: '',
     docId: '',
     moduleKey: '',
@@ -230,6 +238,7 @@ function syncUrlState() {
     ...getSharedContextEntries(state.sharedContext),
     milestone: shouldPersistSelection ? milestone?.id || '' : '',
     phase: shouldPersistSelection ? (milestone ? milestone.phaseId : phase?.id || '') : '',
+    task: state.selection?.type === 'task' ? state.selection.id : '',
   });
 }
 
@@ -243,6 +252,9 @@ function resolveInitialSelection() {
   if (phaseFromUrl && state.phasesById.has(phaseFromUrl)) {
     return { type: 'phase', id: phaseFromUrl };
   }
+
+  const taskFromUrl = new URLSearchParams(window.location.search).get('task');
+  if (state.tasksById.has(taskFromUrl)) return { type: 'task', id: taskFromUrl };
 
   const wbsContext = state.sharedContext.wbs ? state.crosswalk?.wbs?.byId?.[state.sharedContext.wbs] : null;
   if (wbsContext?.schedule.primaryMilestoneId && state.milestonesById.has(wbsContext.schedule.primaryMilestoneId)) {
@@ -536,6 +548,67 @@ function buildDensityToggle() {
   `;
 }
 
+function formatSlack(task) {
+  return task.isCritical ? `${task.totalFloatDays}d slack (Critical)` : `+${task.totalFloatDays}d slack`;
+}
+
+function getTaskNeighbors(task) {
+  return {
+    upstream: task.predecessorLinks.map((link) => ({ task: state.tasksById.get(link.predecessorId), ...link })),
+    downstream: task.successorLinks.map((link) => ({ task: state.tasksById.get(link.successorId), ...link })),
+  };
+}
+
+function buildDependencyTimeline(task) {
+  if (!task) return '';
+  const { upstream, downstream } = getTaskNeighbors(task);
+  const tasks = [...upstream.map((item) => item.task), task, ...downstream.map((item) => item.task)];
+  const tasksByRow = new Map(tasks.map((item, index) => [item.id, index]));
+  const start = Math.min(...tasks.map((item) => dateValue(item.startDate)));
+  const end = Math.max(...tasks.map((item) => dateValue(item.endDate)));
+  const x = (date) => 4 + 92 * (dateValue(date) - start) / (end - start || 1);
+  const y = (item) => 100 * (tasksByRow.get(item.id) + 0.5) / tasks.length;
+  const dependencyPath = (from, to, type) => {
+    const x1 = x(type === 'SS' ? from.startDate : from.endDate);
+    const x2 = x(type === 'FF' ? to.endDate : to.startDate);
+    const y1 = y(from);
+    const y2 = y(to);
+    const mid = (y1 + y2) / 2;
+    return `<path class="dependency-path" d="M ${x1} ${y1} V ${mid} H ${x2} V ${y2}" marker-end="url(#dependency-arrow)"></path>`;
+  };
+
+  return `
+    <section class="dependency-timeline" aria-label="Selected task dependencies">
+      <div class="dependency-timeline__heading">
+        <h3>Task dependency timeline</h3>
+        <span class="dependency-slack">${escapeHtml(formatSlack(task))}</span>
+      </div>
+      <div class="dependency-timeline__axis mono"><span>${new Date(start).toISOString().slice(0, 10)}</span><span>${new Date(end).toISOString().slice(0, 10)}</span></div>
+      <div class="dependency-timeline__rows">
+        ${tasks.map((item) => {
+          const left = x(item.startDate);
+          const width = x(item.endDate) - left;
+          return `
+            <div class="dependency-timeline__row">
+              <span class="mono">${escapeHtml(item.id)}</span>
+              <div class="dependency-timeline__track">
+                <span class="dependency-timeline__bar${item.id === task.id ? ' is-selected' : ''}${width ? '' : ' is-milestone'}"
+                  title="${escapeHtml(`${item.name}: ${item.startDate} to ${item.endDate}`)}"
+                  style="left:${left}%;width:${width}%"></span>
+              </div>
+            </div>`;
+        }).join('')}
+        <svg class="dependency-timeline__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs><marker id="dependency-arrow" markerWidth="5" markerHeight="5" refX="5" refY="2.5" orient="auto">
+            <path d="M0 0 L5 2.5 L0 5 Z" fill="currentColor"></path>
+          </marker></defs>
+          ${upstream.map((item) => dependencyPath(item.task, task, item.type)).join('')}
+          ${downstream.map((item) => dependencyPath(task, item.task, item.type)).join('')}
+        </svg>
+      </div>
+    </section>`;
+}
+
 function renderTimeline() {
   const scope = getScope();
   const scopeIsEmpty = scope && !getScopedMilestoneCount();
@@ -558,6 +631,7 @@ function renderTimeline() {
 
       ${scopeIsEmpty ? buildScopeEmptyStateHtml(scope, 'milestones') : ''}
     </div>
+    ${buildDependencyTimeline(getSelectedTask())}
   `;
 }
 
@@ -638,6 +712,36 @@ function buildPhaseDetail(phase) {
   `;
 }
 
+function buildDependencyInspector(task) {
+  if (!task) return '';
+  const { upstream, downstream } = getTaskNeighbors(task);
+  const typeLabel = { FS: 'Finish-to-start', SS: 'Start-to-start', FF: 'Finish-to-finish' };
+  const list = (links, empty) => links.length ? `<ul>${links.map((link) => `
+    <li>
+      <button type="button" class="dependency-jump" data-select-type="task" data-select-id="${escapeHtml(link.task.id)}">
+        ${escapeHtml(link.task.id)} · ${escapeHtml(link.task.name)}
+      </button>
+      <span class="mono" title="${typeLabel[link.type]}">${link.type} · ${link.lagDays > 0 ? '+' : ''}${link.lagDays}d lag</span>
+    </li>`).join('')}</ul>` : `<p>${empty}</p>`;
+
+  return `
+    <div class="dependency-inspector">
+      <p class="dependency-inspector__slack"><span class="dependency-slack">${escapeHtml(formatSlack(task))}</span>
+        <span>Task ${escapeHtml(task.id)} · Illustrative network float to project finish</span>
+      </p>
+      <div class="dependency-inspector__grid">
+        <section>
+          <h3>What is this waiting on?</h3>
+          ${list(upstream, 'No direct predecessors.')}
+        </section>
+        <section>
+          <h3>What does this hold up?</h3>
+          ${list(downstream, 'No direct successors.')}
+        </section>
+      </div>
+    </div>`;
+}
+
 function buildMilestoneSupport(milestone) {
   const phase = state.phasesById.get(milestone.phaseId);
   const driver = getMilestoneDrivers(milestone)[0] || getPhaseDrivers(milestone.phaseId)[0] || null;
@@ -683,6 +787,8 @@ function buildMilestoneSupport(milestone) {
 
       ${renderContextActions()}
 
+      ${buildDependencyInspector(getSelectedTask())}
+
       <p class="milestone-slim__why">${escapeHtml(explanation)}</p>
 
       ${evidenceParts.length ? `
@@ -709,6 +815,7 @@ function buildMilestoneSupport(milestone) {
 function renderDetail() {
   const milestone = getSelectedMilestone();
   const phase = getFocusedPhase();
+  const task = getSelectedTask();
 
   if (milestone) {
     detailPanel.hidden = false;
@@ -721,6 +828,14 @@ function renderDetail() {
   if (phase) {
     detailPanel.hidden = false;
     detailContent.innerHTML = buildPhaseDetail(phase);
+    return;
+  }
+
+  if (task) {
+    detailPanel.hidden = false;
+    detailHeading.textContent = task.name;
+    detailSubtitle.textContent = `${task.startDate} to ${task.endDate} · WBS ${task.wbsId}`;
+    detailContent.innerHTML = `${renderContextActions()}${buildDependencyInspector(task)}`;
     return;
   }
 
@@ -793,6 +908,7 @@ function handleSelection(target) {
   if (!type || !id) return;
 
   setSelection({ type, id });
+  if (type === 'task') detailHeading.focus();
 }
 
 function handleDensity(target) {

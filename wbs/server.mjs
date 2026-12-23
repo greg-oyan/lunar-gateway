@@ -2,6 +2,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { promises as fs } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { calculateScheduleCPM } from '../schedule/cpm.js';
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(currentDir, '..');
@@ -336,6 +337,7 @@ export async function buildDataset() {
     status: row.status,
   }));
 
+  const { byId: taskTiming } = calculateScheduleCPM(rawScheduleRows);
   const scheduleRows = rawScheduleRows.map((row) => ({
     id: row.task_id,
     name: row.task_name,
@@ -344,9 +346,12 @@ export async function buildDataset() {
     endDate: row.end_date,
     durationDays: toNumber(row.duration_days),
     predecessor: row.predecessor,
+    predecessorLinks: taskTiming.get(row.task_id).predecessorLinks,
     organization: row.organization,
     milestoneFlag: toBoolean(row.milestone_flag),
-    criticalFlag: toBoolean(row.critical_flag),
+    totalFloatDays: taskTiming.get(row.task_id).totalFloatDays,
+    isCritical: taskTiming.get(row.task_id).isCritical,
+    criticalFlag: taskTiming.get(row.task_id).isCritical,
   }));
 
   const milestoneRows = rawMilestoneRows.map((row) => ({

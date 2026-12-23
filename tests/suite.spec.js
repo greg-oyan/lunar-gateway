@@ -124,6 +124,53 @@ test('Open-in handoffs preserve WBS scope across apps', async ({ page }) => {
   await expect(page).toHaveURL(/\/cost\/.*wbs=1\.3/);
 });
 
+test('Schedule milestone selection and WBS deep links open the inspector', async ({ page }) => {
+  await page.goto('/schedule/');
+  await page.getByRole('button', { name: 'All', exact: true }).click();
+  await page.locator('.lane-milestone[data-select-id="M-003"]').click();
+  await expect(page.getByRole('heading', { name: 'PPE award', exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/milestone=M-003/);
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'PPE award', exact: true })).toBeVisible();
+
+  await page.goto('/schedule/?wbs=1.3');
+  await expect(page).toHaveURL(/wbs=1\.3/);
+  await expect(page.locator('.lane-milestone[aria-pressed="true"]')).toBeVisible();
+});
+
+test('Schedule draws dependencies, shows network slack, and lets keyboard users follow an edge', async ({ page }) => {
+  await page.goto('/schedule/?milestone=M-024&wbs=1.3');
+  const timeline = page.getByRole('region', { name: 'Selected task dependencies' });
+  await expect(timeline.locator('svg .dependency-path')).toHaveCount(3);
+  await expect(timeline.getByText('+694d slack', { exact: true })).toBeVisible();
+  const detail = page.locator('#detailPanel');
+  await expect(detail.getByText('+694d slack', { exact: true })).toBeVisible();
+  await expect(detail.getByRole('heading', { name: 'What is this waiting on?' })).toBeVisible();
+  await expect(detail.getByRole('heading', { name: 'What does this hold up?' })).toBeVisible();
+  const predecessor = detail.getByRole('button', { name: /T-130.*Falcon Heavy/ });
+  await predecessor.focus();
+  await predecessor.press('Enter');
+  await expect(page).toHaveURL(/task=T-130/);
+  await expect(page).toHaveURL(/wbs=1\.3/);
+  const taskHeading = detail.getByRole('heading', { name: 'Falcon Heavy Vehicle Mate and Launch Pad Operations' });
+  await expect(taskHeading).toBeFocused();
+  await expect(detail.getByText('FS · -5d lag', { exact: true })).toBeVisible();
+  await page.reload();
+  await expect(taskHeading).toBeVisible();
+});
+
+test('Schedule distinguishes critical and unlinked endpoints and handles unavailable data', async ({ page }) => {
+  await page.goto('/schedule/?milestone=M-001');
+  await expect(page.locator('#detailPanel').getByText('0d slack (Critical)', { exact: true })).toBeVisible();
+  await expect(page.getByText('No direct predecessors.')).toBeVisible();
+  await page.goto('/schedule/?task=T-165');
+  await expect(page.getByText('No direct successors.')).toBeVisible();
+
+  await page.route('**/gateway-schedule.json', (route) => route.fulfill({ status: 503 }));
+  await page.goto('/schedule/');
+  await expect(page.getByRole('heading', { name: 'Unable to load the Schedule Explorer' })).toBeVisible();
+});
+
 test('Ctrl-K global search opens, filters results, and navigates', async ({ page }) => {
   await page.goto('/overview/', { waitUntil: 'networkidle' });
 

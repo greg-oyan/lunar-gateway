@@ -9,7 +9,8 @@
     "verify": "node scripts/verify-suite.mjs",
     "build:data": "node scripts/build-static-data.mjs",
     "test:e2e": "playwright test",
-    "test": "npm run verify && npm run test:e2e"
+    "test:unit": "node --test tests/*.test.mjs",
+    "test": "npm run verify && npm run test:unit && npm run test:e2e"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",
