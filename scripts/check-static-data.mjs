@@ -1,14 +1,10 @@
 import { execFileSync } from 'node:child_process';
+import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(currentDir, '..');
-
-execFileSync(process.execPath, ['scripts/build-static-data.mjs'], {
-  cwd: repoRoot,
-  stdio: 'inherit',
-});
 
 const generatedFiles = [
   'wbs/data/gateway-wbs.json',
@@ -18,23 +14,43 @@ const generatedFiles = [
   'suite-assets/data/gateway-crosswalk.json',
 ];
 
-const diff = execFileSync(
-  'git',
-  ['diff', '--unified=0', '--', ...generatedFiles],
-  { cwd: repoRoot, encoding: 'utf8' },
-);
+function stripGeneratedAt(text) {
+  return text
+    .split(/\r?\n/)
+    .filter((line) => !/^\s*"generatedAt"\s*:/.test(line))
+    .join('\n');
+}
 
-const unexpected = diff
-  .split('\n')
-  .filter((line) => (line.startsWith('+') || line.startsWith('-')) && !line.startsWith('+++') && !line.startsWith('---'))
-  .filter((line) => !/^[+-]\s*"generatedAt"\s*:/.test(line));
+const originals = new Map();
+for (const relPath of generatedFiles) {
+  const absPath = path.join(repoRoot, relPath);
+  originals.set(relPath, await fs.readFile(absPath));
+}
 
-// Restore timestamp-only changes so the working tree stays clean
-execFileSync('git', ['checkout', '--', ...generatedFiles], { cwd: repoRoot, stdio: 'inherit' });
+const changed = [];
+try {
+  execFileSync(process.execPath, ['scripts/build-static-data.mjs'], {
+    cwd: repoRoot,
+    stdio: 'inherit',
+  });
 
-if (unexpected.length) {
-  console.error('build-static-data produced non-timestamp diffs:');
-  unexpected.slice(0, 30).forEach((line) => console.error(`  ${line}`));
+  for (const relPath of generatedFiles) {
+    const absPath = path.join(repoRoot, relPath);
+    const before = originals.get(relPath).toString('utf8');
+    const after = await fs.readFile(absPath, 'utf8');
+    if (stripGeneratedAt(before) !== stripGeneratedAt(after)) {
+      changed.push(relPath);
+    }
+  }
+} finally {
+  // Always restore the original working-copy bytes (preserves any unstaged edits)
+  for (const [relPath, bytes] of originals.entries()) {
+    await fs.writeFile(path.join(repoRoot, relPath), bytes);
+  }
+}
+
+if (changed.length) {
+  console.error(`build-static-data produced non-timestamp diffs in: ${changed.join(', ')}`);
   process.exit(1);
 }
 
