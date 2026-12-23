@@ -1,7 +1,7 @@
 {
   "appTitle": "Gateway Risk Explorer",
   "appSubtitle": "A focused view of the program risks that matter most, how they differ, and what mitigation context currently exists.",
-  "generatedAt": "2026-12-23T22:39:37.657Z",
+  "generatedAt": "2026-12-23T22:43:08.422Z",
   "risks": [
     {
       "id": "R-001",

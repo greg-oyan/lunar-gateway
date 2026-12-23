@@ -198,3 +198,64 @@ test('Keyboard navigation works for WBS tabs and Overview matrix cells', async (
   await page.keyboard.press('Enter');
   await expect(filledCell).toHaveClass(/matrix__cell--selected/);
 });
+
+test('NRHO simulation places perilune over the north pole and spends most of its period over the southern hemisphere', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.locator('#launch-start').click();
+  await page.waitForFunction(() => Boolean(window.__GATEWAY_ORBIT__), { timeout: 15000 });
+
+  // Verify updated HUD labels and simplified orbit disclosure
+  await expect(page.locator('#hud')).toContainText('1,450 / 69,500 km');
+  await expect(page.locator('#oleg')).toContainText('simplified orbit');
+  await expect(page.locator('#oleg')).toContainText('north pole');
+  await expect(page.locator('#oleg')).toContainText('south pole');
+
+  const orbitCheck = await page.evaluate(() => {
+    const o = window.__GATEWAY_ORBIT__;
+    const peri = o.sampleAt(0);
+    const apo = o.sampleAt(o.T_REAL / 2);
+
+    const N = 360;
+    let southCount = 0;
+    for (let i = 0; i < N; i += 1) {
+      const s = o.sampleAt((i / N) * o.T_REAL);
+      if (s.y < 0) southCount += 1;
+    }
+
+    // Verify speed readout agrees with position change at an arbitrary point
+    const t0 = o.T_REAL * 0.25;
+    const dt = 10;
+    const pA = o.sampleAt(t0 - dt / 2);
+    const pB = o.sampleAt(t0 + dt / 2);
+    const dx = pB.x - pA.x;
+    const dy = pB.y - pA.y;
+    const dz = pB.z - pA.z;
+    const distKm = (Math.hypot(dx, dy, dz) / o.ORBIT_VIS / o.MOON_R) * o.MOON_R_KM;
+    const expectedSpeed = distKm / dt;
+    const reportedSpeed = o.sampleAt(t0).speedKmS;
+
+    return {
+      peri,
+      apo,
+      southFraction: southCount / N,
+      expectedSpeed,
+      reportedSpeed,
+    };
+  });
+
+  // Perilune is directly over the north pole (+Y) at ~1,450 km altitude
+  expect(orbitCheck.peri.y).toBeGreaterThan(0);
+  expect(Math.abs(orbitCheck.peri.x)).toBeLessThan(1e-4);
+  expect(orbitCheck.peri.altKm).toBeCloseTo(1450, 0);
+
+  // Apolune is directly over the south pole (-Y) at ~69,500 km altitude
+  expect(orbitCheck.apo.y).toBeLessThan(0);
+  expect(Math.abs(orbitCheck.apo.x)).toBeLessThan(1e-4);
+  expect(orbitCheck.apo.altKm).toBeCloseTo(69500, 0);
+
+  // Station spends the vast majority of its orbital period over the southern hemisphere
+  expect(orbitCheck.southFraction).toBeGreaterThan(0.85);
+
+  // Velocity readout agrees with simulated position change
+  expect(orbitCheck.reportedSpeed).toBeCloseTo(orbitCheck.expectedSpeed, 6);
+});

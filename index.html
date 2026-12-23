@@ -654,8 +654,8 @@
     <div class="h-row"><span class="h-lbl">ALTITUDE</span>   <span class="h-val"   id="h-alt">— km</span></div>
     <div class="h-row"><span class="h-lbl">VELOCITY</span>   <span class="h-val"   id="h-vel">— km/s</span></div>
     <div class="h-row"><span class="h-lbl">PERIOD</span>     <span class="h-sval">6.56 DAYS</span></div>
-    <div class="h-row"><span class="h-lbl">ORBIT</span>      <span class="h-sval">L2 NRHO 9:2 POLAR</span></div>
-    <div class="h-row"><span class="h-lbl">PERI / APO</span><span class="h-sval">1,000 / 70,000 km</span></div>
+    <div class="h-row"><span class="h-lbl">ORBIT</span>      <span class="h-sval">L2 NRHO 9:2 (SIMPLIFIED)</span></div>
+    <div class="h-row"><span class="h-lbl">PERI / APO</span><span class="h-sval">1,450 / 69,500 km</span></div>
     <div class="h-row"><span class="h-lbl">PHASE</span>      <span class="h-phase" id="h-phase">—</span></div>
     <div class="h-orbit-bar"><div class="h-orbit-fill" id="h-orb-fill" style="width:0%"></div></div>
     <hr class="h-div">
@@ -704,7 +704,7 @@
   <div class="corner" id="cr">Textures: NASA · Three.js · Wikimedia · Procedural<br>DSG-RQMT-001 Simulation</div>
   <div class="corner" id="ht">Left drag · rotate &nbsp; Right drag · pan<br>Scroll · zoom &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Click module · specs<br>[O] Orbit &nbsp;[G] Gateway &nbsp;[M] Moon &nbsp;[E] Earth &nbsp;[Space] Pause</div>
   <div id="tooltip"></div>
-  <div class="corner" id="oleg"><span class="oleg-sw"></span>NRHO Polar Orbit — Periapsis 1,000 km above south pole<br>Apoapsis 70,000 km · Eccentricity 0.93 · Period 6.56 days</div>
+  <div class="corner" id="oleg"><span class="oleg-sw"></span>NRHO Polar Orbit (simplified orbit) — Perilune ~1,450 km over north pole<br>Apolune ~69,500 km over south pole · Eccentricity 0.91 · Period 6.56 days</div>
 
   <details id="suite-dock" aria-label="Gateway ecosystem navigation">
     <summary>Gateway Suite</summary>
@@ -824,22 +824,21 @@
     const SUN_POS   = new THREE.Vector3(2200, 340, 900);
     const EARTH_POS = new THREE.Vector3(-105, -68, -285);
 
-    // NRHO  (DSG-RQMT-001 L2 Southern 9:2)
+    // NRHO  (L2 Southern 9:2 baseline — simplified Keplerian ellipse; NASA NTRS 20230010734 / 20190000673)
     const MOON_R_KM = 1737;
     const SCALE     = MOON_R / MOON_R_KM;
-    const MU        = 4904.87;
-    const PERI_KM   = MOON_R_KM + 1000;   // 1,000 km altitude above south pole (NASA spec)
-    const APO_KM    = MOON_R_KM + 70000;  // ~70,000 km altitude above north side
+    const PERI_KM   = MOON_R_KM + 1450;   // ~1,450 km altitude over the lunar north pole
+    const APO_KM    = MOON_R_KM + 69500;  // ~69,500 km altitude over the lunar south pole
     const SMA_KM    = (PERI_KM + APO_KM) / 2;
-    const ECC       = (APO_KM - PERI_KM) / (APO_KM + PERI_KM); // ≈ 0.9265 — very elongated
+    const ECC       = (APO_KM - PERI_KM) / (APO_KM + PERI_KM); // ≈ 0.9144 — elongated southern NRHO
     const SMA_SC    = SMA_KM * SCALE;
-    // ORBIT_VIS: scale so perilune_vis ≈ 6 units (1 above Moon surface), orbit shows true 7:1 shape
+    // ORBIT_VIS: scale so perilune_vis ≈ 6.4 units (~1.4 above Moon surface), preserving orbit shape
     const ORBIT_VIS = 0.70;
     const SMA_VIS   = SMA_SC * ORBIT_VIS;
     const T_REAL    = 6.56 * 24 * 3600;
     const RAAN      = 0;            // orbit in XY plane — polar face-on view from +Z camera
     const INC       = Math.PI / 2;  // 90° polar — orbit passes directly over lunar poles
-    const AOP       = -Math.PI / 2; // periapsis at south pole, apoapsis toward north
+    const AOP       = Math.PI / 2;  // perilune over north pole (+Y), apolune over south pole (-Y)
 
     // Gateway visual scale — intentionally enlarged for readability, but no longer oversized
     const GW_SCALE  = 2.2;
@@ -978,7 +977,7 @@
     // ═══════════════════════════════════════════════════════════════
     const scene  = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(55, window.innerWidth/window.innerHeight, 0.001, 14000);
-    camera.position.set(0, 10, 50);   // default: Moon prominent, lower orbit arc visible
+    camera.position.set(0, -10, 50);  // default: Moon prominent, southern orbit arc visible
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping   = true;
@@ -1822,7 +1821,7 @@
       {
         title: 'Lunar Operating Context',
         caption: 'Gateway is positioned first in relation to the Moon, its primary operating frame.',
-        camAnchor:'moon', camOff:new THREE.Vector3( 34, 12, 74), tgtAnchor:'moon', tgtOff:new THREE.Vector3(0,0,0), dur: 8.5, hold:2.0
+        camAnchor:'moon', camOff:new THREE.Vector3( 34,-12, 74), tgtAnchor:'moon', tgtOff:new THREE.Vector3(0,0,0), dur: 8.5, hold:2.0
       },
       {
         title: 'Gateway In View',
@@ -1836,8 +1835,8 @@
       },
       {
         title: 'Polar Trajectory',
-        caption: 'The camera emphasizes how Gateway swings over the lunar poles in NRHO.',
-        camAnchor:'moon', camOff:new THREE.Vector3(  0, 40, 20), tgtAnchor:'gateway', tgtOff:new THREE.Vector3(0,0,0), dur:10.0, hold:2.0
+        caption: 'The camera emphasizes how Gateway swings over the lunar poles in NRHO, spending most of its period over the south pole.',
+        camAnchor:'moon', camOff:new THREE.Vector3( 18,-36, 36), tgtAnchor:'gateway', tgtOff:new THREE.Vector3(0,0,0), dur:10.0, hold:2.0
       },
       {
         title: 'Earth Connection',
@@ -1852,7 +1851,7 @@
       {
         title: 'Return To Context',
         caption: 'The station is set back against the Moon to reinforce where the program lives and why the orbit matters.',
-        camAnchor:'moon', camOff:new THREE.Vector3(-30,  4, 52), tgtAnchor:'gateway', tgtOff:new THREE.Vector3(0,0,0), dur: 9.0, hold:2.0
+        camAnchor:'moon', camOff:new THREE.Vector3(-30, -6, 52), tgtAnchor:'gateway', tgtOff:new THREE.Vector3(0,0,0), dur: 9.0, hold:2.0
       },
       {
         title: 'Ready To Explore',
@@ -1881,7 +1880,7 @@
       followEarth=false;
       hideTooltip();
       controls.enabled=false;
-      lerpTo(new THREE.Vector3(0,75,195),new THREE.Vector3(0,70,0),2.0,()=>{
+      lerpTo(new THREE.Vector3(0,-75,195),new THREE.Vector3(0,-70,0),2.0,()=>{
         controls.enabled=true;
         controls.autoRotate=true;
       });
@@ -2038,7 +2037,7 @@
       if(tourActive) return;
       followGateway=false;
       followEarth=false;
-      lerpTo(new THREE.Vector3(0,75,195),new THREE.Vector3(0,70,0),2.2,()=>{controls.autoRotate=true;});
+      lerpTo(new THREE.Vector3(0,-75,195),new THREE.Vector3(0,-70,0),2.2,()=>{controls.autoRotate=true;});
     });
     document.getElementById('cam-gw').addEventListener('click',()=>{
       if(tourActive) return;
@@ -2102,9 +2101,48 @@
       const d=Math.floor(s/86400),h=Math.floor((s%86400)/3600),m=Math.floor((s%3600)/60);
       return `${String(d).padStart(3,'0')}d ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m`;
     }
+    function orbitSpeedKmS(t) {
+      const dtSample = 10;
+      const pPrev = nrhoPos(t - dtSample * 0.5);
+      const pNext = nrhoPos(t + dtSample * 0.5);
+      const distKm = (pNext.distanceTo(pPrev) / ORBIT_VIS / MOON_R) * MOON_R_KM;
+      return distKm / dtSample;
+    }
+    window.__GATEWAY_ORBIT__ = {
+      T_REAL,
+      PERI_KM,
+      APO_KM,
+      MOON_R_KM,
+      MOON_R,
+      ORBIT_VIS,
+      AOP,
+      sampleAt(t) {
+        const p = nrhoPos(t);
+        const rKm = (p.length() / ORBIT_VIS / MOON_R) * MOON_R_KM;
+        return {
+          x: p.x,
+          y: p.y,
+          z: p.z,
+          altKm: Math.max(rKm - MOON_R_KM, 0),
+          speedKmS: orbitSpeedKmS(t),
+        };
+      },
+      getCurrentState() {
+        const p = nrhoPos(simTime);
+        const rKm = (p.length() / ORBIT_VIS / MOON_R) * MOON_R_KM;
+        return {
+          simTime,
+          x: p.x,
+          y: p.y,
+          z: p.z,
+          altKm: Math.max(rKm - MOON_R_KM, 0),
+          speedKmS: orbitSpeedKmS(simTime),
+        };
+      },
+    };
     function updateHUD(pos) {
       const r_sc=pos.length()/ORBIT_VIS, r_km=(r_sc/MOON_R)*MOON_R_KM, alt=Math.max(r_km-MOON_R_KM,0);
-      const v=Math.sqrt(Math.abs(MU*(2/r_km-1/SMA_KM)));
+      const v=orbitSpeedKmS(simTime);
       const M=((2*Math.PI/T_REAL*simTime)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);
       const isPeri=alt<5000;
       let phase;
