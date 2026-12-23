@@ -1629,9 +1629,7 @@
       tryUrls([SSS+'2k_moon.jpg', GH+'moon_1024.jpg',
                WIKI+'a/a8/Lunar_surface_%28Clementine%2C_750nm%29.jpg',
                LOCAL_TEX+'moon_1024.jpg']).then(t => t || makeProceduralMoon()),
-      loadTextureLocalhostReload(earthUrl)
-        .catch(() => loadTexture(LOCAL_TEX+'earth_atmos_2048.jpg'))
-        .catch(() => makeProceduralEarth()),
+      tryUrls([earthUrl, LOCAL_TEX+'earth_atmos_2048.jpg']).then(t => t || makeProceduralEarth()),
       tryUrls([GH+'earth_lights_2048.png', SSS+'2k_earth_nightmap.jpg',
                LOCAL_TEX+'earth_lights_2048.png']).then(t => t || makeProceduralEarthNight()),
       tryUrls([SSS+'2k_earth_clouds.jpg',
