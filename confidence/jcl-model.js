@@ -23,7 +23,7 @@ export const JCL_DEFAULTS = Object.freeze({
 });
 
 export const TASK_DURATION_RULE = 'Illustrative duration assumptions: use the schedule duration as the most likely value. Multiply it by the level-1 WBS cost low/base ratio (clamped to 0.80–0.95) and high/base ratio (clamped to 1.10–1.45) to get the low and high durations, rounded to whole days. Where no cost ratio is available, use 0.85 and 1.25. Milestones have zero duration before any risk delay.';
-export const RISK_DELAY_RULE = 'Illustrative risk assumptions: match each risk to work in every linked crosswalk WBS branch, including descendants. Use milestones where a branch has no work tasks. Mission operations risks attach only to post-launch work. Divide a realized risk delay equally across its attached tasks, then let the dependencies and float determine the launch impact.';
+export const RISK_DELAY_RULE = 'Illustrative risk assumptions: match each risk to work in its most specific linked crosswalk WBS branches, including descendants. Use milestones where a branch has no work tasks. Only if no tasks match, check for milestones coded directly to a linked parent, without expanding into sibling branches. Mission operations risks attach only to post-launch work. Divide a realized risk delay equally across its attached tasks, then let the dependencies and float determine the launch impact.';
 
 const DAYS_PER_MONTH = 30.4375;
 const REFERENCE_CONFIDENCE = 0.7;
@@ -35,12 +35,16 @@ function attachRiskTasks(tasks, risk, branches, launchTask, launchDate, defaults
   const eligible = defaults.postLaunchCategories.includes(risk.category)
     ? tasks.filter((task) => task.id !== launchTask.id && task.startDate >= launchDate)
     : tasks;
-  const matches = new Set(branches.flatMap((branch) => {
+  const specificBranches = branches.filter((branch) =>
+    !branches.some((other) => other !== branch && inBranch(other, branch)));
+  const matches = new Set(specificBranches.flatMap((branch) => {
     const inScope = eligible.filter((task) => inBranch(task.wbsId, branch));
     const work = inScope.filter((task) => task.durationDays > 0);
     return work.length ? work : inScope;
   }));
   if (matches.size) return eligible.filter((task) => matches.has(task));
+  const parentMilestones = eligible.filter((task) => task.durationDays === 0 && branches.includes(task.wbsId));
+  if (parentMilestones.length) return parentMilestones;
   return eligible.includes(launchTask) && risk.onLaunchPath ? [launchTask] : [];
 }
 

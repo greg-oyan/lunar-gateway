@@ -48,6 +48,11 @@ test('JCL compiles the full schedule and attaches each register risk', () => {
     assert.ok(partnerRisk.attachedTaskIds.some((id) => byId.get(id).wbsId.startsWith(`${branch}.`)),
       `R-010 reaches descendants in partner branch ${branch}`);
   }
+  const slsRisk = inputs.risks.find(({ id }) => id === 'R-013');
+  const slsWbsIds = slsRisk.attachedTaskIds.map((id) => byId.get(id).wbsId);
+  assert.ok(slsWbsIds.some((id) => id === '1.10.2' || id.startsWith('1.10.2.')));
+  assert.ok(!slsWbsIds.some((id) => id === '1.10.1' || id.startsWith('1.10.1.')));
+  assert.deepEqual(inputs.risks.find(({ id }) => id === 'R-022').attachedTaskIds, ['T-137']);
   const invalidDefaults = { ...JCL_DEFAULTS, launchTaskId: 'unknown' };
   assert.throws(() => buildJclInputs(payload, invalidDefaults), /Missing launch task/);
 });
