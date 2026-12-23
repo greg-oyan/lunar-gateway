@@ -124,6 +124,12 @@ test('Open-in handoffs preserve WBS scope across apps', async ({ page }) => {
   await expect(page).toHaveURL(/\/cost\/.*wbs=1\.3/);
 });
 
+test('WBS Schedule shows linked work when no task is critical or a milestone', async ({ page }) => {
+  await page.goto('/wbs/?wbs=1.3.2');
+  await page.locator('button[data-action="open-detail"][data-detail="schedule"]').click();
+  await expect(page.getByRole('heading', { name: 'PPE Solar Power Array (ROSA) Manufacturing' })).toBeVisible();
+});
+
 test('Schedule milestone selection and WBS deep links open the inspector', async ({ page }) => {
   await page.goto('/schedule/');
   await page.getByRole('button', { name: 'All', exact: true }).click();

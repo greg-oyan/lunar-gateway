@@ -1175,10 +1175,11 @@ function renderCostDetail(node) {
 }
 
 function renderScheduleDetail(node) {
-  const criticalTasks = node.related.schedule.tasks.filter((item) => item.criticalFlag || item.milestoneFlag);
+  const { milestones, tasks } = node.related.schedule;
+  const priorityTasks = tasks.filter((item) => item.criticalFlag || item.milestoneFlag);
   const schedulePreviewItems = [
-    ...node.related.schedule.milestones.map((item) => ({ kind: 'milestone', item })),
-    ...criticalTasks.map((item) => ({ kind: 'task', item })),
+    ...milestones.map((item) => ({ kind: 'milestone', item })),
+    ...(priorityTasks.length ? priorityTasks : tasks).map((item) => ({ kind: 'task', item })),
   ];
 
   return `
