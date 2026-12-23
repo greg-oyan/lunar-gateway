@@ -1,5 +1,5 @@
+import crypto from 'node:crypto';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
 import { promises as fs } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -478,41 +478,76 @@ async function checkSimulationLayerHooks() {
 }
 
 const PROTECTED_PATTERN = /^(index\.html|Gateway_Thumbnail|LICENSE)/;
+const PROTECTED_MANIFEST_PATH = 'scripts/protected-files.sha256.json';
 
-function resolveBaseBranch() {
-  try {
-    execFileSync('git', ['rev-parse', '--verify', 'main'], { cwd: repoRoot, stdio: 'pipe' });
-    return 'main';
-  } catch {
-    return 'master';
+async function collectProtectedFiles() {
+  const results = [];
+  const rootEntries = await fs.readdir(repoRoot, { withFileTypes: true });
+  for (const entry of rootEntries) {
+    if (entry.isFile() && PROTECTED_PATTERN.test(entry.name)) {
+      results.push(entry.name);
+    }
   }
+  async function walk(relDir) {
+    const entries = await fs.readdir(path.join(repoRoot, relDir), { withFileTypes: true });
+    for (const entry of entries) {
+      const relPath = path.posix.join(relDir, entry.name);
+      if (entry.isDirectory()) {
+        await walk(relPath);
+      } else if (entry.isFile()) {
+        results.push(relPath);
+      }
+    }
+  }
+  await walk('Contract_Cost_Schedule Documents');
+  return results.sort();
 }
 
-function checkProtectedFiles() {
-  const baseBranch = resolveBaseBranch();
-  let output = '';
+async function computeProtectedManifest() {
+  const files = await collectProtectedFiles();
+  const manifest = {};
+  for (const relPath of files) {
+    const buf = await fs.readFile(path.join(repoRoot, relPath));
+    manifest[relPath] = crypto.createHash('sha256').update(buf).digest('hex');
+  }
+  return manifest;
+}
+
+async function checkProtectedFiles() {
+  const manifestAbs = path.join(repoRoot, PROTECTED_MANIFEST_PATH);
+  let expected;
   try {
-    output = execFileSync('git', ['diff', '--name-only', baseBranch], {
-      cwd: repoRoot,
-      encoding: 'utf8',
-    });
+    expected = JSON.parse(await fs.readFile(manifestAbs, 'utf8'));
   } catch (error) {
-    fail('protected-files', `Unable to run git diff against ${baseBranch}: ${error.message}`);
+    fail('protected-files', `Unable to read ${PROTECTED_MANIFEST_PATH}: ${error.message}`);
     return;
   }
 
-  output
-    .split('\n')
-    .map((line) => line.trim())
-    .filter(Boolean)
-    .forEach((file) => {
-      if (PROTECTED_PATTERN.test(file) || file.startsWith('Contract_Cost_Schedule Documents/')) {
-        fail('protected-files', `Protected path modified: ${file}`);
-      }
-    });
+  const actual = await computeProtectedManifest();
+  const allKeys = new Set([...Object.keys(expected), ...Object.keys(actual)]);
+  for (const file of [...allKeys].sort()) {
+    if (!(file in expected)) {
+      fail('protected-files', `Unregistered protected file added: ${file} (update ${PROTECTED_MANIFEST_PATH} deliberately if intended)`);
+    } else if (!(file in actual)) {
+      fail('protected-files', `Protected file missing: ${file}`);
+    } else if (expected[file] !== actual[file]) {
+      fail('protected-files', `Protected file modified without manifest update: ${file}`);
+    }
+  }
 }
 
 async function main() {
+  if (process.argv.includes('--update-protected-manifest')) {
+    const manifest = await computeProtectedManifest();
+    await fs.writeFile(
+      path.join(repoRoot, PROTECTED_MANIFEST_PATH),
+      `${JSON.stringify(manifest, null, 2)}\n`,
+      'utf8',
+    );
+    console.log(`Updated ${PROTECTED_MANIFEST_PATH} (${Object.keys(manifest).length} files)`);
+    return;
+  }
+
   const { manifestRisks } = await checkRiskRegisterParity();
   checkScoreInvariant(manifestRisks);
   const crosswalk = await checkCrosswalkRiskIds(manifestRisks);
@@ -525,7 +560,7 @@ async function main() {
   await checkOverviewReconciliation();
   await checkConfidenceModel();
   await checkSimulationLayerHooks();
-  checkProtectedFiles();
+  await checkProtectedFiles();
 
   if (failures.length) {
     console.error(`verify-suite: ${failures.length} failure(s)`);

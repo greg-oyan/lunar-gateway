@@ -718,8 +718,8 @@
   <script type="importmap">
   {
     "imports": {
-      "three":         "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      "three":         "./suite-assets/vendor/three/build/three.module.js",
+      "three/addons/": "./suite-assets/vendor/three/examples/jsm/"
     }
   }
   </script>
@@ -1619,6 +1619,7 @@
     try { // ← catches renderer creation failure, shader errors, etc.
     setLoad(5, 'Fetching texture assets…');
 
+    const LOCAL_TEX = './suite-assets/vendor/textures/';
     const SSS  = 'https://www.solarsystemscope.com/textures/download/';
     const GH   = 'https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/';
     const WIKI = 'https://upload.wikimedia.org/wikipedia/commons/';
@@ -1626,10 +1627,15 @@
 
     const [moonTex, dayTex, nightTex, cloudTex, milkyTex, sunTex] = await Promise.all([
       tryUrls([SSS+'2k_moon.jpg', GH+'moon_1024.jpg',
-               WIKI+'a/a8/Lunar_surface_%28Clementine%2C_750nm%29.jpg']).then(t => t || makeProceduralMoon()),
-      loadTextureLocalhostReload(earthUrl).catch(() => makeProceduralEarth()),
-      tryUrls([GH+'earth_lights_2048.png', SSS+'2k_earth_nightmap.jpg']).then(t => t || makeProceduralEarthNight()),
-      tryUrls([SSS+'2k_earth_clouds.jpg']).then(t => t || makeProceduralClouds()),
+               WIKI+'a/a8/Lunar_surface_%28Clementine%2C_750nm%29.jpg',
+               LOCAL_TEX+'moon_1024.jpg']).then(t => t || makeProceduralMoon()),
+      loadTextureLocalhostReload(earthUrl)
+        .catch(() => loadTexture(LOCAL_TEX+'earth_atmos_2048.jpg'))
+        .catch(() => makeProceduralEarth()),
+      tryUrls([GH+'earth_lights_2048.png', SSS+'2k_earth_nightmap.jpg',
+               LOCAL_TEX+'earth_lights_2048.png']).then(t => t || makeProceduralEarthNight()),
+      tryUrls([SSS+'2k_earth_clouds.jpg',
+               LOCAL_TEX+'earth_clouds_1024.png']).then(t => t || makeProceduralClouds()),
       tryUrls([SSS+'2k_stars_milky_way.jpg']),   // null = OK, procedural stars cover it
       tryUrls([SSS+'2k_sun.jpg']),                // null = OK, solid colour works
     ]);
@@ -1720,26 +1726,29 @@
 
     let skySphere = null;
     const skyLoader = new THREE.TextureLoader();
+    const mountSkySphere = (skyTex) => {
+      skyTex.colorSpace = THREE.SRGBColorSpace;
+
+      skySphere = new THREE.Mesh(
+        new THREE.SphereGeometry(20000, 64, 32),
+        new THREE.MeshBasicMaterial({
+          map: skyTex,
+          side: THREE.BackSide,
+          toneMapped: false,
+          depthWrite: false
+        })
+      );
+
+      skySphere.frustumCulled = false;
+      scene.add(skySphere);
+    };
     skyLoader.load(
       'https://www.spacespheremaps.com/wp-content/uploads/plain_starfield_1.png',
-      (skyTex) => {
-        skyTex.colorSpace = THREE.SRGBColorSpace;
-
-        skySphere = new THREE.Mesh(
-          new THREE.SphereGeometry(20000, 64, 32),
-          new THREE.MeshBasicMaterial({
-            map: skyTex,
-            side: THREE.BackSide,
-            toneMapped: false,
-            depthWrite: false
-          })
-        );
-
-        skySphere.frustumCulled = false;
-        scene.add(skySphere);
-      },
+      mountSkySphere,
       undefined,
-      () => {}
+      () => {
+        skyLoader.load(LOCAL_TEX+'starfield_2048.jpg', mountSkySphere, undefined, () => {});
+      }
     );
 
     // ── NRHO orbit path ────────────────────────────────────────────

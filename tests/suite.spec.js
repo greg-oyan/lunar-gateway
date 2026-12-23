@@ -1,0 +1,195 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+const ALL_PAGES = [
+  { name: 'Simulation', path: '/' },
+  { name: 'Overview', path: '/overview/' },
+  { name: 'WBS', path: '/wbs/' },
+  { name: 'Cost', path: '/cost/' },
+  { name: 'Schedule', path: '/schedule/' },
+  { name: 'Risk', path: '/risk/' },
+  { name: 'Documents', path: '/documents/' },
+  { name: 'Confidence', path: '/confidence/' },
+];
+
+function collectPageErrors(page) {
+  const errors = [];
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') errors.push(`console.error: ${msg.text()}`);
+  });
+  page.on('pageerror', (err) => {
+    errors.push(`pageerror: ${err.message}`);
+  });
+  return errors;
+}
+
+test.describe('All 8 pages smoke & accessibility', () => {
+  for (const { name, path } of ALL_PAGES) {
+    test(`${name} (${path}) loads cleanly with no console errors and no serious/critical axe violations`, async ({ page }) => {
+      const errors = collectPageErrors(page);
+
+      await page.goto(path, { waitUntil: 'networkidle' });
+      await page.waitForTimeout(500);
+
+      expect(errors, `Console/page errors on ${path}`).toEqual([]);
+
+      const axe = await new AxeBuilder({ page }).analyze();
+      const seriousOrCritical = axe.violations.filter((v) =>
+        ['serious', 'critical'].includes(v.impact),
+      );
+      expect(
+        seriousOrCritical,
+        `Serious/critical axe violations on ${path}: ${JSON.stringify(
+          seriousOrCritical.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length })),
+          null,
+          2,
+        )}`,
+      ).toEqual([]);
+
+      // Verify every focusable interactive control has an accessible name
+      const unnamed = await page.evaluate(() => {
+        const sel = 'button, a, input, select, textarea, [role=button], [role=link], [role=checkbox], [role=switch], [tabindex="0"]';
+        const els = [...document.querySelectorAll(sel)];
+        const bad = [];
+        for (const el of els) {
+          const style = window.getComputedStyle(el);
+          if (style.display === 'none' || style.visibility === 'hidden') continue;
+          const tag = el.tagName.toLowerCase();
+          const hasName = Boolean(
+            (el.getAttribute('aria-label') || '').trim() ||
+            (el.getAttribute('aria-labelledby') || '').trim() ||
+            (tag !== 'input' && tag !== 'select' && (el.textContent || '').trim()) ||
+            (el.id && document.querySelector(`label[for="${el.id}"]`)?.textContent?.trim()) ||
+            el.closest('label')?.textContent?.trim(),
+          );
+          if (!hasName) bad.push(el.outerHTML.slice(0, 120));
+        }
+        return bad;
+      });
+      expect(unnamed, `Unnamed interactive controls on ${path}`).toEqual([]);
+    });
+  }
+});
+
+test('Simulation runs offline using vendored Three.js and textures', async ({ page }) => {
+  const errors = collectPageErrors(page);
+
+  // Block all external network requests to simulate offline venue Wi-Fi
+  await page.route('**/*', (route) => {
+    const url = route.request().url();
+    if (url.startsWith('http://127.0.0.1') || url.startsWith('http://localhost') || url.startsWith('data:') || url.startsWith('blob:')) {
+      return route.continue();
+    }
+    return route.abort();
+  });
+
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('#launch-start', { state: 'visible', timeout: 10_000 });
+  await page.click('#launch-start');
+
+  // Wait for loading screen to clear and WebGL canvas to be present
+  await page.waitForSelector('canvas', { state: 'attached', timeout: 15_000 });
+  await page.waitForTimeout(1000);
+
+  // Ensure no uncaught pageerrors occurred even with external CDN blocked
+  const pageErrors = errors.filter((e) => e.startsWith('pageerror:'));
+  expect(pageErrors).toEqual([]);
+});
+
+test('Open-in handoffs preserve WBS scope across apps', async ({ page }) => {
+  await page.goto('/overview/', { waitUntil: 'networkidle' });
+  // Click PPE (WBS 1.3) bar row on Overview
+  const ppeBar = page.locator('button.bar-row[data-wbs="1.3"]');
+  await expect(ppeBar).toBeVisible();
+  await ppeBar.click();
+  await expect(page).toHaveURL(/wbs=1\.3/);
+
+  // Follow an Open-in link to WBS Explorer
+  const openInWbs = page.locator('a[href*="/wbs/"][href*="wbs=1.3"], a[href*="../wbs/"][href*="wbs=1.3"]').first();
+  await expect(openInWbs).toBeVisible();
+  await openInWbs.click();
+  await page.waitForLoadState('networkidle');
+  await expect(page).toHaveURL(/\/wbs\/.*wbs=1\.3/);
+
+  // From WBS Explorer, follow Open-in to Cost Explorer
+  const openInCost = page.locator('a[href*="../cost/"][href*="wbs=1.3"]').first();
+  await expect(openInCost).toBeVisible();
+  await openInCost.click();
+  await page.waitForLoadState('networkidle');
+  await expect(page).toHaveURL(/\/cost\/.*wbs=1\.3/);
+});
+
+test('Ctrl-K global search opens, filters results, and navigates', async ({ page }) => {
+  await page.goto('/overview/', { waitUntil: 'networkidle' });
+
+  await page.keyboard.press('Control+k');
+  const searchInput = page.locator('input[type="search"], .suite-search__input').first();
+  await expect(searchInput).toBeVisible();
+
+  await searchInput.fill('Power and Propulsion');
+  await page.waitForTimeout(250);
+
+  const firstResult = page.locator('.suite-search__item, [data-search-result], .suite-search a').first();
+  await expect(firstResult).toBeVisible();
+  await firstResult.click();
+  await page.waitForLoadState('networkidle');
+  expect(page.url()).not.toMatch(/\/overview\/$/);
+});
+
+test('Confidence Lab fixed-seed headline numbers match snapshot', async ({ page }) => {
+  await page.goto('/confidence/', { waitUntil: 'networkidle' });
+  await page.waitForSelector('#tiles .tile');
+
+  const snapshot = await page.evaluate(() => {
+    const tiles = [...document.querySelectorAll('#tiles .tile')].map((el) => ({
+      label: el.querySelector('.tile__label')?.textContent?.trim(),
+      value: el.querySelector('.tile__value')?.textContent?.trim(),
+      sub: el.querySelector('.tile__sub')?.textContent?.trim(),
+    }));
+    return {
+      tiles,
+      jointValue: document.getElementById('jointValue')?.textContent?.trim(),
+      jointSub: document.getElementById('jointSub')?.textContent?.trim(),
+      scenarioNote: document.getElementById('scenarioNote')?.textContent?.trim(),
+      riskCount: document.getElementById('riskCount')?.textContent?.trim(),
+    };
+  });
+
+  expect(snapshot).toEqual({
+    tiles: [
+      {
+        label: 'Confidence in $7.3B',
+        value: '1.8%',
+        sub: 'of trials come in at or under the estimate · 41% on element ranges alone',
+      },
+      {
+        label: 'Cost at 70% confidence',
+        value: '$8.98B',
+        sub: '$1.67B over the estimate · NASA baselines at 70%',
+      },
+      {
+        label: 'Median launch slip',
+        value: '14 months',
+        sub: 'PPE-HALO launch: Apr 2027 to Jul 2028',
+      },
+    ],
+    jointValue: 'Under 1%',
+    jointSub: 'Cost alone 1.8% · date alone under 1%',
+    scenarioNote: '10,000 trials',
+    riskCount: '21 of 22 risk events on',
+  });
+});
+
+test('Keyboard navigation works for WBS tabs and Overview matrix cells', async ({ page }) => {
+  await page.goto('/wbs/', { waitUntil: 'networkidle' });
+  const diagramTab = page.locator('#structureViewBtn');
+  await diagramTab.focus();
+  await page.keyboard.press('Enter');
+  await expect(diagramTab).toHaveAttribute('aria-selected', 'true');
+
+  await page.goto('/overview/', { waitUntil: 'networkidle' });
+  const filledCell = page.locator('button.matrix__cell--filled').first();
+  await filledCell.focus();
+  await page.keyboard.press('Enter');
+  await expect(filledCell).toHaveClass(/matrix__cell--selected/);
+});

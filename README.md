@@ -8,6 +8,8 @@ Built to demonstrate what one analyst working with AI coding tools can produce f
 
 **Live site:** https://greg-oyan.github.io/lunar-gateway/
 
+![Lunar Gateway 3D Simulation](Gateway_Thumbnail.png)
+
 ---
 
 ## What this is
@@ -81,15 +83,20 @@ Every assumption is a named constant at the top of `confidence/model.js`, is lis
 
 ```bash
 node scripts/verify-suite.mjs
+node scripts/check-static-data.mjs
+npm run test:e2e
 ```
 
-Covers register parity, score invariants, crosswalk integrity, nav parity across every app, reconciliation of the Overview's cost figures against the source CSVs, sanity checks on the Confidence Lab model (reproducible, growth sources sum to the total, matches the closed-form mean with risks off), and that every element the simulation layer hooks into still exists in `index.html`.
+`verify-suite.mjs` covers register parity, score invariants, crosswalk integrity, nav parity across every app, reconciliation of the Overview's cost figures against the source CSVs, sanity checks on the Confidence Lab model (reproducible, growth sources sum to the total, matches the closed-form mean with risks off), protected-file integrity against `scripts/protected-files.sha256.json`, and that every element the simulation layer hooks into still exists in `index.html`. `npm run test:e2e` runs Playwright smoke, handoff, Ctrl-K search, Confidence Lab snapshot, offline vendored-asset, and axe accessibility checks across all 8 pages.
 
 ## Running locally
 
-The apps are static HTML/JS — you can serve the repo root with any static server.
+The apps are static HTML/JS — you can serve the repo root with the included Node server or any static server.
 
 ```bash
+# Included Node server (http://127.0.0.1:4073/)
+node server.mjs
+
 # Python
 python3 -m http.server 8080
 

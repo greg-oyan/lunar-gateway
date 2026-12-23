@@ -477,7 +477,7 @@ function renderTimelinePanel() {
         ${scope ? `<li><span class="legend__swatch legend__swatch--diamond" style="background:var(--series-2)"></span>Linked to WBS ${escapeHtml(scope.id)}</li>` : ''}
       </ul>
       <div class="chart-scroll">
-        <div class="chart timeline-chart" id="timelineChart" role="img" aria-label="Annual spend by fiscal year above the program phases and milestones, on a shared time axis. The scorecard table below carries the same figures."></div>
+        <div class="chart timeline-chart" id="timelineChart" role="group" aria-label="Annual spend by fiscal year above the program phases and milestones, on a shared time axis. The scorecard table below carries the same figures."></div>
       </div>
     </article>`;
 }
