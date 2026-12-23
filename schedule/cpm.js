@@ -72,7 +72,8 @@ export function calculateCPM(tasks) {
     throw new Error(`Dependency cycle blocks: ${[...remaining].filter(([, count]) => count).map(([id]) => id).join(', ')}`);
   }
 
-  for (const task of order.reverse()) {
+  for (let index = order.length - 1; index >= 0; index -= 1) {
+    const task = order[index];
     // Even a nonterminal SS/FF task must finish by the project finish.
     task.lateStart = projectFinish - task.durationDays;
     task.freeFloatDays = projectFinish - task.earlyFinish;
@@ -107,6 +108,7 @@ export function calculateCPM(tasks) {
   return {
     byId,
     projectFinish,
+    topologicalOrder: order.map((task) => task.id),
     getUpstreamChain: (id) => getChain(id, 'predecessorLinks', 'predecessorId'),
     getDownstreamChain: (id) => getChain(id, 'successorLinks', 'successorId'),
   };
