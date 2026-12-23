@@ -289,8 +289,11 @@ export function runHaloDelayAnalysis(inputs, delayDays = 90, settings = {}) {
     const launchSlipDays = Math.max(0, earlyFinish[launchTaskIndex] - baselineLaunchDay);
     const launchSlipMonths = launchSlipDays / DAYS_PER_MONTH;
     const affectedMilestones = milestones.flatMap(({ id, relatedTaskId: taskId, name, shortName, date }) => {
+      const index = taskIndices.get(taskId);
+      const task = tasks[index];
+      if (!task || !(task.startDate <= date && date <= task.endDate)) return [];
       const baseline = baselineCpm.byId.get(taskId);
-      const slipDays = earlyFinish[taskIndices.get(taskId)] - baseline?.earlyFinish;
+      const slipDays = earlyFinish[index] - baseline.earlyFinish;
       if (!(slipDays > 0)) return [];
       const shiftedDate = new Date(Date.parse(`${date}T00:00:00Z`) + slipDays * 86_400_000).toISOString().slice(0, 10);
       return [{ id, taskId, name: shortName || name, date, shiftedDate, slipDays }];

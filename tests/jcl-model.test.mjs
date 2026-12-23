@@ -102,6 +102,7 @@ test('HALO workstream shock reaches launch while a single three-month handoff de
   assert.ok(result.addedDelayCostUsd > 0);
   assert.ok(result.affectedMilestones.some(({ id, slipDays, date, shiftedDate }) =>
     id === 'M-024' && slipDays === result.launchSlipDays && shiftedDate > date));
+  assert.ok(!result.affectedMilestones.some(({ id }) => id === 'M-006'));
   assert.equal(result.handoffOnly.launchSlipDays, 0);
   assert.equal(result.handoffOnly.handoffTask.id, 'T-075');
   assert.deepEqual(result.handoffOnly.affectedMilestones, []);
