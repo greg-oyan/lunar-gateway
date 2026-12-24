@@ -67,6 +67,7 @@ const state = {
   error: '',
   comparisonError: false,
   saved: {},
+  pendingSaved: {},
   settings: {
     consequenceScale: MODEL_DEFAULTS.consequenceScale,
     correlation: MODEL_DEFAULTS.correlation,
@@ -883,7 +884,7 @@ function readSavedScenarios(fallback = {}) {
   try {
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEY));
     return Object.fromEntries(['A', 'B'].flatMap((slot) => {
-      const entry = stored?.[slot];
+      const entry = Object.hasOwn(state.pendingSaved, slot) ? state.pendingSaved[slot] : stored?.[slot];
       return entry && Object.hasOwn(MODEL_LABELS, entry.model) && entry.settings && entry.metrics &&
         Array.isArray(entry.disabledRiskIds) ? [[slot, entry]] : [];
     }));
@@ -918,11 +919,15 @@ function renderSavedScenarios() {
     rows.map(([label, describe]) => [label, ...[A, B].map((entry) => entry ? describe(entry) : 'Not saved')]));
 }
 
-function writeSavedScenarios(saved, message = 'Saved scenarios cleared.') {
+function writeSavedScenarios(changes, message = 'Saved scenarios cleared.') {
+  const merged = { ...readSavedScenarios(state.saved), ...changes };
+  const saved = Object.fromEntries(Object.entries(merged).filter(([, entry]) => entry !== undefined));
   try {
     if (Object.keys(saved).length) localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
     else localStorage.removeItem(STORAGE_KEY);
+    state.pendingSaved = {};
   } catch {
+    state.pendingSaved = { ...state.pendingSaved, ...changes };
     message += ' Browser storage is unavailable; changes apply only to this page.';
   }
   state.saved = saved;
@@ -933,7 +938,6 @@ function writeSavedScenarios(saved, message = 'Saved scenarios cleared.') {
 function saveScenario(slot) {
   if (state.busy || !state.result) return;
   writeSavedScenarios({
-    ...readSavedScenarios(state.saved),
     [slot]: {
       model: state.model,
       settings: { ...state.settings },
@@ -1159,7 +1163,7 @@ document.addEventListener('click', (event) => {
   } else if (action === 'save-a' || action === 'save-b') {
     saveScenario(action === 'save-a' ? 'A' : 'B');
   } else if (action === 'clear-saved') {
-    writeSavedScenarios({});
+    writeSavedScenarios({ A: undefined, B: undefined });
   } else if (action === 'export-saved') {
     exportScenarios();
   } else if (action === 'reset-scenario') {

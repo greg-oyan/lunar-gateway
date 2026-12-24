@@ -350,6 +350,22 @@ test('Confidence Lab handles a worker failure and keeps Classic available', asyn
   await expect(page.getByText('Schedule-driven baseline unavailable.')).toBeVisible();
 });
 
+test('Confidence Lab keeps both page-only scenarios when storage writes fail', async ({ page }) => {
+  await page.addInitScript(() => {
+    Storage.prototype.setItem = () => { throw new DOMException('Storage is full', 'QuotaExceededError'); };
+  });
+  await page.goto('/confidence/?model=classic');
+  await page.getByRole('button', { name: 'Skip', exact: true }).click();
+  await page.getByRole('button', { name: 'Save as Scenario A' }).click();
+  await expect(page.locator('#savedStatus')).toContainText('changes apply only to this page');
+  await page.getByRole('button', { name: 'Save as Scenario B' }).click();
+  const comparison = page.getByRole('region', { name: 'Saved scenario comparison' });
+  await expect(comparison.getByText('Classic model', { exact: true })).toHaveCount(2);
+  await expect(comparison.getByText('Not saved')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Clear saved' }).click();
+  await expect(page.getByText('No scenarios saved yet.')).toBeVisible();
+});
+
 test('Confidence Lab preserves saved scenarios across tabs', async ({ page, context }) => {
   const otherTab = await context.newPage();
   await otherTab.addInitScript(() => window.addEventListener('storage', (event) => event.stopImmediatePropagation()));
