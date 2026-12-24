@@ -68,7 +68,9 @@ test('the labelled sample persists, supports tabs and JSON export, and resets fr
   const cost = await context.newPage();
   await cost.goto('/cost/');
   await expect(banner(cost)).toContainText(SAMPLE_LABEL);
-  await expect(banner(cost).getByRole('link', { name: 'Open preview' })).toHaveAttribute('href', /overview/);
+  await expect(banner(cost)).toContainText('This page still shows Gateway reference data.');
+  await expect(banner(cost)).toContainText('Your program appears in the Overview preview:');
+  await expect(banner(cost).getByRole('link', { name: 'Open Overview preview' })).toHaveAttribute('href', /overview/);
   await banner(cost).getByRole('button', { name: 'Return to Lunar Gateway' }).click();
   await expect(banner(cost)).toHaveCount(0);
   await expect(preview(page)).toBeHidden();
