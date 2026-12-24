@@ -1037,6 +1037,7 @@ const server = http.createServer(async (request, response) => {
       '/schedule/cpm.js': 'schedule/cpm.js',
       '/confidence/model.js': 'confidence/model.js',
       '/cost/data/gateway-cost.json': 'cost/data/gateway-cost.json',
+      '/risk/data/risks.json': 'risk/data/risks.json',
     };
 
     if (localPathMap[pathname]) {
