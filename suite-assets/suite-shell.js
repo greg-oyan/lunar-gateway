@@ -572,13 +572,16 @@ function initProgramBanner() {
         continue;
       }
       const label = document.createElement('span');
-      label.textContent = 'Active Overview program: ' + program.name +
+      const programLabel = program.name +
         (program.kind === 'sample' ? ' · ' + SAMPLE_LABEL : ' · Stored locally');
+      label.textContent = onOverview
+        ? 'Active Overview program: ' + programLabel
+        : 'This page still shows Gateway reference data. Your program appears in the Overview preview: ' + programLabel + '.';
       banner.append(label);
       if (!onOverview) {
         const link = document.createElement('a');
         link.href = buildSuiteHref('overview');
-        link.textContent = 'Open preview';
+        link.textContent = 'Open Overview preview';
         banner.append(link);
       }
       const reset = document.createElement('button');

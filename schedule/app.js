@@ -41,6 +41,10 @@ const dateTimeFormatter = new Intl.DateTimeFormat('en-US', {
   dateStyle: 'medium',
   timeStyle: 'short',
 });
+const scenarioDateFormatter = new Intl.DateTimeFormat('en-US', {
+  dateStyle: 'medium',
+  timeZone: 'UTC',
+});
 
 const state = {
   data: null,
@@ -90,6 +94,22 @@ function pluralize(count, singular, pluralForm = `${singular}s`) {
 
 function dateValue(value) {
   return new Date(`${value}T00:00:00Z`).getTime();
+}
+
+function formatScenarioDate(value) {
+  return scenarioDateFormatter.format(new Date(`${value}T00:00:00Z`));
+}
+
+function shiftedTaskDateRange(task) {
+  const days = state.demoProjection?.taskSlips.get(task?.id) || 0;
+  if (!days) return null;
+  const baseline = state.tasksById.get(task.id) || task;
+  return `${formatScenarioDate(shiftDate(baseline.startDate, days))} to ${formatScenarioDate(shiftDate(baseline.endDate, days))} · Baseline: ${formatScenarioDate(baseline.startDate)} to ${formatScenarioDate(baseline.endDate)}`;
+}
+
+function shiftedMilestoneDate(milestone) {
+  const shifted = state.demoProjection?.affectedMilestones.get(milestone.id);
+  return shifted ? `${formatScenarioDate(shifted.shiftedDate)} · Baseline: ${milestone.dateLabel}` : milestone.dateLabel;
 }
 
 function uniqueById(items) {
@@ -466,7 +486,9 @@ function buildLaneMilestones(phase, visibleMilestones) {
     .map((milestone) => {
       const shifted = state.demoProjection?.affectedMilestones.get(milestone.id);
       const date = shifted?.shiftedDate || milestone.date;
-      const label = shifted ? `${milestone.shortName}, ${date} (+${shifted.days} days)` : `${milestone.shortName}, ${milestone.dateLabel}`;
+      const label = shifted
+        ? `${milestone.shortName}, ${formatScenarioDate(date)} · Baseline: ${milestone.dateLabel} (+${shifted.days} days)`
+        : `${milestone.shortName}, ${milestone.dateLabel}`;
       const classes = [
         'lane-milestone',
         `lane-milestone--${milestone.tone || 'brand'}`,
@@ -628,6 +650,7 @@ function buildDependencyTimeline(task) {
         ${tasks.map((item) => {
           const left = x(item.startDate);
           const width = x(item.endDate) - left;
+          const dateRange = shiftedTaskDateRange(item) || `${item.startDate} to ${item.endDate}`;
           return `
             <div class="dependency-timeline__row" data-dependency-task="${escapeHtml(item.id)}" data-schedule-start="${item.startDate}">
               <span class="mono">${escapeHtml(item.id)}${item.days ? `<span class="demo-task-slip"> +${item.days}d</span>` : ''}</span>
@@ -638,10 +661,10 @@ function buildDependencyTimeline(task) {
                   ? `<button class="dependency-timeline__bar is-selected demo-drag-bar${width ? '' : ' is-milestone'}"
                       type="button" role="slider" aria-label="Delay selected task" aria-valuemin="0" aria-valuemax="${MAX_DEMO_DAYS}"
                       aria-valuenow="${shownSlip}" aria-valuetext="${shownSlip} days of delay" data-demo-drag
-                      title="${escapeHtml(`${item.name}: ${item.startDate} to ${item.endDate}`)}"
+                      title="${escapeHtml(`${item.name}: ${dateRange}`)}"
                       style="left:${left}%;width:${width}%"></button>`
                   : `<span class="dependency-timeline__bar${item.id === task.id ? ' is-selected' : ''}${width ? '' : ' is-milestone'}${item.days ? ' is-shifted' : ''}"
-                      title="${escapeHtml(`${item.name}: ${item.startDate} to ${item.endDate}`)}"
+                      title="${escapeHtml(`${item.name}: ${dateRange}`)}"
                       style="left:${left}%;width:${width}%"></span>`}
               </div>
             </div>`;
@@ -716,7 +739,7 @@ function buildPhaseMilestoneRows(phase) {
               data-select-id="${escapeHtml(item.id)}"
               aria-pressed="${String(state.selection?.id === item.id)}"
             >
-              <span class="linked-moment__date mono">${escapeHtml(item.dateLabel)}${keyIds.has(item.id) ? ' <span class="key-badge">Key</span>' : ''}</span>
+              <span class="linked-moment__date mono">${escapeHtml(shiftedMilestoneDate(item))}${keyIds.has(item.id) ? ' <span class="key-badge">Key</span>' : ''}</span>
               <strong>${escapeHtml(item.shortName)}</strong>
             </button>
           `,
@@ -807,7 +830,7 @@ function buildMilestoneSupport(milestone) {
 
   // Build inline evidence strings (not ID dumps)
   const taskStory = taskCoversMilestone(milestone.task, milestone)
-    ? `Anchored to task <strong>${escapeHtml(milestone.task.name)}</strong> (${escapeHtml(milestone.task.windowLabel)}, WBS ${escapeHtml(milestone.task.wbsId)}).`
+    ? `Anchored to task <strong>${escapeHtml(milestone.task.name)}</strong> (${escapeHtml(shiftedTaskDateRange(milestone.task) || milestone.task.windowLabel)}, WBS ${escapeHtml(milestone.task.wbsId)}).`
     : '';
 
   const riskStory = milestone.linkedRisks.length
@@ -875,7 +898,7 @@ function renderDetail() {
   if (milestone) {
     detailPanel.hidden = false;
     detailHeading.textContent = milestone.shortName;
-    detailSubtitle.textContent = `${milestone.dateLabel} · ${milestone.phaseName}`;
+    detailSubtitle.textContent = `${shiftedMilestoneDate(milestone)} · ${milestone.phaseName}`;
     detailContent.innerHTML = buildMilestoneSupport(milestone);
     return;
   }
@@ -889,7 +912,7 @@ function renderDetail() {
   if (task) {
     detailPanel.hidden = false;
     detailHeading.textContent = task.name;
-    detailSubtitle.textContent = `${task.startDate} to ${task.endDate} · WBS ${task.wbsId}`;
+    detailSubtitle.textContent = `${shiftedTaskDateRange(task) || `${task.startDate} to ${task.endDate}`} · WBS ${task.wbsId}`;
     detailContent.innerHTML = `${renderContextActions()}${buildDependencyInspector(task)}`;
     return;
   }
@@ -961,6 +984,7 @@ function setDemo(taskId, days, { persist = false, preview = false, focus } = {})
   state.demoProjection = value && taskId ? state.demoModel(taskId, value) : null;
   if (persist) publishDemo(state.demoProjection?.scenario ?? null);
   renderTimeline();
+  if (!preview) renderDetail();
   renderDemoPanel();
   if (!preview) {
     syncUrlState();

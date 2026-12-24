@@ -109,6 +109,25 @@ test('Schedule keeps an explicit milestone selected when restoring an active sli
   await expect(page.locator('#detailHeading')).toHaveText('HALO Declared Ready for Environmental Test');
 });
 
+test('Schedule milestone and task dates show the scenario date with a baseline', async ({ page }) => {
+  await page.goto('/schedule/?milestone=M-024');
+  const detail = page.locator('#detailPanel');
+  const subtitle = page.locator('#detailSubtitle');
+  const launch = page.locator('.lane-milestone[data-select-id="M-024"]');
+
+  await expect(subtitle).toHaveText('Apr 30, 2027 · Launch');
+  await expect(launch).toHaveAttribute('title', 'PPE-HALO launch, Apr 30, 2027');
+  await plusThree(page).click();
+
+  await expect(subtitle).toHaveText('Jul 29, 2027 · Baseline: Apr 30, 2027 · Launch');
+  await expect(launch).toHaveAttribute('title', 'PPE-HALO launch, Jul 29, 2027 · Baseline: Apr 30, 2027 (+90 days)');
+  await expect(detail).toContainText('Jul 29, 2027 to Jul 29, 2027 · Baseline: Apr 30, 2027 to Apr 30, 2027');
+  await expect(page.locator('.demo-drag-bar')).toHaveAttribute(
+    'title',
+    'PPE-HALO Launch on Falcon Heavy - L-Day: Jul 29, 2027 to Jul 29, 2027 · Baseline: Apr 30, 2027 to Apr 30, 2027',
+  );
+});
+
 test('a Station link reconstructs the same scenario without shared browser storage', async ({ page, browser }) => {
   await page.goto(scheduleUrl);
   await plusThree(page).click();
