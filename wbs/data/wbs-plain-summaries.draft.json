@@ -1,0 +1,505 @@
+{
+  "status": "draft - pending Greg's review",
+  "elements": {
+    "1.0": {
+      "whatItIs": "The international program to build and operate the Gateway station in lunar orbit.",
+      "whatFailsWithoutIt": "There would be no integrated Gateway station or program to operate it.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.1": {
+      "whatItIs": "The team and processes that manage Gateway’s work, contracts, safety, and partnerships.",
+      "whatFailsWithoutIt": "Those decisions and responsibilities would lack program-wide coordination.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.1.1": {
+      "whatItIs": "The reporting and reviews that track cost, schedule, and work completed.",
+      "whatFailsWithoutIt": "Managers could not compare actual progress with the agreed plan.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.1.2": {
+      "whatItIs": "The work of selecting suppliers, administering contracts, and managing changes.",
+      "whatFailsWithoutIt": "Contract awards and changes would lack a coordinated process.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.1.3": {
+      "whatItIs": "Independent safety, hazard, reliability, and quality reviews.",
+      "whatFailsWithoutIt": "The program could not independently check that its safety requirements were met.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.1.4": {
+      "whatItIs": "The agreements and review boards that coordinate international partners.",
+      "whatFailsWithoutIt": "Partners would lack a shared way to agree on responsibilities and review progress.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.1.5": {
+      "whatItIs": "The records and review boards that control changes to approved designs.",
+      "whatFailsWithoutIt": "Teams could lose track of which design and changes were approved.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.1.6": {
+      "whatItIs": "The master schedule and monthly review of progress against the plan.",
+      "whatFailsWithoutIt": "Managers could not reliably see which delays threaten key dates.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.1.7": {
+      "whatItIs": "Reporting to Congress and oversight bodies, plus public and partner outreach.",
+      "whatFailsWithoutIt": "Oversight responses and external communications would lose their point of coordination.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.2": {
+      "whatItIs": "The engineering work that makes separate Gateway systems work together.",
+      "whatFailsWithoutIt": "Requirements, interfaces, and verification could drift apart across modules.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.2.1": {
+      "whatItIs": "The records that assign each system requirement and track how it will be checked.",
+      "whatFailsWithoutIt": "Teams could not reliably trace requirements to the work that verifies them.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.2.2": {
+      "whatItIs": "The shared specifications for how Gateway modules and visiting vehicles connect.",
+      "whatFailsWithoutIt": "Teams could build mechanical, electrical, thermal, or data connections that do not match.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.2.3": {
+      "whatItIs": "Tracking vehicle mass, available margin, and the center of gravity.",
+      "whatFailsWithoutIt": "The program could not reliably see when the design was running out of mass margin.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.2.4": {
+      "whatItIs": "Analysis that designs the orbit and plans how the station and visiting vehicles use it.",
+      "whatFailsWithoutIt": "Orbit maintenance and visiting-vehicle plans would lack a common engineering basis.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.2.5": {
+      "whatItIs": "The risk register and analyses of how systems can fail.",
+      "whatFailsWithoutIt": "Teams would lose a structured way to track risks and predict failures.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.2.6": {
+      "whatItIs": "Design and assessment of crew controls, living conditions, and workload.",
+      "whatFailsWithoutIt": "Teams could not check that the station design meets crew needs.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.2.7": {
+      "whatItIs": "The work of tracking technology readiness and closing gaps.",
+      "whatFailsWithoutIt": "Key hardware and software could enter the design with unresolved readiness gaps.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.2.8": {
+      "whatItIs": "The plan that assigns a test, analysis, inspection, or demonstration to each requirement.",
+      "whatFailsWithoutIt": "Teams would not know how to prove that each requirement was met.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.3": {
+      "whatItIs": "The spacecraft that provides Gateway’s primary power, thrust, and pointing control.",
+      "whatFailsWithoutIt": "The station would lose its main source of electricity and propulsion.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.3.1": {
+      "whatItIs": "The load-bearing body and deployment hardware that connect the power module to HALO.",
+      "whatFailsWithoutIt": "The modules would lack their specified structural connection and deployment hardware.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.3.2": {
+      "whatItIs": "The roll-out solar wings that generate the power module’s electricity.",
+      "whatFailsWithoutIt": "The station would lose the primary power supplied by those wings.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.3.3": {
+      "whatItIs": "Electric thrusters and the equipment that feeds them xenon and power.",
+      "whatFailsWithoutIt": "The module could not produce thrust with its solar electric propulsion system.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.3.4": {
+      "whatItIs": "Sensors and controls that determine and adjust the power module’s orientation.",
+      "whatFailsWithoutIt": "The module could not reliably determine or hold the required orientation.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.3.5": {
+      "whatItIs": "The antennas and links that connect the power module to Earth and nearby vehicles.",
+      "whatFailsWithoutIt": "The module would lose its specified Earth and close-range communications links.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.3.6": {
+      "whatItIs": "Radiators, heaters, and insulation that manage the power module’s temperature.",
+      "whatFailsWithoutIt": "The module would lose its means of controlling heating and cooling.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.3.7": {
+      "whatItIs": "Flight computers, data connections, and storage for the power module.",
+      "whatFailsWithoutIt": "The module would lack the computing and data handling it uses to operate autonomously.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.3.8": {
+      "whatItIs": "The onboard software that runs the power module and manages faults.",
+      "whatFailsWithoutIt": "Its subsystems would lose their onboard operating and fault-handling software.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.4": {
+      "whatItIs": "Gateway’s first pressurized crew module, with living space, docking, storage, and life support.",
+      "whatFailsWithoutIt": "Gateway would lack its first short-stay crew habitat.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.4.1": {
+      "whatItIs": "The pressure vessel and structural frame of the first crew module.",
+      "whatFailsWithoutIt": "HALO would lack the structure that encloses and supports its pressurized interior.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.4.2": {
+      "whatItIs": "HALO’s air, water, humidity, and fire protection systems.",
+      "whatFailsWithoutIt": "The module could not maintain the planned living environment for its crew.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.4.3": {
+      "whatItIs": "Equipment that distributes power to HALO’s equipment and outlets.",
+      "whatFailsWithoutIt": "HALO could not route incoming power to crew equipment as designed.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.4.4": {
+      "whatItIs": "HALO’s internal audio and video, links to other modules, and radio links.",
+      "whatFailsWithoutIt": "Crew and systems would lose those communications paths.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.4.5": {
+      "whatItIs": "The coolant loops, radiators, and cooling plates that remove heat from HALO.",
+      "whatFailsWithoutIt": "HALO could not cool its electronics and interior through its planned system.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.4.6": {
+      "whatItIs": "HALO’s onboard electronics and software for crewed and uncrewed operation.",
+      "whatFailsWithoutIt": "HALO would lose the controls that operate the module and respond to faults.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.4.7": {
+      "whatItIs": "The ports and mechanisms used to dock vehicles and attach modules to HALO.",
+      "whatFailsWithoutIt": "Those vehicles and modules could not dock or berth at the specified ports.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.4.8": {
+      "whatItIs": "The bunks, galley, waste systems, storage, and other fittings inside HALO.",
+      "whatFailsWithoutIt": "The crew would lack the planned amenities and equipment for short stays.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.4.9": {
+      "whatItIs": "HALO’s storm shelter and shielding against solar particle events.",
+      "whatFailsWithoutIt": "Crew would lose the radiation protection provided by those barriers.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.5": {
+      "whatItIs": "The international crew module that adds living space and life support.",
+      "whatFailsWithoutIt": "Gateway would lack that added capacity for longer crewed missions.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.5.1": {
+      "whatItIs": "I-HAB’s pressure vessel, frame, and external attachment points.",
+      "whatFailsWithoutIt": "I-HAB would lack its pressurized shell and the interfaces that connect it.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.5.2": {
+      "whatItIs": "Japan’s air and water recovery systems for I-HAB.",
+      "whatFailsWithoutIt": "I-HAB would lose the air and water processing that supports its expanded crew capacity.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.5.3": {
+      "whatItIs": "Coolant loops and radiators that connect I-HAB to station heat management.",
+      "whatFailsWithoutIt": "I-HAB could not move heat out through its planned cooling system.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.5.4": {
+      "whatItIs": "The communications equipment and onboard electronics that connect I-HAB to Gateway.",
+      "whatFailsWithoutIt": "I-HAB would lack the planned data and communications links to other modules.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.5.5": {
+      "whatItIs": "Racks and power and data connections for I-HAB’s experiments.",
+      "whatFailsWithoutIt": "Experiments would lack their standard mounts and utility connections.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.5.6": {
+      "whatItIs": "Crew quarters, storage, and other living-space fittings inside I-HAB.",
+      "whatFailsWithoutIt": "The module’s added volume would lack the planned crew amenities.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.5.7": {
+      "whatItIs": "The adapter and separation hardware for launching I-HAB with Artemis IV.",
+      "whatFailsWithoutIt": "I-HAB would lack its planned means of riding and separating from that launch.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.5.8": {
+      "whatItIs": "Extra shielding panels and storm shelter provisions in I-HAB.",
+      "whatFailsWithoutIt": "Crew in the added habitation space would lose that supplemental protection.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.6": {
+      "whatItIs": "The European contribution that adds lunar communications and xenon refueling.",
+      "whatFailsWithoutIt": "Gateway would lose those planned relay and refueling capabilities.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.6.1": {
+      "whatItIs": "The external HALO radio equipment that relays data to and from the lunar surface.",
+      "whatFailsWithoutIt": "Gateway would lack Lunar Link’s high-rate surface relay.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.6.2": {
+      "whatItIs": "The pressurized European module with xenon storage, a docking port, and a corridor.",
+      "whatFailsWithoutIt": "Gateway would lose that refueling capacity and additional docking access.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.6.3": {
+      "whatItIs": "Tanks, valves, and lines that store xenon and transfer it to the power module.",
+      "whatFailsWithoutIt": "Gateway could not resupply its electric propulsion system through that equipment.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.6.4": {
+      "whatItIs": "A laser terminal for testing and supplementing deep-space communications.",
+      "whatFailsWithoutIt": "Gateway would lack this high-rate optical link and its demonstration.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.6.5": {
+      "whatItIs": "Docking hardware and utility connections for attaching ESPRIT.",
+      "whatFailsWithoutIt": "ESPRIT would lack the planned structural, electrical, and fluid connections.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.6.6": {
+      "whatItIs": "Ground support that schedules data relays and monitors ESPRIT refueling.",
+      "whatFailsWithoutIt": "Those operations would lack their planned ground coordination.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.7": {
+      "whatItIs": "The airlock module that lets crew go outside directly from Gateway.",
+      "whatFailsWithoutIt": "Crew would lack the planned route for spacewalks from the station.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.7.1": {
+      "whatItIs": "The airlock’s double-hatch chamber for reducing and restoring pressure.",
+      "whatFailsWithoutIt": "Crew could not cycle pressure through the planned spacewalk chamber.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.7.2": {
+      "whatItIs": "Suit aids, tether points, and tool storage for airlock spacewalks.",
+      "whatFailsWithoutIt": "Crew would lack the specified aids for preparing and securing spacewalk equipment.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.7.3": {
+      "whatItIs": "The docking and utility adapters that connect the airlock to HALO or I-HAB.",
+      "whatFailsWithoutIt": "The airlock would lack its planned attachment and fluid connections.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.7.4": {
+      "whatItIs": "Electronics and actuators that monitor pressure and control the airlock hatches.",
+      "whatFailsWithoutIt": "The airlock could not operate its planned pressure and hatch controls.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.7.5": {
+      "whatItIs": "Emergency pressure, fire, and crew rescue provisions for the airlock.",
+      "whatFailsWithoutIt": "Crew would lose the specified emergency responses during airlock operations.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.7.6": {
+      "whatItIs": "Airlock storage, suit maintenance tools, crew restraints, and transfer fittings.",
+      "whatFailsWithoutIt": "Crew would lack the planned tools and equipment handling provisions in the airlock.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.7.7": {
+      "whatItIs": "Airlock heaters, insulation, and links to station heat management.",
+      "whatFailsWithoutIt": "The airlock and its equipment would lack their planned temperature control.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.8": {
+      "whatItIs": "The Canadian robotic arms and software for external work on Gateway.",
+      "whatFailsWithoutIt": "Gateway would lose the planned robotic support for assembly and external maintenance.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.8.1": {
+      "whatItIs": "The large robotic arm used to move modules and heavy payloads.",
+      "whatFailsWithoutIt": "Gateway would lose this arm’s ability to berth modules and handle large loads.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.8.2": {
+      "whatItIs": "The small robotic arm for fine handling, inspection, and servicing.",
+      "whatFailsWithoutIt": "Gateway would lose the planned robot for precise external work.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.8.3": {
+      "whatItIs": "The attachment points and power, data, and video connections the arms use.",
+      "whatFailsWithoutIt": "The arms could not latch onto or use utilities at the specified module locations.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.8.4": {
+      "whatItIs": "The ground controls, training simulators, and planning tools for Canadarm3.",
+      "whatFailsWithoutIt": "Operators would lack their planned tools to train, plan, and control the arms.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.8.5": {
+      "whatItIs": "Software for robotic autonomy, inspection, and fault recovery.",
+      "whatFailsWithoutIt": "The arms would lack their planned autonomous inspection and recovery functions.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.8.6": {
+      "whatItIs": "Assembly and acceptance testing of the arms and their interfaces.",
+      "whatFailsWithoutIt": "Teams could not demonstrate that the complete robotic system is ready to install.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.9": {
+      "whatItIs": "The work of assembling Gateway elements and testing them before flight.",
+      "whatFailsWithoutIt": "Teams could not demonstrate that the assembled elements work together and withstand flight conditions.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.9.1": {
+      "whatItIs": "The work of physically joining the power module and HALO on the ground.",
+      "whatFailsWithoutIt": "The two modules would not be assembled into the planned launch stack.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.9.2": {
+      "whatItIs": "Tests that expose the joined stack to vibration, temperature, vacuum, and other stresses.",
+      "whatFailsWithoutIt": "Teams could not verify the stack’s performance in those environments.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.9.3": {
+      "whatItIs": "The safety work for loading propellants and servicing pressurized systems.",
+      "whatFailsWithoutIt": "Teams would lack the planned safeguards for hazardous servicing.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.9.4": {
+      "whatItIs": "Tests of software, electronics, interfaces, and operational scenarios together.",
+      "whatFailsWithoutIt": "Interactions between modules could reach flight without end-to-end checks.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.9.5": {
+      "whatItIs": "Transport, final checkouts, and packaging the stack for its launch vehicle.",
+      "whatFailsWithoutIt": "The stack would not be prepared and enclosed for the planned launch.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.9.6": {
+      "whatItIs": "Fixtures, test stands, utility equipment, and clean facilities for ground work.",
+      "whatFailsWithoutIt": "Teams would lack the specified equipment and spaces for handling and testing the stack.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.9.7": {
+      "whatItIs": "Cleanliness checks, monitoring, and purge systems during assembly and test.",
+      "whatFailsWithoutIt": "Teams could not verify or maintain the specified cleanliness.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.9.8": {
+      "whatItIs": "Launch-site facilities, procedures, and emergency plans for hazardous servicing.",
+      "whatFailsWithoutIt": "The launch site would lack its planned safeguards for propellant and emergency operations.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.10": {
+      "whatItIs": "The launch contracts and integration work that get Gateway elements into space.",
+      "whatFailsWithoutIt": "The modules would lack their planned rides and vehicle integration.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.10.1": {
+      "whatItIs": "The Falcon Heavy launch service for the joined power module and HALO.",
+      "whatFailsWithoutIt": "Gateway’s first two elements would lack their planned launch.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.10.2": {
+      "whatItIs": "The planned ride for I-HAB alongside Orion on Artemis IV.",
+      "whatFailsWithoutIt": "I-HAB would lack its planned ride to Gateway on that mission.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.10.3": {
+      "whatItIs": "The planned commercial launch for the Lunar View module.",
+      "whatFailsWithoutIt": "Lunar View would lack its planned route into space.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.10.4": {
+      "whatItIs": "The planned launch service for the UAE airlock.",
+      "whatFailsWithoutIt": "The airlock would lack its planned route into space.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.10.5": {
+      "whatItIs": "Kennedy Space Center facilities, contractor support, and logistics for payload preparation.",
+      "whatFailsWithoutIt": "The payload would lack its planned processing and servicing support at the launch site.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.10.6": {
+      "whatItIs": "The range planning, weather assessment, and flight safety certification for launch.",
+      "whatFailsWithoutIt": "The launch would lack the specified range safety and weather support.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.11": {
+      "whatItIs": "The ground infrastructure for controlling Gateway, managing data, and working with partners.",
+      "whatFailsWithoutIt": "Operators would lack the planned ground systems for flying and supporting Gateway.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.11.1": {
+      "whatItIs": "The staffed control room and workstations for flying Gateway from Earth.",
+      "whatFailsWithoutIt": "Controllers would lack their dedicated place and tools to fly the station.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.11.2": {
+      "whatItIs": "The agreements and technical checks that connect Gateway to Deep Space Network antennas.",
+      "whatFailsWithoutIt": "Gateway would lack planned antenna time and verified radio links through that network.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.11.3": {
+      "whatItIs": "Ground tools for tracking Gateway’s orbit and planning maneuvers.",
+      "whatFailsWithoutIt": "Controllers would lack that support for knowing the orbit and keeping the station in it.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.11.4": {
+      "whatItIs": "The systems for processing telemetry, sharing data, and uploading software.",
+      "whatFailsWithoutIt": "Operators would lose the planned paths for returning data and sending software updates.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.11.5": {
+      "whatItIs": "Network and data-sharing interfaces with international control centers.",
+      "whatFailsWithoutIt": "Partner centers could not exchange Gateway data through the planned connections.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.11.6": {
+      "whatItIs": "Security design, accreditation, and intrusion monitoring for mission systems.",
+      "whatFailsWithoutIt": "Mission systems would lack the specified security checks and monitoring.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.12": {
+      "whatItIs": "The people, procedures, and planning that support Gateway missions.",
+      "whatFailsWithoutIt": "Crewed and uncrewed missions would lack their coordinated operating support.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.12.1": {
+      "whatItIs": "The flight directors and controllers who staff crewed Gateway missions.",
+      "whatFailsWithoutIt": "Crewed missions would lack their planned certified control team.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.12.2": {
+      "whatItIs": "Crew training and verified procedures for station systems, spacewalks, and emergencies.",
+      "whatFailsWithoutIt": "Crews would lack the planned training and checked instructions for those tasks.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.12.3": {
+      "whatItIs": "Planning that sets mission timelines, resources, and activity constraints.",
+      "whatFailsWithoutIt": "Teams would lack a shared plan for what happens when and with which resources.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.12.4": {
+      "whatItIs": "Coordination of experiment schedules, data return, and payload operators.",
+      "whatFailsWithoutIt": "Experiments would lack their planned operating schedules and data-return coordination.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.12.5": {
+      "whatItIs": "Real-time planning and coordination among international control centers.",
+      "whatFailsWithoutIt": "Partner centers would lack the planned way to coordinate joint mission operations.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.12.6": {
+      "whatItIs": "Crew health monitoring, medical support, and radiation countermeasures.",
+      "whatFailsWithoutIt": "Crews would lose the medical monitoring and support planned for their missions.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.12.7": {
+      "whatItIs": "Monitoring and coordination of visiting vehicles during approach, docking, and departure.",
+      "whatFailsWithoutIt": "Those vehicles would lack the planned coordination for safe station visits.",
+      "status": "draft - pending Greg's review"
+    },
+    "1.12.8": {
+      "whatItIs": "Ground monitoring, stationkeeping coordination, and fault response between crewed missions.",
+      "whatFailsWithoutIt": "The uncrewed station would lose its planned monitoring and response support.",
+      "status": "draft - pending Greg's review"
+    }
+  }
+}

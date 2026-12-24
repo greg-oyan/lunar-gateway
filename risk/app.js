@@ -14,6 +14,10 @@ import {
 
 const DATA_URL = './data/risks.json';
 const CROSSWALK_URL = '../suite-assets/data/gateway-crosswalk.json';
+const REVIEW_STORAGE_KEY = 'gateway-risk-reviews-v1';
+const MODEL_SORT_FIELDS = { launch_days_desc: 'daysBoughtBack', cost_saved_desc: 'costSavedUsd' };
+const modelNumber = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
+const modelCurrency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
 
 const state = {
   allRisks: [],
@@ -30,6 +34,8 @@ const state = {
   crosswalk: null,
   sharedContext: {},
   context: null,
+  modelStatus: 'loading',
+  mitigationByRiskId: new Map(),
 };
 
 const elements = {};
@@ -290,10 +296,20 @@ function bandRank(risk) {
   return BAND_ORDER.indexOf(priorityBand(Number(risk.priority)));
 }
 
-export function sortRisks(risks, sortBy = 'priority_desc') {
+export function sortRisks(risks, sortBy = 'priority_desc', mitigation = new Map()) {
   const clone = [...risks];
 
   clone.sort((left, right) => {
+    const field = MODEL_SORT_FIELDS[sortBy];
+    if (field) {
+      const leftImpact = mitigation.get(left.id);
+      const rightImpact = mitigation.get(right.id);
+      const rank = (model) => !model ? 2 : model.conditional ? 1 : 0;
+      const difference = rank(leftImpact) - rank(rightImpact) ||
+        (rightImpact?.[field] ?? 0) - (leftImpact?.[field] ?? 0);
+      if (difference) return difference;
+    }
+
     if (sortBy === 'impact_desc') {
       return (
         Number(right.impact) - Number(left.impact) ||
@@ -314,10 +330,9 @@ export function sortRisks(risks, sortBy = 'priority_desc') {
       return left.title.localeCompare(right.title);
     }
 
-    // Default order groups by band, then applies the deterministic
-    // within-band tiebreak: impact desc, likelihood desc, id asc.
     return (
       bandRank(left) - bandRank(right) ||
+      Number(right.priority) - Number(left.priority) ||
       Number(right.impact) - Number(left.impact) ||
       Number(right.likelihood) - Number(left.likelihood) ||
       left.id.localeCompare(right.id)
@@ -367,7 +382,7 @@ function updateVisibleRisks() {
   state.matrixRisks = filterRisks(baseRisks, filters);
   const filtered = filterRisks(baseRisks, { ...filters, cell: state.matrixCell });
 
-  state.visibleRisks = sortRisks(filtered, state.sortBy);
+  state.visibleRisks = sortRisks(filtered, state.sortBy, state.mitigationByRiskId);
   syncSelectedRiskId();
 }
 
@@ -565,10 +580,190 @@ function renderRiskList() {
           </div>
           <h3 class="risk-item__title">${escapeHtml(risk.title)}</h3>
           <p class="risk-item__meta">${escapeHtml(risk.category)} · ${escapeHtml(risk.status)}</p>
+          <p class="risk-item__meta risk-item__model">${renderRiskImpactLabel(risk.id)}</p>
         </button>
       `;
     })
     .join('');
+}
+
+function modelCost(usd) {
+  return modelCurrency.format(usd / 1e6) + 'M';
+}
+
+function renderRiskImpactLabel(id) {
+  const model = state.mitigationByRiskId.get(id);
+  if (!model) return state.modelStatus === 'loading' ? 'Computing modelled impacts…' : 'Modelled impacts unavailable';
+  return `Modelled: ${modelNumber.format(model.daysBoughtBack)} days earlier · ${modelCost(model.costSavedUsd)} net saved${model.conditional ? ' (if enabled)' : ''}`;
+}
+
+function renderRiskModel(risk) {
+  const model = state.mitigationByRiskId.get(risk.id);
+  return `
+    <h3 class="risk-section__title">Before and after mitigation</h3>
+    <dl class="risk-model-values">
+      <div><dt>Pre-mitigation score</dt><dd>${risk.likelihood} × ${risk.impact} = ${risk.priority}</dd></div>
+      <div><dt>Modelled post-mitigation score</dt><dd>${model ? modelNumber.format(risk.priority * (1 - model.mitigationFraction)) : '—'}</dd></div>
+    </dl>
+    ${model ? `
+      <p class="risk-section__body">The illustrative ${modelCost(model.budgetUsd)} JCL buyback reduces occurrence probability by ${modelNumber.format(model.mitigationFraction * 100)}%; the modelled score applies that reduction to likelihood and holds impact fixed. It is not a register review.</p>
+      <dl class="risk-model-values">
+        <div><dt>Launch date impact</dt><dd>${modelNumber.format(model.daysBoughtBack)} days earlier (${modelNumber.format(model.monthsBoughtBack)} months)</dd></div>
+        <div><dt>Cost impact (net savings after spend)</dt><dd>${modelCost(model.costSavedUsd)}</dd></div>
+      </dl>
+      ${model.conditional ? '<p class="risk-section__body">This risk is off in the default model, so this comparison enables it in both runs. It appears after default-scenario risks in modelled rankings. This does not model cancellation or restructuring outcomes.</p>' : ''}
+    ` : `<p class="risk-section__body">${renderRiskImpactLabel(risk.id)}</p>`}
+  `;
+}
+
+async function loadMitigationAnalysis() {
+  let worker;
+  try {
+    const [cost, schedule] = await Promise.all(['../cost/data/gateway-cost.json', '../schedule/data/gateway-schedule.json'].map(async (path) => {
+      const response = await fetch(path);
+      if (!response.ok) throw new Error('Model data unavailable');
+      return response.json();
+    }));
+    worker = new Worker(new URL('../confidence/worker.js', import.meta.url), { type: 'module' });
+    const results = await new Promise((resolve, reject) => {
+      const fail = (event) => {
+        event.preventDefault();
+        reject(new Error('Mitigation model unavailable'));
+      };
+      worker.onerror = fail;
+      worker.onmessageerror = fail;
+      worker.onmessage = ({ data: { result } }) => {
+        if (Array.isArray(result) && result.length) resolve(result);
+        else reject(new Error('No mitigation results'));
+      };
+      worker.postMessage({
+        id: 1,
+        type: 'runRiskMitigation',
+        inputs: { cost, schedule, risks: { risks: state.allRisks }, crosswalk: state.crosswalk },
+      });
+    });
+    state.mitigationByRiskId = new Map(results.map((result) => [result.riskId, result]));
+    state.modelStatus = 'ready';
+  } catch {
+    state.modelStatus = 'error';
+  } finally {
+    worker?.terminate();
+    updateVisibleRisks();
+    renderRiskList();
+    revealSelectedRow();
+    const modelPanel = document.getElementById('risk-model');
+    const selected = getSelectedRisk();
+    if (modelPanel && selected) modelPanel.innerHTML = renderRiskModel(selected);
+  }
+}
+
+function today() {
+  return new Date().toLocaleDateString('sv-SE');
+}
+
+function validScore(value) {
+  return Number.isInteger(value) && value >= 1 && value <= 5;
+}
+
+function validDate(date) {
+  const parsed = /^\d{4}-\d{2}-\d{2}$/.test(date) && new Date(date);
+  return parsed && Number.isFinite(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === date;
+}
+
+function readLocalReviews() {
+  const reviews = JSON.parse(window.localStorage.getItem(REVIEW_STORAGE_KEY) || '[]');
+  if (!Array.isArray(reviews) || reviews.some((entry) => !entry || entry.source !== 'local_review' ||
+    typeof entry.riskId !== 'string' || !validDate(entry.date) || !validScore(entry.likelihood) ||
+    !validScore(entry.impact) || entry.priority !== entry.likelihood * entry.impact ||
+    typeof entry.status !== 'string' || !entry.status.trim() || entry.status.length > 120)) {
+    throw new Error('Unreadable local review history');
+  }
+  return reviews;
+}
+
+function combinedReviews(risk, local) {
+  const recorded = local.filter((review) => review.riskId === risk.id).map(({ riskId, ...snapshot }) => snapshot);
+  return [...(risk.reviewHistory || []), ...recorded].sort((left, right) => left.date.localeCompare(right.date));
+}
+
+function renderReviewTimeline(risk, local) {
+  const history = combinedReviews(risk, local);
+  if (!history.length) return '<p>No reviews recorded.</p>';
+  return `<ol class="review-timeline">${history.map((entry) => `
+    <li>
+      <time datetime="${escapeHtml(entry.date)}">${escapeHtml(entry.date)}</time> ·
+      Score ${entry.likelihood} × ${entry.impact} = <strong>${entry.priority}</strong> · ${escapeHtml(entry.status)}
+      <span class="review-origin">(${entry.source === 'register_baseline' ? 'Register baseline' : 'Local review'})</span>
+    </li>`).join('')}</ol>`;
+}
+
+function renderReviewHistory(risk) {
+  let local = [];
+  let warning = '';
+  try {
+    local = readLocalReviews();
+  } catch {
+    warning = 'Local review history could not be read. The register history is still shown.';
+  }
+  const date = today();
+  return `
+    <section class="risk-section" aria-labelledby="review-heading">
+      <h3 class="risk-section__title" id="review-heading">Review history</h3>
+      <div id="review-timeline">${renderReviewTimeline(risk, local)}</div>
+      <p class="risk-section__body">Local reviews stay in this browser and do not change the register or model.</p>
+      <details>
+        <summary>Record a local review</summary>
+        <form class="review-form" id="review-form">
+          <label for="review-date">Review date<input id="review-date" name="date" type="date" value="${date}"
+            max="${date}"${risk.lastReviewDate ? ` min="${escapeHtml(risk.lastReviewDate)}"` : ''} required></label>
+          <label for="review-likelihood">Likelihood (1–5)<input id="review-likelihood" name="likelihood" type="number" min="1" max="5" value="${risk.likelihood}" required></label>
+          <label for="review-impact">Impact (1–5)<input id="review-impact" name="impact" type="number" min="1" max="5" value="${risk.impact}" required></label>
+          <label for="review-status">Review status<input id="review-status" name="status" type="text" maxlength="120" value="${escapeHtml(risk.status)}" required></label>
+          <button class="review-action" type="submit">Save local review</button>
+        </form>
+      </details>
+      <p id="review-feedback" role="status">${warning}</p>
+      <button class="review-action" type="button" id="review-export">Export review history (JSON)</button>
+    </section>`;
+}
+
+function saveLocalReview(risk, form) {
+  const fields = new FormData(form);
+  const date = fields.get('date');
+  const likelihood = Number(fields.get('likelihood'));
+  const impact = Number(fields.get('impact'));
+  const status = String(fields.get('status') ?? '').trim();
+  const feedback = document.getElementById('review-feedback');
+  if (!validDate(date) || date > today() || (risk.lastReviewDate && date < risk.lastReviewDate) ||
+    !validScore(likelihood) || !validScore(impact) || !status || status.length > 120) {
+    feedback.textContent = 'Enter a valid review date, two scores from 1 to 5, and a status.';
+    return;
+  }
+  try {
+    const local = readLocalReviews();
+    local.push({ riskId: risk.id, date, likelihood, impact, priority: likelihood * impact, status, source: 'local_review' });
+    window.localStorage.setItem(REVIEW_STORAGE_KEY, JSON.stringify(local));
+    document.getElementById('review-timeline').innerHTML = renderReviewTimeline(risk, local);
+    feedback.textContent = 'Local review saved in this browser.';
+  } catch {
+    feedback.textContent = 'The review could not be saved. Check that this browser allows local storage.';
+  }
+}
+
+function exportReviewHistory() {
+  const feedback = document.getElementById('review-feedback');
+  try {
+    const local = readLocalReviews();
+    const risks = state.allRisks.map((risk) => ({ riskId: risk.id, title: risk.title, reviewHistory: combinedReviews(risk, local) }));
+    const href = URL.createObjectURL(new Blob([JSON.stringify({ risks }, null, 2)], { type: 'application/json' }));
+    const link = document.createElement('a');
+    link.href = href;
+    link.download = 'gateway-risk-review-history.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(href), 1000);
+  } catch {
+    feedback.textContent = 'Review history could not be exported because local data could not be read.';
+  }
 }
 
 function renderDetailEmptyState(eyebrow, title, body) {
@@ -674,6 +869,8 @@ function renderRiskDetail(risk) {
         <h3 class="risk-section__title">Mitigation</h3>
         <p class="risk-section__body">${escapeHtml(risk.mitigation)}</p>
       </section>
+      <section class="risk-section" id="risk-model" aria-live="polite">${renderRiskModel(risk)}</section>
+      ${renderReviewHistory(risk)}
 
       ${risk.plainLanguage ? `<details class="risk-disclosure">
         <summary>
@@ -866,6 +1063,15 @@ function attachEvents() {
     }
   });
   elements.riskList.addEventListener('click', handleRiskListClick);
+  elements.detailPaneContent.addEventListener('submit', (event) => {
+    if (event.target.id !== 'review-form') return;
+    event.preventDefault();
+    const risk = getSelectedRisk();
+    if (risk) saveLocalReview(risk, event.target);
+  });
+  elements.detailPaneContent.addEventListener('click', (event) => {
+    if (event.target.closest('#review-export')) exportReviewHistory();
+  });
 }
 
 function cacheElements() {
@@ -930,6 +1136,7 @@ async function initializeApp() {
     state.sharedContext = readSharedContext();
     state.matrixCell = parseMatrixCell(new URLSearchParams(window.location.search).get('cell'));
     initializeFromManifest(manifest);
+    loadMitigationAnalysis();
   } catch (error) {
     console.error('Failed to load risks.json', error);
     renderFatalError(error instanceof Error ? error.message : 'Unknown error');

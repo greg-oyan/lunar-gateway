@@ -47,10 +47,10 @@
         <a class="suite-nav__link" href="../cost/" data-suite-route="cost">Cost</a>
         <a class="suite-nav__link" href="../risk/" data-suite-route="risk">Risk</a>
         <a class="suite-nav__link suite-nav__link--active" href="./" data-suite-route="confidence" aria-current="page">Confidence</a>
-        <button class="suite-nav__search" type="button" data-suite-search aria-label="Search the Gateway suite">
+        <button class="suite-nav__search" type="button" data-suite-search title="Search the Gateway suite">
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.2 13.2 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          <span>Search</span>
-          <span class="suite-nav__search-hint" data-suite-search-hint>Ctrl K</span>
+          <span>Search<span class="sr-only"> the Gateway suite</span></span>
+          <span class="suite-nav__search-hint" data-suite-search-hint aria-hidden="true">Ctrl K</span>
         </button>
       </div>
     </nav>
@@ -68,9 +68,10 @@
       <p class="state-message">Loading model inputs...</p>
     </main>
 
-    <p class="footnote">
-      Illustrative model on illustrative data built from public NASA material. Not a NASA estimate, an official joint confidence level, or a forecast.
-    </p>
+    <footer class="footnote suite-disclaimer">
+      <p>Illustrative data built from public NASA material. Not actual contract values or an official government position. Illustrative model; not a NASA estimate, an official joint confidence level, or a forecast.</p>
+      <p>Plan as of early 2026 - NASA paused Gateway in March 2026 (<a href="https://www.gao.gov/products/gao-26-108556" target="_blank" rel="noopener">GAO-26-108556</a>, published July 23, 2026).</p>
+    </footer>
   </div>
 
   <script type="module" src="./app.js"></script>

@@ -295,6 +295,7 @@ function normalizeSourceRow(row) {
   const sourceId = normalizeText(row.source_id);
   const normalized = {
     source_id: sourceId,
+    source_group: normalizeText(row.source_group),
     title: normalizeText(row.title),
     publisher: normalizeText(row.publisher),
     pub_date: normalizeText(row.pub_date),
@@ -335,6 +336,7 @@ function buildDataset({
       row.source_id,
       {
         id: row.source_id,
+        sourceGroup: row.source_group,
         title: row.title,
         publisher: row.publisher,
         pubDate: row.pub_date,

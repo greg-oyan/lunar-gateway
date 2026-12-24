@@ -1,5 +1,224 @@
 /* Confidence Lab. Page chrome comes from ../suite-assets/suite-kit.css. */
 
+#main [hidden] {
+  display: none !important;
+}
+
+.confidence-intro,
+.analysis-panel {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.confidence-intro :is(h2, p),
+.analysis-panel :is(h2, h3, h4, p) {
+  margin: 0;
+}
+
+.confidence-intro #guessAnswer > * + * {
+  margin-top: 12px;
+}
+
+.confidence-mode {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-weight: 650;
+}
+
+.confidence-mode select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 7px 10px;
+  max-width: 100%;
+}
+
+.confidence-mode select:focus-visible {
+  outline: 2px solid var(--series-1);
+  outline-offset: 3px;
+}
+
+.guess-slider {
+  max-width: 32rem;
+}
+
+.confidence-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.confidence-status {
+  color: var(--ink-soft);
+}
+
+.confidence-status:empty {
+  display: none;
+}
+
+.comparison-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.confidence-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: normal;
+}
+
+.confidence-table :is(th, td) {
+  text-align: left;
+  vertical-align: top;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.confidence-table thead th {
+  color: var(--ink-soft);
+  border-bottom-color: var(--line-strong);
+}
+
+.analysis-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.analysis-columns h3,
+.plan-timeline h4 {
+  margin-bottom: 6px;
+}
+
+.analysis-list,
+.plan-timeline {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding-inline-start: 1.4rem;
+}
+
+.analysis-list li,
+.plan-timeline li {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.analysis-line,
+.tornado-values {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.analysis-line > strong {
+  white-space: nowrap;
+}
+
+.analysis-bar,
+.tornado-track {
+  position: relative;
+  display: block;
+  height: 8px;
+  margin: 7px 0 3px;
+  border-radius: 6px;
+  background: var(--line);
+}
+
+.analysis-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--series-1);
+}
+
+.tornado-track {
+  height: 18px;
+}
+
+.tornado-track::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 50%;
+  border-left: 1px solid var(--ink);
+}
+
+.tornado-mark {
+  position: absolute;
+  height: 6px;
+  border-radius: 2px;
+}
+
+.tornado-mark--low {
+  top: 2px;
+}
+
+.tornado-mark--high {
+  bottom: 2px;
+}
+
+.tornado-mark--low,
+.tornado-key--low {
+  background: var(--series-1);
+}
+
+.tornado-mark--high,
+.tornado-key--high {
+  background: var(--series-2);
+}
+
+.tornado-values,
+.plan-timeline h4 span {
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+}
+
+.plan-callout {
+  padding: 14px;
+  border-inline-start: 4px solid var(--series-1);
+  background: var(--surface);
+}
+
+.plan-callout p {
+  margin: 6px 0;
+}
+
+.plan-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.plan-toggle input {
+  flex: none;
+  accent-color: var(--series-1);
+}
+
+.analysis-panel summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+@media (max-width: 620px) {
+  .analysis-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .confidence-table :is(th, td) {
+    padding: 7px 6px;
+  }
+}
+
 .tile--static:hover {
   transform: none;
   border-color: var(--line);

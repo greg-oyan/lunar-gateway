@@ -19,6 +19,7 @@ import {
   formatPercent,
   formatUsdCompact,
   formatUsdFull,
+  formatUsdWords,
   hideTooltip,
   linearScale,
   niceTicks,
@@ -64,14 +65,16 @@ const state = {
 };
 
 const elements = {
-  main: document.getElementById('main'),
+  main: document.getElementById('gatewayOverview'),
   breadcrumb: document.getElementById('breadcrumb'),
   pageTitle: document.getElementById('pageTitle'),
   pageSub: document.getElementById('pageSub'),
+  scopeDescription: document.getElementById('scopeDescription'),
   headActions: document.getElementById('headActions'),
 };
 
 let timelineObserver = null;
+let launchTaskId = null;
 
 function getScope() {
   if (!state.scopeId || state.scopeId === ROOT_ID) return null;
@@ -91,6 +94,41 @@ function syncSuiteNavigation() {
 
 function handoffHref(route, extra = {}) {
   return buildSuiteHref(route, { from: 'overview', wbs: getScope()?.id || '', ...extra }, { currentRoute: 'overview' });
+}
+
+function estimateHref(id) {
+  return handoffHref('cost', { row: id, wbs: id === ROOT_ID ? '' : id });
+}
+
+function loadBudgetConfidence() {
+  const showUnavailable = () => {
+    elements.pageSub.textContent = 'Gateway’s modelled probability of meeting its base estimate is unavailable.';
+  };
+  try {
+    const worker = new Worker(new URL('../confidence/worker.js', import.meta.url), { type: 'module' });
+    const fail = (event) => {
+      event.preventDefault();
+      worker.terminate();
+      showUnavailable();
+    };
+    worker.onerror = fail;
+    worker.onmessageerror = fail;
+    worker.onmessage = ({ data: { result } }) => {
+      worker.terminate();
+      if (!Number.isFinite(result?.confidenceInBudget)) {
+        showUnavailable();
+        return;
+      }
+      const budget = category(ROOT_ID).baseUsd;
+      elements.pageSub.innerHTML = `At the current schedule and cost assumptions, Gateway has a
+        <a href="${escapeHtml(handoffHref('confidence', { wbs: '' }))}"><strong>${formatPercent(result.confidenceInBudget, 2)}</strong></a>
+        modelled probability of coming in at or below its
+        <a href="${escapeHtml(estimateHref(ROOT_ID))}" title="${formatUsdFull(budget)}"><strong>${formatUsdWords(budget)}</strong></a> base estimate.`;
+    };
+    worker.postMessage({ id: 1, type: 'runModel', inputs: { ...state.data, crosswalk: state.crosswalk } });
+  } catch {
+    showUnavailable();
+  }
 }
 
 function category(id) {
@@ -188,9 +226,8 @@ function renderHeader() {
     : '<span>Lunar Gateway</span>';
 
   elements.pageTitle.textContent = scope ? cat.name : 'Program Overview';
-  elements.pageSub.textContent = scope
-    ? cat.meaning || ''
-    : 'Cost, schedule, and risk for Gateway on one screen.';
+  elements.scopeDescription.textContent = scope ? cat.meaning || '' : '';
+  elements.scopeDescription.hidden = !elements.scopeDescription.textContent;
   document.title = `${scope ? `${cat.id} ${cat.name}` : 'Program Overview'} | Lunar Gateway`;
 
   elements.headActions.innerHTML = scope
@@ -223,12 +260,16 @@ function renderTiles() {
   const topRisk = sortRisks(risks)[0];
   const firstMilestone = milestones[0];
   const lastMilestone = milestones.at(-1);
+  const launch = milestones.find((milestone) => milestone.relatedTaskId === launchTaskId);
+  const primaryMilestoneId = crosswalkNode(cat.id)?.schedule?.primaryMilestoneId;
+  const headlineMilestone = launch || milestones.find(({ id }) => id === primaryMilestoneId) || firstMilestone;
 
   const tiles = [
     {
       label: 'Estimate',
-      route: 'cost',
-      value: formatUsdCompact(cat.baseUsd),
+      href: estimateHref(cat.id),
+      value: formatUsdWords(cat.baseUsd),
+      title: formatUsdFull(cat.baseUsd),
       sub: `Range ${formatUsdCompact(cat.lowUsd)} to ${formatUsdCompact(cat.highUsd)}${
         scope ? ` · ${formatPercent(cat.baseUsd / category(ROOT_ID).baseUsd, 1)} of program` : ` · FY${overview.startFy} to FY${overview.endFy}`
       }`,
@@ -236,7 +277,7 @@ function renderTiles() {
     {
       label: 'Peak year',
       route: 'cost',
-      extra: { view: 'year', year: peak?.fy || '' },
+      extra: { view: 'year', year: peak?.fy || '', wbs: phasing.id === ROOT_ID ? '' : phasing.id },
       value: peak?.fy || 'n/a',
       sub: peak
         ? `${formatUsdCompact(peak.totalUsd)} in the year${phasing.id !== cat.id ? ` · phased at WBS ${phasing.id}` : ''}`
@@ -245,6 +286,7 @@ function renderTiles() {
     {
       label: 'Schedule',
       route: 'schedule',
+      extra: { milestone: headlineMilestone?.id || '' },
       value: scope ? `${milestones.length} ${milestones.length === 1 ? 'milestone' : 'milestones'}` : state.data.schedule.overview.spanValue,
       sub: scope
         ? milestones.length
@@ -255,6 +297,7 @@ function renderTiles() {
     {
       label: 'Risk',
       route: 'risk',
+      extra: { risk: topRisk?.id || '' },
       value: `${risks.length} ${risks.length === 1 ? 'risk' : 'risks'}`,
       sub: risks.length
         ? `${bandCounts.map((item) => `${item.count} ${item.band.label.toLowerCase()}`).join(', ')} · top score ${topRisk.priority}`
@@ -267,9 +310,9 @@ function renderTiles() {
       ${tiles
         .map(
           (tile) => `
-        <a class="tile" href="${escapeHtml(handoffHref(tile.route, tile.extra || {}))}">
+        <a class="tile" href="${escapeHtml(tile.href || handoffHref(tile.route, tile.extra || {}))}">
           <span class="tile__label">${escapeHtml(tile.label)}<span class="tile__open" aria-hidden="true">Open →</span></span>
-          <span class="tile__value">${escapeHtml(tile.value)}</span>
+          <span class="tile__value"${tile.title ? ` title="${escapeHtml(tile.title)}"` : ''}>${escapeHtml(tile.value)}</span>
           <span class="tile__sub">${escapeHtml(tile.sub)}</span>
         </a>`,
         )
@@ -477,7 +520,7 @@ function renderTimelinePanel() {
         ${scope ? `<li><span class="legend__swatch legend__swatch--diamond" style="background:var(--series-2)"></span>Linked to WBS ${escapeHtml(scope.id)}</li>` : ''}
       </ul>
       <div class="chart-scroll">
-        <div class="chart timeline-chart" id="timelineChart" role="img" aria-label="Annual spend by fiscal year above the program phases and milestones, on a shared time axis. The scorecard table below carries the same figures."></div>
+        <div class="chart timeline-chart" id="timelineChart" role="group" aria-label="Annual spend by fiscal year above the program phases and milestones, on a shared time axis. The scorecard table below carries the same figures."></div>
       </div>
     </article>`;
 }
@@ -776,6 +819,12 @@ function render() {
   elements.main.innerHTML = `
     <div class="stack">
       ${renderTiles()}
+      <p><a href="${escapeHtml(buildSuiteHref('documents', {
+        doc: 'doc-cost-basis',
+        q: 'Level-2 WBS current costs were set equal',
+        wbs: focusCategory().id,
+        from: 'overview',
+      }))}">How the cost estimate was built</a></p>
       <section class="grid grid--split">
         ${renderElementBars()}
         ${renderRiskPanel()}
@@ -794,6 +843,43 @@ function render() {
   bindTooltips(document.getElementById('riskMatrix'), matrixTooltip);
   bindTooltips(timelineHost, timelineTooltip);
   syncSuiteNavigation();
+}
+
+function renderHeadline() {
+  if (!state.data) return;
+  renderHeader();
+  elements.main.innerHTML = `
+    <div class="stack">
+      ${renderTiles()}
+    </div>`;
+  syncSuiteNavigation();
+}
+
+function mainFocusables() {
+  return [...elements.main.querySelectorAll('a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])')];
+}
+
+function captureMainFocus() {
+  const active = document.activeElement;
+  if (!elements.main.contains(active)) return null;
+  const href = active.getAttribute('href');
+  const sameHref = mainFocusables().filter((element) => element.getAttribute('href') === href);
+  return {
+    href,
+    index: sameHref.indexOf(active),
+    dataAttributes: [...active.attributes]
+      .filter(({ name }) => name.startsWith('data-'))
+      .map(({ name, value }) => [name, value]),
+  };
+}
+
+function restoreMainFocus(focus) {
+  if (!focus) return;
+  const sameHref = mainFocusables().filter((element) => element.getAttribute('href') === focus.href);
+  const identityMatch = focus.dataAttributes.length
+    ? sameHref.find((element) => focus.dataAttributes.every(([name, value]) => element.getAttribute(name) === value))
+    : null;
+  (identityMatch || sameHref[focus.index])?.focus({ preventScroll: true });
 }
 
 function handleAction(target) {
@@ -845,23 +931,43 @@ async function loadJson(url) {
 
 async function init() {
   try {
-    const [cost, schedule, risks, crosswalk] = await Promise.all([
+    const jclModelPromise = import('../confidence/jcl-model.js').then(
+      (jclModel) => ({ jclModel }),
+      (error) => ({ error }),
+    );
+    const crosswalkPromise = loadSuiteCrosswalk(DATA_URLS.crosswalk).then(
+      (crosswalk) => ({ crosswalk }),
+      (error) => ({ error }),
+    );
+    const [cost, schedule, risks] = await Promise.all([
       loadJson(DATA_URLS.cost),
       loadJson(DATA_URLS.schedule),
       loadJson(DATA_URLS.risks),
-      loadSuiteCrosswalk(DATA_URLS.crosswalk),
     ]);
     state.data = { cost, schedule, risks };
-    state.crosswalk = crosswalk;
     state.categoriesById = new Map(cost.categories.map((item) => [item.id, item]));
     state.risksById = new Map(risks.risks.map((item) => [item.id, item]));
     state.milestonesById = new Map(schedule.milestones.map((item) => [item.id, item]));
     state.sharedContext = readSharedContext();
     const requested = state.sharedContext.wbs || '';
     state.scopeId = requested && requested !== ROOT_ID && category(requested) ? requested : '';
+    const jclModelResult = await jclModelPromise;
+    if ('error' in jclModelResult) throw jclModelResult.error;
+    launchTaskId = jclModelResult.jclModel.JCL_DEFAULTS.launchTaskId;
+    if (!state.scopeId) {
+      renderHeadline();
+      await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
+    }
+    const crosswalkResult = await crosswalkPromise;
+    if ('error' in crosswalkResult) throw crosswalkResult.error;
+    const mainFocus = captureMainFocus();
+    state.crosswalk = crosswalkResult.crosswalk;
     render();
+    restoreMainFocus(mainFocus);
+    loadBudgetConfidence();
   } catch (error) {
     console.error('Failed to load overview data', error);
+    elements.pageSub.textContent = 'Gateway’s modelled probability of meeting its base estimate is unavailable.';
     elements.main.innerHTML = `<p class="state-message">Could not load program data. ${escapeHtml(error instanceof Error ? error.message : '')}</p>`;
     syncSuiteNavigation();
   }

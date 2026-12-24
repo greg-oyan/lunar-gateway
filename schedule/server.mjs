@@ -2,6 +2,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { promises as fs } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { calculateScheduleCPM } from './cpm.js';
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(currentDir, '..');
@@ -411,6 +412,8 @@ function sourceTone(authorityTier) {
   switch (authorityTier) {
     case 'authoritative_public':
       return 'brand';
+    case 'illustrative_by_greg_oyan':
+      return 'plum';
     case 'internal_controlled':
       return 'forest';
     case 'internal_working':
@@ -426,12 +429,14 @@ function sourceTypeLabel(authorityTier) {
   switch (authorityTier) {
     case 'authoritative_public':
       return 'Public source';
+    case 'illustrative_by_greg_oyan':
+      return 'Illustrative, by Greg Oyan';
     case 'internal_controlled':
-      return 'Controlled internal source';
+      return 'Illustrative, by Greg Oyan';
     case 'internal_working':
-      return 'Working internal source';
+      return 'Illustrative, by Greg Oyan';
     case 'credible_partner':
-      return 'Partner source';
+      return 'Public source (partner)';
     default:
       return 'Linked source';
   }
@@ -510,6 +515,15 @@ function buildTaskPreview(task) {
   };
 }
 
+function buildTaskNetworkEntry(row, timing) {
+  return {
+    ...buildTaskPreview(row),
+    ...timing,
+    predecessor: row.predecessor,
+    criticalFlag: timing.isCritical,
+  };
+}
+
 function buildRiskPreview(risk) {
   return {
     id: risk.risk_id,
@@ -553,6 +567,8 @@ async function buildScheduleData() {
   ]);
 
   const tasksById = new Map(taskRows.map((task) => [task.task_id, task]));
+  const network = calculateScheduleCPM(taskRows);
+  const isCritical = (task) => network.byId.get(task.task_id).isCritical;
   const sourcesById = new Map(sourceRows.map((source) => [source.source_id, source]));
   const documents = documentRows.filter((document) =>
     document.related_milestone ||
@@ -632,7 +648,7 @@ async function buildScheduleData() {
     const phaseEnd = phaseMilestones.map((item) => item.date).sort(compareDates).slice(-1)[0];
     const phaseTasks = taskRows.filter((task) => overlaps(task.start_date, task.end_date, phaseStart, phaseEnd));
     const representativeTasks = phaseTasks
-      .filter((task) => task.critical_flag === 'TRUE')
+      .filter(isCritical)
       .slice(0, 4)
       .map(buildTaskPreview);
 
@@ -648,7 +664,7 @@ async function buildScheduleData() {
       end: phaseEnd,
       rangeLabel: `${formatMonthYear(phaseStart)} to ${formatMonthYear(phaseEnd)}`,
       milestoneCount: phaseMilestones.length,
-      criticalTaskCount: phaseTasks.filter((task) => task.critical_flag === 'TRUE').length,
+      criticalTaskCount: phaseTasks.filter(isCritical).length,
       keyMilestoneIds: phaseMilestones.slice(0, 3).map((item) => item.id),
       representativeTasks,
       milestones: phaseMilestones.map(buildMilestonePreview),
@@ -662,7 +678,7 @@ async function buildScheduleData() {
     const yearMilestones = milestoneRecords.filter((milestone) => milestone.year === year);
     const activePhases = phases.filter((phase) => overlaps(phase.start, phase.end, yearStart, yearEnd));
     const criticalTasks = taskRows.filter(
-      (task) => task.critical_flag === 'TRUE' && overlaps(task.start_date, task.end_date, yearStart, yearEnd),
+      (task) => isCritical(task) && overlaps(task.start_date, task.end_date, yearStart, yearEnd),
     );
 
     years.push({
@@ -720,7 +736,8 @@ async function buildScheduleData() {
     startDate,
     endDate,
     milestoneRecords,
-    criticalTaskCount: taskRows.filter((task) => task.critical_flag === 'TRUE').length,
+    tasks: taskRows.map((row) => buildTaskNetworkEntry(row, network.byId.get(row.task_id))),
+    criticalTaskCount: taskRows.filter(isCritical).length,
     phases,
     years,
     drivers,
@@ -737,6 +754,7 @@ export async function buildSchedulePayload() {
     startDate,
     endDate,
     milestoneRecords,
+    tasks,
     criticalTaskCount,
     phases,
     years,
@@ -809,6 +827,7 @@ export async function buildSchedulePayload() {
     driverLensSummary:
       'The driver view condenses the schedule into a handful of branches that create the most timing pressure, dependency sensitivity, or visible mission consequence.',
     milestones: milestoneRecords,
+    tasks,
     phases,
     years,
     drivers,
@@ -1015,6 +1034,10 @@ const server = http.createServer(async (request, response) => {
       '/schedule/index.html': 'schedule/index.html',
       '/schedule/styles.css': 'schedule/styles.css',
       '/schedule/app.js': 'schedule/app.js',
+      '/schedule/cpm.js': 'schedule/cpm.js',
+      '/confidence/model.js': 'confidence/model.js',
+      '/cost/data/gateway-cost.json': 'cost/data/gateway-cost.json',
+      '/risk/data/risks.json': 'risk/data/risks.json',
     };
 
     if (localPathMap[pathname]) {

@@ -465,6 +465,79 @@ code {
   margin-bottom: 24px;
 }
 
+.raw-file-link,
+.passage-links a {
+  color: var(--brand-strong);
+  text-underline-offset: 0.2em;
+}
+
+.raw-file-link {
+  display: inline-block;
+  padding: 8px 0;
+}
+
+.rtf-preview {
+  min-width: 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.rtf-preview [role="status"]:empty {
+  margin: 0;
+}
+
+.rtf-content {
+  max-width: 76ch;
+}
+
+.rtf-content h4,
+.rtf-content h5,
+.rtf-content h6 {
+  font-size: 1rem;
+  margin: 1.6em 0 0.5em;
+}
+
+.rtf-content h4 {
+  font-size: 1.25rem;
+}
+
+.rtf-content [data-sentence-id] {
+  white-space: pre-line;
+}
+
+.rtf-content mark {
+  background: #ffe08a;
+  color: #1c180d;
+  border-radius: 2px;
+}
+
+.rtf-content mark:focus {
+  outline: 2px solid #ffe08a;
+  outline-offset: 3px;
+}
+
+.rtf-linked {
+  margin: 12px 0;
+}
+
+.rtf-related-note {
+  margin: 0.4em 0 0;
+  font-size: 0.9rem;
+}
+
+.rtf-linked summary {
+  cursor: pointer;
+}
+
+.passage-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding: 0;
+  margin: 12px 0;
+  list-style: none;
+}
+
 .tag-row {
   display: flex;
   flex-wrap: wrap;

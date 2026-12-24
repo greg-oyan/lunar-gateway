@@ -129,6 +129,8 @@ const server = http.createServer(async (request, response) => {
       pathname === '/documents/index.html' ||
       pathname === '/documents/styles.css' ||
       pathname === '/documents/app.js' ||
+      pathname === '/documents/rtf-renderer.js' ||
+      pathname === '/documents/rtf-preview.js' ||
       pathname === '/documents/data/documents.json'
     ) {
       await serveLocalAppFile(response, pathname);

@@ -194,6 +194,62 @@ input:focus-visible {
   grid-template-columns: minmax(0, 1fr);
 }
 
+.station-picture {
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+}
+
+.station-picture img {
+  display: block;
+  width: min(100%, 460px);
+  height: auto;
+  border-radius: 12px;
+}
+
+.station-picture figcaption {
+  text-align: center;
+}
+
+.wbs-dictionary-link {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.draft-summary-controls {
+  padding: 12px 18px;
+}
+
+.draft-summary-controls p:empty {
+  display: none;
+}
+
+.draft-summary {
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.draft-summary p {
+  margin: 8px 0 0;
+}
+
+.draft-summary__badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: #ffe8c1;
+  background: #4e351d;
+  font-weight: 700;
+}
+
 .workspace--structure-view .overview-zone {
   display: none;
 }

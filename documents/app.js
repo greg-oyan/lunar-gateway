@@ -11,6 +11,7 @@ import {
   readSharedContext,
   resolveScope,
 } from '../suite-assets/suite-context.js';
+import { renderRtfPreview } from './rtf-preview.js';
 
 const DATA_URL = './data/documents.json';
 const CROSSWALK_URL = '../suite-assets/data/gateway-crosswalk.json';
@@ -27,6 +28,7 @@ const state = {
   crosswalk: null,
   sharedContext: {},
   context: null,
+  passage: null,
 };
 
 const elements = {};
@@ -102,7 +104,7 @@ function buildDocumentUseNote(documentRecord) {
     case 'Risk Dataset':
       return 'This dataset captures the risk issues and mitigation actions tied to Gateway execution.';
     case 'Document Control Dataset':
-      return 'This tracker links controlled documents to the program structure, milestones, and supporting evidence.';
+      return 'This tracker links illustrative acquisition documents to the program structure, milestones, and supporting evidence.';
     case 'Reference Dataset':
       return 'This reference file helps interpret the broader set of Gateway source material.';
     default:
@@ -235,11 +237,14 @@ function syncUrlState() {
     Boolean(state.searchQuery) ||
     Boolean(state.fileType) ||
     Boolean(state.category) ||
+    Boolean(state.passage) ||
     (state.selectedDocumentId && state.selectedDocumentId !== defaultDocumentId);
 
   mergeQueryState({
     ...getSharedContextEntries(state.sharedContext),
     doc: shouldPersistDocumentId ? state.selectedDocumentId || '' : '',
+    q: state.passage?.query,
+    sentence: state.passage?.id,
   });
 }
 
@@ -408,6 +413,8 @@ function renderDetailEmptyState(eyebrow, title, body) {
 }
 
 function renderDetailCard(documentRecord) {
+  const isRtf = documentRecord.fileType === 'RTF';
+  const rawHref = openDocumentHref(documentRecord.relativePath);
   const tags = Array.isArray(documentRecord.tags) ? documentRecord.tags : [];
   const trackedRecords = Array.isArray(state.context?.controlDocuments) ? state.context.controlDocuments : [];
   const openIn = state.context?.title
@@ -457,12 +464,12 @@ function renderDetailCard(documentRecord) {
         </div>
         <div class="detail-card__hero-actions">
           <a
-            class="primary-button"
-            href="${escapeHtml(openDocumentHref(documentRecord.relativePath))}"
+            class="${isRtf ? 'raw-file-link' : 'primary-button'}"
+            href="${escapeHtml(rawHref)}"
             target="_blank"
             rel="noreferrer"
           >
-            Open ${escapeHtml(documentRecord.fileType)} file
+            ${isRtf ? 'Open raw file' : 'Open ' + escapeHtml(documentRecord.fileType) + ' file'}
           </a>
         </div>
       </header>
@@ -473,6 +480,13 @@ function renderDetailCard(documentRecord) {
         <div><dt>Used for</dt><dd>${escapeHtml(buildDocumentUseNote(documentRecord))}</dd></div>
         ${tags.length ? `<div><dt>Tags</dt><dd><span class="tag-row">${tags.map((tag) => `<span class="tag-chip">${escapeHtml(tag)}</span>`).join('')}</span></dd></div>` : ''}
       </dl>
+
+      ${isRtf ? `
+        <section class="detail-section rtf-preview" aria-labelledby="rtf-heading">
+          <h3 id="rtf-heading" class="detail-section__title">Document text</h3>
+          <p id="rtf-status" role="status">Loading document preview…</p>
+          <div class="rtf-content"></div>
+        </section>` : ''}
 
       ${
         trackedRecords.length
@@ -499,6 +513,13 @@ function renderDetailCard(documentRecord) {
       }
     </article>
   `;
+  if (isRtf) renderRtfPreview(elements.detailPaneContent.querySelector('.rtf-preview'), {
+    url: rawHref,
+    doc: documentRecord.id,
+    passage: state.passage,
+    context: state.sharedContext,
+    crosswalk: state.crosswalk,
+  });
 }
 
 function renderDetail() {
@@ -528,6 +549,7 @@ function renderDetail() {
 function syncSelectedDocumentId() {
   if (!state.visibleDocuments.length) {
     state.selectedDocumentId = null;
+    state.passage = null;
     return;
   }
 
@@ -538,6 +560,7 @@ function syncSelectedDocumentId() {
   if (!selectedStillVisible) {
     state.selectedDocumentId = state.visibleDocuments[0].id;
   }
+  if (state.passage?.docId !== state.selectedDocumentId) state.passage = null;
 }
 
 function updateVisibleDocuments() {
@@ -587,6 +610,7 @@ function resetView() {
   state.sharedContext = {};
   state.context = null;
   state.selectedDocumentId = null;
+  state.passage = null;
   elements.searchInput.value = '';
   elements.typeFilter.value = '';
   elements.categoryFilter.value = '';
@@ -720,6 +744,10 @@ async function initializeApp() {
     ]);
     state.crosswalk = crosswalk;
     state.sharedContext = readSharedContext();
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('sentence')?.trim();
+    const query = params.get('q')?.trim();
+    if (state.sharedContext.doc && (id || query)) state.passage = { id, query, docId: state.sharedContext.doc };
     initializeFromManifest(manifest);
   } catch (error) {
     console.error('Failed to load documents.json', error);

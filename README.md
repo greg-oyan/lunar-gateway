@@ -8,11 +8,13 @@ Built to demonstrate what one analyst working with AI coding tools can produce f
 
 **Live site:** https://greg-oyan.github.io/lunar-gateway/
 
+![Lunar Gateway 3D Simulation](Gateway_Thumbnail.png)
+
 ---
 
 ## What this is
 
-I'm not a software engineer. I'm an operations research analyst. Over a few months I took a 142-page public NASA technical document and used AI coding tools to build out a full acquisition package and turn it into a navigable web ecosystem — the kind of connected view that normally takes a team of people many months to produce.
+I'm not a software engineer. Over a few months I took a 142-page public NASA technical document and used AI coding tools to build out a full acquisition package and turn it into a navigable web ecosystem — the kind of connected view that normally takes a team of people many months to produce.
 
 This repository is the result. It's evidence for a simple claim: the wall between thinking and building is collapsing, and domain expertise plus AI tooling can now carry an idea from concept to working software without an engineering team.
 
@@ -45,7 +47,7 @@ The five explorers follow one pattern, so learning one teaches the rest:
 
 ## The simulation layer
 
-`index.html` (the 3D simulation) is not edited. `suite-assets/simulation-layer.js` and `simulation-layer.css` sit on top of it and only press buttons the simulation already has:
+`suite-assets/simulation-layer.js` and `simulation-layer.css` sit on top of `index.html` and use the simulation's existing controls:
 
 - The launch screen has one primary action, Start Demo.
 - The HUD leads with live telemetry. Fixed station facts open from "Station facts".
@@ -54,6 +56,16 @@ The five explorers follow one pattern, so learning one teaches the rest:
 - The module panel gains an Overview link and says "Open in" once.
 
 Add `?layer=off` to the URL to see the simulation exactly as `index.html` draws it, or set `SIMULATION_LAYER_ENABLED` to `false` in `suite-assets/suite-context.js` to remove the layer. `scripts/verify-suite.mjs` fails if `index.html` drops an element the layer depends on.
+
+### Orbit and assembly playback
+
+The **Orbit View** uses one periodic solution of the Earth–Moon circular restricted three-body problem (CR3BP), not an ellipse or a downloaded spacecraft track. `node scripts/build-nrho.mjs` regenerates `suite-assets/data/gateway-nrho.json` without dependencies; use `--check` to verify it. The build starts at a southern apolune seed, fixes the period to 2/9 of the mean lunar synodic month, and differentially corrects the initial `x`, `z`, and `vy` by Newton iteration with a central-difference Jacobian. A fourth-order Runge–Kutta integrator finds the opposite symmetry-plane crossing with `y = vx = vz = 0`. Reflection yields the full loop; a separate finer-step full propagation checks closure. The table records the mass ratio, distance and time scales, seed, corrected state, numerical residuals and 2,048 equally spaced position/velocity samples. Periodic cubic Hermite interpolation gives the position and its analytic derivative at any time.
+
+The calculated orbit is **6.562353 days**, with **1,487.81 km** perilune (86.82° N) and **69,433.11 km** apolune (79.41° S). Distances, altitudes and speeds use the same Moon-centered rotating frame. The Earth–Moon distance and body radii use one common scale; the station is exaggerated for visibility. The Sun direction advances at the mean synodic rate from an illustrative phase, not a dated solar ephemeris. The model does not predict eclipses, libration, stationkeeping or an actual flight. NASA’s published figures are authoritative: [Baseline Orbit Generation (2023), Figure 1 and its note](https://ntrs.nasa.gov/citations/20230010734) and [Attitude Control and Orbit Determination (2019), Introduction](https://ntrs.nasa.gov/citations/20190000673).
+
+Open **Build timeline & lenses** and scrub the illustrative plan from 2027, or play it at 60 plan days per second. This calendar is independent of the orbit clock. PPE and HALO (the model’s MHC) first appear at the NRHO insertion milestone, I-HAB at berthing/activation, and Canadarm3 (EVR) and the airlock at their first scheduled on-orbit/docking work; dates come from the Schedule Explorer’s milestone/task data. US-HAB has no scheduled arrival in that data and is shown only in the assembled reference. Costs are linked WBS base estimates, and risk colors are tied to the primary linked register score—not actual contract values or current risk ratings. [GAO (July 2026)](https://files.gao.gov/reports/GAO-26-108556/index.html) reports that NASA paused Gateway in March 2026 and that December 2027 was the pre-pause launch-readiness baseline; the suite’s illustrative plan uses April 2027 for launch.
+
+**South pole view** starts at modeled apolune with a zoomed view from the station location. **Person for scale** places a 1.75 m reference beside the approximate habitat mesh. The scene starts paused and camera moves cut rather than tween when reduced motion is enabled. Phones and software WebGL use a lighter pixel budget and skip post-processing and shadow maps; without WebGL 2 the page offers a 2D projection of the same orbit and links to the rest of the suite.
 
 ## How it was built
 
@@ -81,15 +93,21 @@ Every assumption is a named constant at the top of `confidence/model.js`, is lis
 
 ```bash
 node scripts/verify-suite.mjs
+node scripts/check-static-data.mjs
+node scripts/build-nrho.mjs --check
+npm run test:e2e
 ```
 
-Covers register parity, score invariants, crosswalk integrity, nav parity across every app, reconciliation of the Overview's cost figures against the source CSVs, sanity checks on the Confidence Lab model (reproducible, growth sources sum to the total, matches the closed-form mean with risks off), and that every element the simulation layer hooks into still exists in `index.html`.
+`verify-suite.mjs` covers register parity, score invariants, crosswalk integrity, nav parity across every app, reconciliation of the Overview's cost figures against the source CSVs, sanity checks on the Confidence Lab model (reproducible, growth sources sum to the total, matches the closed-form mean with risks off), protected-file integrity against `scripts/protected-files.sha256.json`, and that every element the simulation layer hooks into still exists in `index.html`. `npm run test:e2e` runs Playwright smoke, handoff, Ctrl-K search, Confidence Lab snapshot, offline vendored-asset, and axe accessibility checks across all 8 pages.
 
 ## Running locally
 
-The apps are static HTML/JS — you can serve the repo root with any static server.
+The apps are static HTML/JS — you can serve the repo root with the included Node server or any static server.
 
 ```bash
+# Included Node server (http://127.0.0.1:4073/)
+node server.mjs
+
 # Python
 python3 -m http.server 8080
 

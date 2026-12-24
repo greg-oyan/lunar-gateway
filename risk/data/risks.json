@@ -1,7 +1,7 @@
 {
   "appTitle": "Gateway Risk Explorer",
   "appSubtitle": "A focused view of the program risks that matter most, how they differ, and what mitigation context currently exists.",
-  "generatedAt": "2026-06-11T21:51:12.796Z",
+  "generatedAt": "2026-12-23T23:38:23.014Z",
   "risks": [
     {
       "id": "R-001",
@@ -13,6 +13,17 @@
       "owner": "NASA JSC Systems Engineering",
       "mitigation": "NASA-led mass reduction tiger team (T-009); design-to-mass working group with Maxar and Northrop Grumman; evaluation of hardware deferral to a second launch; Falcon Heavy expendable configuration trade study; target 250 kg reduction from HALO",
       "status": "Open - Active Mitigation",
+      "lastReviewDate": "2025-03-31",
+      "reviewHistory": [
+        {
+          "date": "2025-03-31",
+          "likelihood": 4,
+          "impact": 5,
+          "priority": 20,
+          "status": "Open - Active Mitigation",
+          "source": "register_baseline"
+        }
+      ],
       "description": "PPE and HALO combined launch mass risks exceeding Falcon Heavy Block 5 Expendable maximum payload capacity to C3 required for NRHO insertion. GAO-24-106878 (July 2024) identified this as primary program risk with near-zero or negative margin.",
       "tags": [
         "mass",
@@ -40,6 +51,17 @@
       "owner": "Maxar Technologies / NASA JSC",
       "mitigation": "PPE thruster augmentation trade study (T-019); operational constraint limiting HLS docking to specific Gateway configurations; updated PPE requirements with revised HLS mass values; Gateway-HLS ICD revision (T-015)",
       "status": "Open - Under Analysis",
+      "lastReviewDate": "2025-03-31",
+      "reviewHistory": [
+        {
+          "date": "2025-03-31",
+          "likelihood": 3,
+          "impact": 5,
+          "priority": 15,
+          "status": "Open - Under Analysis",
+          "source": "register_baseline"
+        }
+      ],
       "description": "PPE attitude control authority insufficient when Starship HLS (estimated ~280 mT wet) is docked at Gateway. GAO-24-106878 noted HLS mass is 18x greater than PPE design value for controllability. Risk of loss of attitude or structural overload during combined operations.",
       "tags": [
         "controllability",
@@ -66,6 +88,17 @@
       "owner": "NASA JSC Contracts",
       "mitigation": "Monthly contractor financial health reviews; EVM cost-at-completion (CAC) analysis; NRE cost containment; bilateral modification authority if scope growth is government-caused; NASA oversight via resident COTR team at NGIS",
       "status": "Open - Monitoring",
+      "lastReviewDate": "2025-03-31",
+      "reviewHistory": [
+        {
+          "date": "2025-03-31",
+          "likelihood": 4,
+          "impact": 4,
+          "priority": 16,
+          "status": "Open - Monitoring",
+          "source": "register_baseline"
+        }
+      ],
       "description": "Northrop Grumman has already recognized ~$100M in charges against HALO FFP contract (2023). Additional scope growth, design changes, or rework could cause further contractor losses and program impact including potential requests for equitable adjustment.",
       "tags": [
         "HALO",
@@ -92,6 +125,17 @@
       "owner": "SpaceX / NASA Launch Services",
       "mitigation": "Contractual launch date protections in FH contract; identified backup windows in Q3 2027 and Q1 2028; SpaceX mission management coordination for manifest priority; coordination between T-131 (LRR) and T-132 (launch)",
       "status": "Open",
+      "lastReviewDate": "2025-03-31",
+      "reviewHistory": [
+        {
+          "date": "2025-03-31",
+          "likelihood": 3,
+          "impact": 4,
+          "priority": 12,
+          "status": "Open",
+          "source": "register_baseline"
+        }
+      ],
       "description": "NRHO launch windows are constrained by lunar geometry, limiting makeup opportunities. SpaceX Falcon Heavy growing commercial manifest demand can push gateway launch to a later window. Any slip beyond 5 months post-committed date forces Artemis IV reschedule.",
       "tags": [
         "launch window",
@@ -116,6 +160,17 @@
       "owner": "Maxar Technologies",
       "mitigation": "Cross-strapped AEPS thruster string redundancy; minimum mission analysis (3 of 4 engines required); ground rule for thruster health monitoring during T-134; fault management algorithms for graceful degradation per T-036",
       "status": "Open",
+      "lastReviewDate": "2025-03-31",
+      "reviewHistory": [
+        {
+          "date": "2025-03-31",
+          "likelihood": 2,
+          "impact": 5,
+          "priority": 10,
+          "status": "Open",
+          "source": "register_baseline"
+        }
+      ],
       "description": "Solar Electric Propulsion transit takes ~7 months. Partial thruster failure during transit reduces thrust availability and could prevent NRHO insertion or significantly extend transit duration, delaying Artemis IV.",
       "tags": [
         "AEPS",
@@ -142,6 +197,17 @@
       "owner": "ESA / NASA JSC",
       "mitigation": "Formal schedule interface management between NASA and ESA via IMS integration; monthly T-078 and T-079 milestone reviews; pre-negotiated contingency plan for I-HAB backup launch on commercial vehicle; SLS Block 1B readiness monitoring",
       "status": "Open",
+      "lastReviewDate": "2025-03-31",
+      "reviewHistory": [
+        {
+          "date": "2025-03-31",
+          "likelihood": 3,
+          "impact": 4,
+          "priority": 12,
+          "status": "Open",
+          "source": "register_baseline"
+        }
+      ],
       "description": "I-HAB co-manifested on SLS Block 1B Artemis IV. Any slip in I-HAB CDR (T-078), manufacturing (T-079), or KSC integration (T-086) could force Artemis IV delay or launch without I-HAB, removing initial habitation expansion.",
       "tags": [
         "I-HAB",
@@ -168,6 +234,17 @@
       "owner": "NASA JPL / JSC",
       "mitigation": "DSN scheduling priority protocols for crewed missions per T-142; commercial relay asset trade study; ESA tracking station supplementary coverage; ESPRIT Lunar Link (1.6.1) to augment downlink capacity once installed",
       "status": "Open",
+      "lastReviewDate": "2025-03-31",
+      "reviewHistory": [
+        {
+          "date": "2025-03-31",
+          "likelihood": 3,
+          "impact": 4,
+          "priority": 12,
+          "status": "Open",
+          "source": "register_baseline"
+        }
+      ],
       "description": "Deep Space Network antenna time is shared across all deep space missions. During peak periods Gateway may not receive adequate contact time for crewed operations or emergency communications, creating safety risk.",
       "tags": [
         "DSN",
@@ -194,6 +271,17 @@
       "owner": "Maxar Technologies",
       "mitigation": "Long-lead xenon procurement initiated by Maxar; supply contract with Air Products and Chemicals; strategic inventory strategy; assessment of krypton as alternative propellant for SEP; coordination with international partners on shared supply",
       "status": "Open",
+      "lastReviewDate": "2025-03-31",
+      "reviewHistory": [
+        {
+          "date": "2025-03-31",
+          "likelihood": 2,
+          "impact": 4,
+          "priority": 8,
+          "status": "Open",
+          "source": "register_baseline"
+        }
+      ],
       "description": "Global xenon supply is limited; industrial gas producers have constrained production capacity. Increased demand from commercial satellite Hall-effect thruster programs could reduce availability and increase price for PPE fueling operations.",
       "tags": [
         "xenon",
@@ -220,6 +308,17 @@
       "owner": "Northrop Grumman",
       "mitigation": "Additional ECLSS prototype testing at JSC ECLSS Lab; heritage ISS CDRA components used where feasible; operational constraints for initial crewed missions; planned ECLSS block upgrades in I-HAB (1.5.2); design review at T-070",
       "status": "Open",
+      "lastReviewDate": "2025-03-31",
+      "reviewHistory": [
+        {
+          "date": "2025-03-31",
+          "likelihood": 3,
+          "impact": 3,
+          "priority": 9,
+          "status": "Open",
+          "source": "register_baseline"
+        }
+      ],
       "description": "HALO ECLSS (T-052, T-053) may not meet atmospheric revitalization or water recovery specifications under all NRHO operational scenarios. Heritage is limited vs. ISS systems; qualification testing has identified margin concerns.",
       "tags": [
         "HALO",
@@ -246,6 +345,17 @@
       "owner": "NASA HQ / State Dept",
       "mitigation": "Formal Implementing Arrangements create legal commitment to program continuity; diplomatic engagement at agency-head level; modular Gateway design allows operation with reduced initial configuration; IGA leverage per T-154",
       "status": "Open",
+      "lastReviewDate": "2025-03-31",
+      "reviewHistory": [
+        {
+          "date": "2025-03-31",
+          "likelihood": 3,
+          "impact": 4,
+          "priority": 12,
+          "status": "Open",
+          "source": "register_baseline"
+        }
+      ],
       "description": "ESA, JAXA, or CSA member states may reduce contributions due to national budget pressures. This could delay or descope I-HAB (1.5), ESPRIT (1.6), or Canadarm3 (1.8), each of which is on a non-NASA funding line.",
       "tags": [
         "international partners",
@@ -274,6 +384,17 @@
       "owner": "MDA Space / CSA",
       "mitigation": "Phased autonomy deployment plan: initial operations ground-controlled; AI autonomy demonstrated incrementally via T-113; ISS Dextre arm as heritage and analog testbed; software TRL gates enforced in CSA acquisition",
       "status": "Open",
+      "lastReviewDate": "2025-03-31",
+      "reviewHistory": [
+        {
+          "date": "2025-03-31",
+          "likelihood": 3,
+          "impact": 3,
+          "priority": 9,
+          "status": "Open",
+          "source": "register_baseline"
+        }
+      ],
       "description": "Canadarm3 AI software (T-110) requires TRL 6 at CDR and TRL 8 for crewed operations. Autonomous inspection and servicing may not reach sufficient maturity, requiring more ground-in-the-loop operations and limiting Gateway maintenance capability.",
       "tags": [
         "Canadarm3",
@@ -300,6 +421,17 @@
       "owner": "MBRSC / NASA JSC",
       "mitigation": "NASA technical mentor arrangement with MBRSC and TAS; increased oversight and T-098 milestone review; TAS as experienced prime manages technical risk; contingency plan for limited EVA from modified Orion docking port",
       "status": "Open",
+      "lastReviewDate": "2025-03-31",
+      "reviewHistory": [
+        {
+          "date": "2025-03-31",
+          "likelihood": 3,
+          "impact": 4,
+          "priority": 12,
+          "status": "Open",
+          "source": "register_baseline"
+        }
+      ],
       "description": "MBRSC is a first-time human spaceflight hardware provider. Technical maturity, workforce, and facility challenges could cause delay or descope. If airlock is late, EVA from Gateway is unavailable until Artemis VI or later.",
       "tags": [
         "UAE airlock",
@@ -326,6 +458,17 @@
       "owner": "NASA MSFC / Boeing",
       "mitigation": "NASA program integration between SLS and Gateway programs; Artemis IV NET date preserves schedule margin; contingency assessment for I-HAB on dedicated commercial vehicle (T-085 allows flexibility in delivery mode)",
       "status": "Open",
+      "lastReviewDate": "2025-03-31",
+      "reviewHistory": [
+        {
+          "date": "2025-03-31",
+          "likelihood": 2,
+          "impact": 5,
+          "priority": 10,
+          "status": "Open",
+          "source": "register_baseline"
+        }
+      ],
       "description": "SLS Block 1B with Exploration Upper Stage (EUS) needed to co-manifest I-HAB on Artemis IV. EUS development carries schedule risk. Non-delivery of Block 1B capability by Artemis IV forces Gateway assembly sequence reconfiguration.",
       "tags": [
         "SLS Block 1B",
@@ -352,6 +495,17 @@
       "owner": "NASA JSC Safety",
       "mitigation": "Shielding designed per NASA MMOD protection standards; redundant critical systems; autonomous fault management (T-036); ground monitoring for conjunction assessment from GSFC FDF (T-143); orbital selection with low debris population",
       "status": "Open",
+      "lastReviewDate": "2025-03-31",
+      "reviewHistory": [
+        {
+          "date": "2025-03-31",
+          "likelihood": 2,
+          "impact": 5,
+          "priority": 10,
+          "status": "Open",
+          "source": "register_baseline"
+        }
+      ],
       "description": "Gateway spends 200+ days per year uncrewed in NRHO with minimal active debris avoidance. Impact to solar arrays (1.3.2), habitation viewports (1.5.6), or communication antennas (1.3.5) during uncrewed period could end the mission.",
       "tags": [
         "micrometeoroid",
@@ -378,6 +532,17 @@
       "owner": "NASA JSC Human Research Program",
       "mitigation": "Water-filled radiation storm shelter in HALO (1.4.9); supplemental shielding in I-HAB (1.5.8); mission design limits crew stay during solar maximum; personal dosimetry monitoring; crew health research per T-156",
       "status": "Open",
+      "lastReviewDate": "2025-03-31",
+      "reviewHistory": [
+        {
+          "date": "2025-03-31",
+          "likelihood": 3,
+          "impact": 4,
+          "priority": 12,
+          "status": "Open",
+          "source": "register_baseline"
+        }
+      ],
       "description": "Cis-lunar radiation significantly exceeds ISS due to absence of Earth magnetosphere. Extended crewed stays risk exceeding NASA career dose limits per NASA-STD-3001, constraining crew tenure and mission frequency.",
       "tags": [
         "radiation",
@@ -405,6 +570,17 @@
       "owner": "ESA / Thales Alenia Space",
       "mitigation": "ESPRIT refueling system TRL advancement plan; subscale propellant transfer demos; design reviews with satellite servicing program heritage; operational contingency for PPE refueling mission deferral if demo fails at T-162",
       "status": "Open",
+      "lastReviewDate": "2025-03-31",
+      "reviewHistory": [
+        {
+          "date": "2025-03-31",
+          "likelihood": 3,
+          "impact": 3,
+          "priority": 9,
+          "status": "Open",
+          "source": "register_baseline"
+        }
+      ],
       "description": "ESPRIT Lunar View xenon transfer (T-162) to PPE requires on-orbit fluid transfer not validated at operational scale in cis-lunar environment. Technology is TRL 4-5 at ESPRIT CDR.",
       "tags": [
         "xenon",
@@ -432,6 +608,17 @@
       "owner": "Maxar Technologies / NASA JSC",
       "mitigation": "Power budget maintained with 25% margin at PPE CDR; load shedding procedures for contingency; phased module activation protocol; power budget monitoring per T-016; T-019 analysis includes power interface with HLS",
       "status": "Open",
+      "lastReviewDate": "2025-03-31",
+      "reviewHistory": [
+        {
+          "date": "2025-03-31",
+          "likelihood": 2,
+          "impact": 4,
+          "priority": 8,
+          "status": "Open",
+          "source": "register_baseline"
+        }
+      ],
       "description": "With Orion, HLS, and fully outfitted modules, total power demand may exceed PPE 60 kW generation during power-degraded scenarios including solar array MMOD damage or seasonal sun angle reduction.",
       "tags": [
         "power budget",
@@ -458,6 +645,17 @@
       "owner": "NASA JSC MOD",
       "mitigation": "Autonomous fault management per T-036 for all blackout-period scenarios; crew operational planning constraints per T-149 flight rules; ESPRIT Lunar Link (1.6.1) improves coverage after 2027; relay satellite long-term solution under study",
       "status": "Open",
+      "lastReviewDate": "2025-03-31",
+      "reviewHistory": [
+        {
+          "date": "2025-03-31",
+          "likelihood": 4,
+          "impact": 3,
+          "priority": 12,
+          "status": "Open",
+          "source": "register_baseline"
+        }
+      ],
       "description": "NRHO geometry causes periodic blackouts up to 8 hours during perilune passages. Emergency communications blackout creates crew safety risk. Autonomous fault management must cover all contingency scenarios during blackouts.",
       "tags": [
         "NRHO",
@@ -482,6 +680,17 @@
       "owner": "Northrop Grumman / Maxar",
       "mitigation": "Expanded vendor qualification lists; strategic parts procurement and stockpiling via NASA Parts and Packaging Program (NP3); parts obsolescence management program; early long-lead procurement initiated at PPE CDR (T-029)",
       "status": "Monitoring",
+      "lastReviewDate": "2025-03-31",
+      "reviewHistory": [
+        {
+          "date": "2025-03-31",
+          "likelihood": 2,
+          "impact": 3,
+          "priority": 6,
+          "status": "Monitoring",
+          "source": "register_baseline"
+        }
+      ],
       "description": "Residual COVID-era and geopolitical supply chain effects continue to impact radiation-hardened microelectronics, specialty materials, and skilled workforce. Long-lead electronics for PPE and HALO avionics face procurement delays.",
       "tags": [
         "supply chain",
@@ -509,6 +718,17 @@
       "owner": "NASA JSC / NGIS",
       "mitigation": "Test readiness reviews at T-119 and T-121; pre-test analysis and predictions; test schedule margin per NPR 7120.5; failure investigation tiger team process; spare/backup hardware strategy for long-lead items identified at T-044",
       "status": "Open",
+      "lastReviewDate": "2025-03-31",
+      "reviewHistory": [
+        {
+          "date": "2025-03-31",
+          "likelihood": 2,
+          "impact": 4,
+          "priority": 8,
+          "status": "Open",
+          "source": "register_baseline"
+        }
+      ],
       "description": "Unexpected failures during acoustic (T-121) or thermal vacuum testing (T-122) could require hardware replacement or redesign. Limited schedule margin accommodates only ~2 month recovery before impacting launch date.",
       "tags": [
         "test",
@@ -533,6 +753,17 @@
       "owner": "NASA HQ",
       "mitigation": "International partner Implementing Arrangements create diplomatic commitments; broad congressional constituency; bipartisan Artemis support; modular architecture limits sunk cost risk; One Big Beautiful Bill Act allocated $2.6B through FY2032",
       "status": "Open - Strategic Risk",
+      "lastReviewDate": "2025-03-31",
+      "reviewHistory": [
+        {
+          "date": "2025-03-31",
+          "likelihood": 3,
+          "impact": 5,
+          "priority": 15,
+          "status": "Open - Strategic Risk",
+          "source": "register_baseline"
+        }
+      ],
       "description": "U.S. administration changes or Congressional appropriations shortfalls could restructure or cancel Gateway. Program has experienced multiple rescoping events since 2017. International commitments provide continuity pressure.",
       "tags": [
         "strategic",
@@ -557,6 +788,17 @@
       "owner": "NASA JSC",
       "mitigation": "Minimum Gateway safe haven design requirements per NASA-STD-3001; Orion extended duration provisions; crew emergency procedures per T-153; HALO ECLSS designed for 30-day unassisted operation; flight rules for emergency egress",
       "status": "Open",
+      "lastReviewDate": "2025-03-31",
+      "reviewHistory": [
+        {
+          "date": "2025-03-31",
+          "likelihood": 2,
+          "impact": 5,
+          "priority": 10,
+          "status": "Open",
+          "source": "register_baseline"
+        }
+      ],
       "description": "If a contingency requires rapid crew departure, Orion docked at Gateway has limited autonomous return duration. Life support in crewed-off HALO mode must sustain crew awaiting rescue if Orion capability is degraded.",
       "tags": [
         "crew rescue",
