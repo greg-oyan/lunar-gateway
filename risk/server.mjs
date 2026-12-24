@@ -8,6 +8,15 @@ const repoRoot = path.resolve(currentDir, '..');
 const host = '127.0.0.1';
 const port = Number(process.env.PORT || 4573);
 
+const mitigationAssets = new Set([
+  '/cost/data/gateway-cost.json',
+  '/schedule/data/gateway-schedule.json',
+  '/schedule/cpm.js',
+  '/confidence/worker.js',
+  '/confidence/jcl-model.js',
+  '/confidence/model.js',
+]);
+
 const mimeTypes = {
   '.css': 'text/css; charset=utf-8',
   '.html': 'text/html; charset=utf-8',
@@ -59,6 +68,11 @@ const server = http.createServer(async (request, response) => {
     if (pathname === '/') {
       response.writeHead(302, { Location: '/risk/' });
       response.end();
+      return;
+    }
+
+    if (mitigationAssets.has(pathname)) {
+      await sendFile(response, path.join(repoRoot, pathname.slice(1)));
       return;
     }
 
