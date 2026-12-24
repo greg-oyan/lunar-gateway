@@ -29,7 +29,7 @@ import {
   runModel,
   targetsForJointConfidence,
 } from './model.js';
-import { buildJclInputs, BUYBACK_RULE, HALO_DELAY_RULE, RISK_DELAY_RULE, TASK_DURATION_RULE } from './jcl-model.js';
+import { buildJclInputs, BUYBACK_RULE, HALO_DELAY_RULE, jclLaunchDate, RISK_DELAY_RULE, TASK_DURATION_RULE } from './jcl-model.js';
 
 const DATA_URLS = {
   cost: '../cost/data/gateway-cost.json',
@@ -46,6 +46,7 @@ const CURVE_STEPS = 160;
 const TOP_SOURCES = 8;
 const MODEL_LABELS = { jcl: 'Schedule-driven JCL', classic: 'Classic model' };
 const SCENARIO_PARAMS = ['off', 'scale', 'corr', 'delay', 'cost', 'slip'];
+const JCL_DEADLINE_FORMAT = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
 const STORAGE_KEY = 'lunar-gateway:confidence:scenarios:v1';
 const SOURCE_KINDS = {
   element: { label: 'Element estimate range', color: 'var(--series-1)' },
@@ -111,8 +112,14 @@ function percentLabel(value) {
   return formatPercent(value, value < 0.1 ? 1 : 0);
 }
 
-function launchDate(slipMonths = 0) {
-  return addMonths(parseIsoDate(state.inputs.launchMilestone.date), slipMonths);
+function launchDate(slipMonths = 0, model = state.model) {
+  const planDate = state.inputs.launchMilestone.date;
+  return model === 'jcl' ? jclLaunchDate(planDate, slipMonths) : addMonths(parseIsoDate(planDate), slipMonths);
+}
+
+function formatLaunchTarget(slipMonths, model = state.model) {
+  const date = launchDate(slipMonths, model);
+  return model === 'jcl' && slipMonths > 0 ? JCL_DEADLINE_FORMAT.format(date) : formatMonthYear(date);
 }
 
 function monthsLabel(months) {
@@ -608,7 +615,7 @@ function drawJoint(width) {
   parts.push(`<line class="marker-line" x1="${targetX}" x2="${targetX}" y1="${margin.top - 4}" y2="${y(domainLow)}"/>`);
   parts.push(`<text class="marker-label" x="${width - margin.right}" y="${targetY - 7}" text-anchor="end">Cost target ${usdB(state.costTarget)}</text>`);
   const dateAnchor = targetX < margin.left + 90 ? 'start' : targetX > width - margin.right - 90 ? 'end' : 'middle';
-  parts.push(`<text class="marker-label" x="${targetX}" y="${margin.top - 9}" text-anchor="${dateAnchor}">Date target ${formatMonthYear(launchDate(state.slipTarget))}</text>`);
+  parts.push(`<text class="marker-label" x="${targetX}" y="${margin.top - 9}" text-anchor="${dateAnchor}">Date target ${formatLaunchTarget(state.slipTarget)}</text>`);
 
   parts.push(`<rect class="hover-surface hover-surface--pick" x="${margin.left}" y="${margin.top}" width="${width - margin.left - margin.right}" height="${height - margin.top - margin.bottom}"/>`);
   host.innerHTML = `<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">${parts.join('')}</svg>`;
@@ -623,7 +630,7 @@ function drawJoint(width) {
   surface.addEventListener('pointermove', (event) => {
     const { slip, cost } = locate(event);
     showTooltip(
-      `<p class="viz-tooltip__title">${usdB(cost)} by ${formatMonthYear(launchDate(slip))}</p>
+      `<p class="viz-tooltip__title">${usdB(cost)} by ${formatLaunchTarget(slip)}</p>
        <p class="viz-tooltip__row"><span>Joint confidence</span><strong>${percentLabel(jointConfidence(result, cost, slip))}</strong></p>
        <p class="viz-tooltip__note">Sets both targets to this point</p>`,
       event.clientX,
@@ -660,7 +667,7 @@ function renderJointSide() {
   document.getElementById('slipTargetValue').textContent =
     state.slipTarget === 0
       ? `${formatMonthYear(launchDate(0))} (baseline)`
-      : `${formatMonthYear(launchDate(state.slipTarget))} (+${monthsLabel(state.slipTarget)})`;
+      : `${formatLaunchTarget(state.slipTarget)} (+${monthsLabel(state.slipTarget)})`;
 }
 
 function renderRiskRows() {
@@ -904,7 +911,7 @@ function renderSavedScenarios() {
     ['Confidence in $7.3B', (entry) => formatPercent(entry.metrics.budgetConfidence, 2)],
     ['P70 cost', (entry) => usdB(entry.metrics.p70Cost)],
     ['Median launch slip', (entry) => `${Number(entry.metrics.medianSlip).toFixed(2)} months`],
-    ['Joint targets', (entry) => `${usdB(entry.costTarget)} · ${formatMonthYear(launchDate(entry.slipTarget))}`],
+    ['Joint targets', (entry) => `${usdB(entry.costTarget)} · ${formatLaunchTarget(entry.slipTarget, entry.model)}`],
     ['Joint confidence at saved targets', (entry) => formatPercent(entry.metrics.jointConfidence, 2)],
   ];
   node.innerHTML = comparisonTable('Saved scenario comparison', ['Scenario A', 'Scenario B'],

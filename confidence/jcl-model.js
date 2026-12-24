@@ -31,6 +31,10 @@ const ANALYSIS_ITERATIONS = 2000;
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
 const inBranch = (wbsId, branch) => wbsId === branch || wbsId?.startsWith(`${branch}.`);
 
+export function jclLaunchDate(planDate, slipMonths) {
+  return new Date((calendarDay(planDate) + slipMonths * DAYS_PER_MONTH) * 86_400_000);
+}
+
 function attachRiskTasks(tasks, risk, branches, launchTask, launchDate, defaults) {
   const eligible = defaults.postLaunchCategories.includes(risk.category)
     ? tasks.filter((task) => task.id !== launchTask.id && task.startDate >= launchDate)

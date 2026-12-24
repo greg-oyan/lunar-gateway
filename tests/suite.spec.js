@@ -297,6 +297,7 @@ test('Confidence Lab opens legacy scenario URLs in Classic and shares JCL explic
   await expect(model).toHaveValue('jcl');
   await page.getByRole('button', { name: 'Skip', exact: true }).click();
   await expect(page.locator('#slipTarget')).toHaveValue('22');
+  await expect(page.locator('#slipTargetValue')).toHaveText('Feb 27, 2029 (+22 months)');
 });
 
 test('Confidence Lab syncs R-021 and persists, compares, exports and clears scenario snapshots', async ({ page }) => {

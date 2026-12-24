@@ -4,6 +4,7 @@ import test from 'node:test';
 import {
   buildJclInputs,
   JCL_DEFAULTS,
+  jclLaunchDate,
   runBuybackAnalysis,
   runHaloDelayAnalysis,
   runJclCpm,
@@ -103,6 +104,17 @@ test('JCL charges only for realized delay, with no slip when durations are fixed
     assert.ok(Math.abs(priced.totals[index] - unpriced.totals[index] - expectedDelayCost) < 0.01);
   }
   assert.throws(() => runJclModel(inputs, { iterations: 0 }), /Trial count/);
+});
+
+test('the JCL deadline displays the same last eligible day counted in the trials', () => {
+  const deadline = 22;
+  const result = runJclModel(inputs, { iterations: 200 });
+  const date = (months) => jclLaunchDate(inputs.launchMilestone.date, months).toISOString().slice(0, 10);
+  assert.equal(date(0), '2027-04-30');
+  assert.equal(date(deadline), '2029-02-27');
+  const eligible = Array.from(result.slips).filter((slip) => date(slip) <= date(deadline)).length;
+  assert.ok(eligible > 0 && eligible < result.iterations);
+  assert.equal(confidenceAt(result.sortedSlips, deadline), eligible / result.iterations);
 });
 
 test('HALO shocks propagate from the dated plan and use only its available gaps', () => {
