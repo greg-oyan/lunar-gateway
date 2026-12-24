@@ -27,7 +27,6 @@ import {
   parseIsoDate,
   riskBand,
 } from '../suite-assets/suite-kit.js';
-import { JCL_DEFAULTS } from '../confidence/jcl-model.js';
 
 const DATA_URLS = {
   cost: '../cost/data/gateway-cost.json',
@@ -75,6 +74,7 @@ const elements = {
 };
 
 let timelineObserver = null;
+let launchTaskId = null;
 
 function getScope() {
   if (!state.scopeId || state.scopeId === ROOT_ID) return null;
@@ -260,7 +260,7 @@ function renderTiles() {
   const topRisk = sortRisks(risks)[0];
   const firstMilestone = milestones[0];
   const lastMilestone = milestones.at(-1);
-  const launch = milestones.find((milestone) => milestone.relatedTaskId === JCL_DEFAULTS.launchTaskId);
+  const launch = milestones.find((milestone) => milestone.relatedTaskId === launchTaskId);
   const primaryMilestoneId = crosswalkNode(cat.id)?.schedule?.primaryMilestoneId;
   const headlineMilestone = launch || milestones.find(({ id }) => id === primaryMilestoneId) || firstMilestone;
 
@@ -845,6 +845,16 @@ function render() {
   syncSuiteNavigation();
 }
 
+function renderHeadline() {
+  if (!state.data) return;
+  renderHeader();
+  elements.main.innerHTML = `
+    <div class="stack">
+      ${renderTiles()}
+    </div>`;
+  syncSuiteNavigation();
+}
+
 function handleAction(target) {
   const action = target.getAttribute('data-action');
   if (action === 'set-scope') {
@@ -894,20 +904,36 @@ async function loadJson(url) {
 
 async function init() {
   try {
-    const [cost, schedule, risks, crosswalk] = await Promise.all([
+    const jclModelPromise = import('../confidence/jcl-model.js').then(
+      (jclModel) => ({ jclModel }),
+      (error) => ({ error }),
+    );
+    const crosswalkPromise = loadSuiteCrosswalk(DATA_URLS.crosswalk).then(
+      (crosswalk) => ({ crosswalk }),
+      (error) => ({ error }),
+    );
+    const [cost, schedule, risks] = await Promise.all([
       loadJson(DATA_URLS.cost),
       loadJson(DATA_URLS.schedule),
       loadJson(DATA_URLS.risks),
-      loadSuiteCrosswalk(DATA_URLS.crosswalk),
     ]);
     state.data = { cost, schedule, risks };
-    state.crosswalk = crosswalk;
     state.categoriesById = new Map(cost.categories.map((item) => [item.id, item]));
     state.risksById = new Map(risks.risks.map((item) => [item.id, item]));
     state.milestonesById = new Map(schedule.milestones.map((item) => [item.id, item]));
     state.sharedContext = readSharedContext();
     const requested = state.sharedContext.wbs || '';
     state.scopeId = requested && requested !== ROOT_ID && category(requested) ? requested : '';
+    const jclModelResult = await jclModelPromise;
+    if ('error' in jclModelResult) throw jclModelResult.error;
+    launchTaskId = jclModelResult.jclModel.JCL_DEFAULTS.launchTaskId;
+    if (!state.scopeId) {
+      renderHeadline();
+      await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
+    }
+    const crosswalkResult = await crosswalkPromise;
+    if ('error' in crosswalkResult) throw crosswalkResult.error;
+    state.crosswalk = crosswalkResult.crosswalk;
     render();
     loadBudgetConfidence();
   } catch (error) {
