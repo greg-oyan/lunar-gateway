@@ -855,6 +855,33 @@ function renderHeadline() {
   syncSuiteNavigation();
 }
 
+function mainFocusables() {
+  return [...elements.main.querySelectorAll('a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])')];
+}
+
+function captureMainFocus() {
+  const active = document.activeElement;
+  if (!elements.main.contains(active)) return null;
+  const href = active.getAttribute('href');
+  const sameHref = mainFocusables().filter((element) => element.getAttribute('href') === href);
+  return {
+    href,
+    index: sameHref.indexOf(active),
+    dataAttributes: [...active.attributes]
+      .filter(({ name }) => name.startsWith('data-'))
+      .map(({ name, value }) => [name, value]),
+  };
+}
+
+function restoreMainFocus(focus) {
+  if (!focus) return;
+  const sameHref = mainFocusables().filter((element) => element.getAttribute('href') === focus.href);
+  const identityMatch = focus.dataAttributes.length
+    ? sameHref.find((element) => focus.dataAttributes.every(([name, value]) => element.getAttribute(name) === value))
+    : null;
+  (identityMatch || sameHref[focus.index])?.focus({ preventScroll: true });
+}
+
 function handleAction(target) {
   const action = target.getAttribute('data-action');
   if (action === 'set-scope') {
@@ -933,8 +960,10 @@ async function init() {
     }
     const crosswalkResult = await crosswalkPromise;
     if ('error' in crosswalkResult) throw crosswalkResult.error;
+    const mainFocus = captureMainFocus();
     state.crosswalk = crosswalkResult.crosswalk;
     render();
+    restoreMainFocus(mainFocus);
     loadBudgetConfidence();
   } catch (error) {
     console.error('Failed to load overview data', error);

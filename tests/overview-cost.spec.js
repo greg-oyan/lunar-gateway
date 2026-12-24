@@ -66,6 +66,40 @@ test('Overview keeps the headline links usable when the worker has no result', a
   await expect(page.getByRole('link', { name: /^Estimate/ })).toBeVisible();
 });
 
+test('Overview preserves focus on the Estimate tile when the delayed crosswalk renders', async ({ page }) => {
+  let releaseCrosswalk;
+  const heldCrosswalk = new Promise((resolve) => { releaseCrosswalk = resolve; });
+  await page.route('**/gateway-crosswalk.json', async (route) => {
+    await heldCrosswalk;
+    await route.continue();
+  });
+
+  try {
+    await page.goto('/overview/', { waitUntil: 'domcontentloaded' });
+    const estimate = page.getByRole('link', { name: /^Estimate/ });
+    await expect(estimate).toBeVisible();
+
+    let reachedEstimate = false;
+    for (let index = 0; index < 40; index += 1) {
+      await page.keyboard.press('Tab');
+      if (await estimate.evaluate((link) => link === document.activeElement)) {
+        reachedEstimate = true;
+        break;
+      }
+    }
+    expect(reachedEstimate).toBe(true);
+    await expect(estimate).toBeFocused();
+
+    releaseCrosswalk();
+    await expect(page.locator('#elementBars')).toBeVisible();
+    await expect(estimate).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/\/cost\//);
+  } finally {
+    releaseCrosswalk();
+  }
+});
+
 test('Cost shows the map before the evidence table, and combines both filters', async ({ page }) => {
   await page.goto('/cost/');
   const map = page.locator('.gateway-map');
