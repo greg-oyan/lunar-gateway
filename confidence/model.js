@@ -65,14 +65,14 @@ export function mulberry32(seed) {
   };
 }
 
-function standardNormal(random) {
+export function standardNormal(random) {
   let u = 0;
   while (u === 0) u = random();
   return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * random());
 }
 
 // Abramowitz and Stegun 7.1.26, accurate to about 1.5e-7.
-function normalCdf(z) {
+export function normalCdf(z) {
   const t = 1 / (1 + 0.3275911 * Math.abs(z) / Math.SQRT2);
   const poly = ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t;
   const erf = 1 - poly * Math.exp(-(z * z) / 2);
