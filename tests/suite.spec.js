@@ -283,6 +283,22 @@ for (const width of [1440, 390]) {
   });
 }
 
+test('Confidence Lab opens legacy scenario URLs in Classic and shares JCL explicitly', async ({ page }) => {
+  await page.goto('/confidence/?corr=0.6&slip=22');
+  const model = page.getByLabel('Confidence model');
+  await expect(model).toHaveValue('classic');
+  await page.getByRole('button', { name: 'Skip', exact: true }).click();
+  await expect(page.locator('#slipTarget')).toHaveValue('22');
+  await expect(page).toHaveURL(/model=classic/);
+
+  await model.selectOption('jcl');
+  await expect(page).toHaveURL(/model=jcl/);
+  await page.reload();
+  await expect(model).toHaveValue('jcl');
+  await page.getByRole('button', { name: 'Skip', exact: true }).click();
+  await expect(page.locator('#slipTarget')).toHaveValue('22');
+});
+
 test('Confidence Lab syncs R-021 and persists, compares, exports and clears scenario snapshots', async ({ page }) => {
   await page.goto('/confidence/');
   await page.getByRole('button', { name: 'Skip', exact: true }).click();

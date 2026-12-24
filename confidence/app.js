@@ -45,6 +45,7 @@ const SCATTER_POINTS = 1500;
 const CURVE_STEPS = 160;
 const TOP_SOURCES = 8;
 const MODEL_LABELS = { jcl: 'Schedule-driven JCL', classic: 'Classic model' };
+const SCENARIO_PARAMS = ['off', 'scale', 'corr', 'delay', 'cost', 'slip'];
 const STORAGE_KEY = 'lunar-gateway:confidence:scenarios:v1';
 const SOURCE_KINDS = {
   element: { label: 'Element estimate range', color: 'var(--series-1)' },
@@ -160,7 +161,7 @@ function syncUrlState() {
   const defaultsOff = [...MODEL_DEFAULTS.excludedRiskIds].sort().join(',');
   const off = [...state.disabled].sort().join(',');
   mergeQueryState({
-    model: state.model === 'classic' ? 'classic' : '',
+    model: state.model,
     off: off === defaultsOff ? '' : off || 'none',
     scale: state.settings.consequenceScale === MODEL_DEFAULTS.consequenceScale ? '' : state.settings.consequenceScale,
     corr: state.settings.correlation === MODEL_DEFAULTS.correlation ? '' : state.settings.correlation,
@@ -168,6 +169,12 @@ function syncUrlState() {
     cost: state.costTarget === state.inputs.budget ? '' : Math.round(state.costTarget / 1e6),
     slip: state.slipTarget === 0 ? '' : state.slipTarget,
   });
+}
+
+function readModelMode(params) {
+  const model = params.get('model');
+  if (Object.hasOwn(MODEL_LABELS, model)) return model;
+  return !params.has('model') && SCENARIO_PARAMS.some((key) => params.has(key)) ? 'classic' : 'jcl';
 }
 
 function readUrlState() {
@@ -1107,7 +1114,7 @@ document.addEventListener('change', (event) => {
   if (target instanceof HTMLSelectElement && target.id === 'modelMode') {
     state.model = target.value;
     state.result = null;
-    mergeQueryState({ model: state.model === 'classic' ? 'classic' : '' });
+    mergeQueryState({ model: state.model });
     if (state.inputs) rerun();
     return;
   }
@@ -1217,7 +1224,7 @@ async function loadInputs() {
   }
 }
 
-state.model = new URLSearchParams(window.location.search).get('model') === 'classic' ? 'classic' : 'jcl';
+state.model = readModelMode(new URLSearchParams(window.location.search));
 state.saved = readSavedScenarios();
 renderSkeleton();
 window.addEventListener('storage', (event) => {
