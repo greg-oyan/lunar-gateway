@@ -199,14 +199,33 @@ test('Keyboard navigation works for WBS tabs and Overview matrix cells', async (
   await expect(filledCell).toHaveClass(/matrix__cell--selected/);
 });
 
+test('Simulation opens a module deep link and hands back to free exploration after skipping the tour', async ({ page }) => {
+  const errors = collectPageErrors(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Tour Mode (90s)' }).click();
+  await expect(page.getByText('Lunar Operating Context', { exact: true })).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator('#tour-count')).toHaveText('Shot 1 of 8');
+  await page.getByRole('button', { name: 'Skip Tour' }).click();
+  await expect(page.locator('#tour-overlay')).toHaveAttribute('aria-hidden', 'true');
+  await page.keyboard.press('Digit0');
+  await expect(page.locator('#sp-0')).toHaveClass(/active/);
+  await page.keyboard.press('KeyM');
+  await expect(page.locator('canvas')).toBeVisible();
+  await page.goto('/?module=PPE');
+  await page.getByRole('button', { name: 'Start Demo' }).click();
+  await expect(page.locator('#i-abbr')).toHaveText('PPE');
+  await expect(page).toHaveURL(/module=PPE/);
+  expect(errors.filter((error) => error.startsWith('pageerror:'))).toEqual([]);
+});
+
 test('NRHO simulation places perilune over the north pole and spends most of its period over the southern hemisphere', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' });
   await page.locator('#launch-start').click();
   await page.waitForFunction(() => Boolean(window.__GATEWAY_ORBIT__), { timeout: 15000 });
 
-  // Verify updated HUD labels and simplified orbit disclosure
-  await expect(page.locator('#hud')).toContainText('1,450 / 69,500 km');
-  await expect(page.locator('#oleg')).toContainText('simplified orbit');
+  // Verify telemetry and the model disclosure use the generated trajectory.
+  await expect(page.locator('#hud')).toContainText('1,488 / 69,433 km');
+  await expect(page.locator('#oleg')).toContainText('CR3BP model');
   await expect(page.locator('#oleg')).toContainText('north pole');
   await expect(page.locator('#oleg')).toContainText('south pole');
 
@@ -224,7 +243,7 @@ test('NRHO simulation places perilune over the north pole and spends most of its
 
     // Verify speed readout agrees with position change at an arbitrary point
     const t0 = o.T_REAL * 0.25;
-    const dt = 10;
+    const dt = 1;
     const pA = o.sampleAt(t0 - dt / 2);
     const pB = o.sampleAt(t0 + dt / 2);
     const dx = pB.x - pA.x;
@@ -243,19 +262,139 @@ test('NRHO simulation places perilune over the north pole and spends most of its
     };
   });
 
-  // Perilune is directly over the north pole (+Y) at ~1,450 km altitude
+  // The corrected orbit is three-dimensional and passes near, not exactly over, the poles.
   expect(orbitCheck.peri.y).toBeGreaterThan(0);
-  expect(Math.abs(orbitCheck.peri.x)).toBeLessThan(1e-4);
-  expect(orbitCheck.peri.altKm).toBeCloseTo(1450, 0);
+  expect(Math.abs(orbitCheck.peri.x)).toBeGreaterThan(0.1);
+  expect(orbitCheck.peri.altKm).toBeGreaterThanOrEqual(1450);
+  expect(orbitCheck.peri.altKm).toBeLessThanOrEqual(1510);
 
-  // Apolune is directly over the south pole (-Y) at ~69,500 km altitude
   expect(orbitCheck.apo.y).toBeLessThan(0);
-  expect(Math.abs(orbitCheck.apo.x)).toBeLessThan(1e-4);
-  expect(orbitCheck.apo.altKm).toBeCloseTo(69500, 0);
+  expect(Math.abs(orbitCheck.apo.x)).toBeGreaterThan(30);
+  expect(Math.abs(orbitCheck.apo.altKm - 69500)).toBeLessThan(100);
 
   // Station spends the vast majority of its orbital period over the southern hemisphere
   expect(orbitCheck.southFraction).toBeGreaterThan(0.85);
 
   // Velocity readout agrees with simulated position change
   expect(orbitCheck.reportedSpeed).toBeCloseTo(orbitCheck.expectedSpeed, 6);
+});
+
+test('Generated NRHO table closes smoothly with polar apsides and consistent position and speed', async ({ request }) => {
+  const data = await (await request.get('/suite-assets/data/gateway-nrho.json')).json();
+  const { makeOrbit } = await import('../suite-assets/nrho.js');
+  const orbit = makeOrbit(data);
+  const { samples, periodSeconds: period, moonRadiusKm } = data;
+  expect(samples).toHaveLength(2048);
+  expect(period / 86400).toBeCloseTo(6.56, 2);
+  expect(data.closureKm).toBeLessThan(0.001);
+  const radii = samples.map(row => Math.hypot(...row.slice(0, 3)));
+  const peri = radii.indexOf(Math.min(...radii));
+  const apo = radii.indexOf(Math.max(...radii));
+  expect(peri).toBe(0);
+  expect(apo).toBe(samples.length / 2);
+  expect(radii[peri] - moonRadiusKm).toBeGreaterThanOrEqual(1450);
+  expect(radii[peri] - moonRadiusKm).toBeLessThanOrEqual(1510);
+  expect(Math.abs(radii[apo] - moonRadiusKm - 69500)).toBeLessThan(100);
+  expect(samples[peri][1] / radii[peri]).toBeGreaterThan(0.99);
+  expect(samples[apo][1] / radii[apo]).toBeLessThan(-0.98);
+  expect(orbit.sample(0)).toEqual(orbit.sample(period));
+  for (const t of [0, period * 0.17, period / 2, period - 0.1]) {
+    const a = orbit.sample(t - 0.05).position;
+    const b = orbit.sample(t + 0.05).position;
+    expect(orbit.sample(t).speedKmS).toBeCloseTo(Math.hypot(...b.map((v, i) => (v - a[i]) / 0.1)), 6);
+  }
+});
+
+test('Immersive simulation scrubs assembly gates, colors the station and captures the canvas without errors', async ({ page }, testInfo) => {
+  const errors = collectPageErrors(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.locator('#launch-start').click();
+  await expect(page.locator('#sp-0')).toHaveClass(/active/);
+  await page.locator('#assembly summary').click();
+  const scrub = page.getByRole('slider', { name: /Plan date/ });
+  await expect(scrub).toBeEnabled();
+  const jump = iso => scrub.evaluate((input, date) => {
+    input.value = (Date.parse(date) - Date.UTC(2027, 0, 1)) / 86400000;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }, iso);
+  await page.getByLabel('Color by').selectOption('schedule');
+  await jump('2027-04-30');
+  await expect(page.locator('#assembly-list [data-module=PPE]')).toContainText('In transit');
+  await jump('2028-02-28');
+  await expect(page.locator('#assembly-list [data-module=PPE]')).toContainText('On orbit');
+  await expect(page.locator('#assembly-list [data-module=IHAB]')).toContainText('Planned');
+  await jump('2028-09-30');
+  await expect(page.locator('#assembly-list [data-module=IHAB]')).toContainText('Planned');
+  await jump('2028-10-01');
+  await expect(page.locator('#assembly-list [data-module=IHAB]')).toContainText('In transit');
+  await jump('2028-10-09');
+  await expect(page.locator('#assembly-list [data-module=IHAB]')).toContainText('In transit');
+  await jump('2028-10-10');
+  await expect(page.locator('#assembly-list [data-module=IHAB]')).toContainText('On orbit');
+  await jump('2030-03-15');
+  await expect(page.locator('#assembly-list [data-module=EVR]')).toContainText('On orbit');
+  await jump('2030-10-15');
+  await expect(page.locator('#assembly-list [data-module=AIRLOCK]')).toContainText('On orbit');
+  await expect(page.locator('#assembly-list [data-module=USHAB]')).toContainText('No scheduled arrival');
+  await page.getByRole('button', { name: 'Play build' }).click();
+  await expect(page.getByRole('button', { name: 'Pause build' })).toBeVisible();
+  await page.locator('#assembly summary').click();
+  const collapsedScrub = page.locator('#assembly-scrub');
+  await expect(collapsedScrub).toBeHidden();
+  const collapsedDay = Number(await collapsedScrub.inputValue());
+  await expect.poll(async () => Number(await collapsedScrub.inputValue())).toBeGreaterThan(collapsedDay);
+  await page.locator('#assembly summary').click();
+  await page.getByRole('button', { name: 'Pause build' }).click();
+  await page.getByRole('button', { name: 'Show assembled' }).click();
+  await page.getByLabel('Color by').selectOption('cost');
+  await expect(page.locator('#assembly-legend')).toContainText('higher illustrative WBS base estimate');
+  await page.getByLabel('Color by').selectOption('risk');
+  await expect(page.locator('#assembly-list [data-module=PPE]')).toContainText('20/25 · critical');
+  await page.getByLabel('Color by').selectOption('normal');
+  await page.locator('#assembly summary').click();
+  await page.getByRole('button', { name: 'South pole view' }).click();
+  await expect(page.locator('#sim-view-note')).toContainText('gold marker: lunar south pole');
+  const canvas = page.locator('canvas');
+  await expect(canvas).toBeVisible();
+  const path = testInfo.outputPath('south-pole-canvas.png');
+  const screenshot = await canvas.screenshot({ path });
+  expect(screenshot.byteLength).toBeGreaterThan(10000);
+  await testInfo.attach('South pole canvas', { path, contentType: 'image/png' });
+  await page.getByRole('button', { name: 'Person for scale' }).click();
+  await expect(page.locator('#sim-view-note')).toContainText('1.75 m');
+  expect(errors).toEqual([]);
+});
+
+test('Camera controls can be reached by scrolling the HUD on a short phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 450 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.locator('#launch-start').click();
+  const hud = page.locator('#hud.show');
+  const camera = page.getByRole('button', { name: 'Person for scale' });
+  await expect(hud).toBeVisible();
+  await expect(camera).not.toBeInViewport();
+  const { x, y } = await hud.boundingBox();
+  await page.mouse.move(x + 20, y + 24);
+  await page.mouse.wheel(0, 720);
+  await expect(camera).toBeInViewport();
+  await camera.click();
+  await expect(camera).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('Simulation offers a usable 2D orbit when WebGL 2 is unavailable', async ({ page }) => {
+  const errors = collectPageErrors(page);
+  await page.addInitScript(() => {
+    const getContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...params) {
+      return type.startsWith('webgl') ? null : getContext.call(this, type, ...params);
+    };
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'View 2D Orbit' }).click();
+  await expect(page.getByRole('heading', { name: 'Lunar Gateway orbit' })).toBeFocused();
+  await expect(page.getByRole('img', { name: /Moon and southern NRHO/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Explore the schedule' })).toBeVisible();
+  expect(errors).toEqual([]);
 });
