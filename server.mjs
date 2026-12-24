@@ -24,6 +24,7 @@ const mimeTypes = {
   '.svg': 'image/svg+xml',
   '.txt': 'text/plain; charset=utf-8',
   '.webp': 'image/webp',
+  '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
 };
 
 const staticExtensions = new Set([
@@ -204,6 +205,11 @@ const server = http.createServer(async (request, response) => {
 
     if (pathname === '/' || pathname === '/index.html' || pathname === '/simulation' || pathname === '/simulation/') {
       await serveRepoFile(response, 'index.html');
+      return;
+    }
+
+    if (pathname === '/Gateway_Thumbnail.png') {
+      await serveRepoFile(response, 'Gateway_Thumbnail.png');
       return;
     }
 

@@ -31,14 +31,16 @@ export function dependencyOffset(link, predecessorDuration, successorDuration) {
   }
 }
 
-export function calculateCPM(tasks) {
+export function calculateCPM(tasks, { notBeforeById = new Map() } = {}) {
   const byId = new Map();
   for (const { id, durationDays } of tasks) {
     if (!id || byId.has(id)) throw new Error(`Missing or duplicate task ID: ${id}`);
     if (!Number.isSafeInteger(durationDays) || durationDays < 0) {
       throw new Error(`Invalid duration for ${id}: ${durationDays}`);
     }
-    byId.set(id, { id, durationDays, predecessorLinks: [], successorLinks: [], earlyStart: 0 });
+    const earlyStart = notBeforeById.get(id) ?? 0;
+    if (!Number.isSafeInteger(earlyStart) || earlyStart < 0) throw new Error(`Invalid release day for ${id}: ${earlyStart}`);
+    byId.set(id, { id, durationDays, predecessorLinks: [], successorLinks: [], earlyStart });
   }
 
   for (const { id, predecessorLinks = [] } of tasks) {
@@ -114,11 +116,11 @@ export function calculateCPM(tasks) {
   };
 }
 
-export function calculateScheduleCPM(rows) {
-  return calculateCPM(rows.map((row) => ({
+export function calculateScheduleCPM(rows, options) {
+  return calculateCPM(rows.map((row) => row.task_id ? ({
     id: row.task_id,
     // The raw duration column does not consistently match the dated windows.
     durationDays: calendarDay(row.end_date) - calendarDay(row.start_date),
     predecessorLinks: parsePredecessorLinks(row.predecessor, row.predecessor_links),
-  })));
+  }) : row), options);
 }

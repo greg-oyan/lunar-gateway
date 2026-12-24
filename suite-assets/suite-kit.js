@@ -26,6 +26,17 @@ export function formatUsdFull(value) {
   return `$${Math.round(Number(value) || 0).toLocaleString('en-US')}`;
 }
 
+const usdWords = new Intl.NumberFormat('en-US', {
+  notation: 'compact',
+  compactDisplay: 'long',
+  maximumFractionDigits: 1,
+});
+
+export function formatUsdWords(value) {
+  const amount = Number(value) || 0;
+  return `${amount < 0 ? '-' : ''}$${usdWords.format(Math.abs(amount))}`;
+}
+
 export function formatPercent(value, digits = 0) {
   return `${(Number(value) * 100).toFixed(digits)}%`;
 }

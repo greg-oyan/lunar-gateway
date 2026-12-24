@@ -19,6 +19,7 @@ import {
   formatPercent,
   formatUsdCompact,
   formatUsdFull,
+  formatUsdWords,
   hideTooltip,
   linearScale,
   niceTicks,
@@ -26,6 +27,7 @@ import {
   parseIsoDate,
   riskBand,
 } from '../suite-assets/suite-kit.js';
+import { JCL_DEFAULTS } from '../confidence/jcl-model.js';
 
 const DATA_URLS = {
   cost: '../cost/data/gateway-cost.json',
@@ -64,10 +66,11 @@ const state = {
 };
 
 const elements = {
-  main: document.getElementById('main'),
+  main: document.getElementById('gatewayOverview'),
   breadcrumb: document.getElementById('breadcrumb'),
   pageTitle: document.getElementById('pageTitle'),
   pageSub: document.getElementById('pageSub'),
+  scopeDescription: document.getElementById('scopeDescription'),
   headActions: document.getElementById('headActions'),
 };
 
@@ -91,6 +94,41 @@ function syncSuiteNavigation() {
 
 function handoffHref(route, extra = {}) {
   return buildSuiteHref(route, { from: 'overview', wbs: getScope()?.id || '', ...extra }, { currentRoute: 'overview' });
+}
+
+function estimateHref(id) {
+  return handoffHref('cost', { row: id, wbs: id === ROOT_ID ? '' : id });
+}
+
+function loadBudgetConfidence() {
+  const showUnavailable = () => {
+    elements.pageSub.textContent = 'Gateway’s modelled probability of meeting its base estimate is unavailable.';
+  };
+  try {
+    const worker = new Worker(new URL('../confidence/worker.js', import.meta.url), { type: 'module' });
+    const fail = (event) => {
+      event.preventDefault();
+      worker.terminate();
+      showUnavailable();
+    };
+    worker.onerror = fail;
+    worker.onmessageerror = fail;
+    worker.onmessage = ({ data: { result } }) => {
+      worker.terminate();
+      if (!Number.isFinite(result?.confidenceInBudget)) {
+        showUnavailable();
+        return;
+      }
+      const budget = category(ROOT_ID).baseUsd;
+      elements.pageSub.innerHTML = `At the current schedule and cost assumptions, Gateway has a
+        <a href="${escapeHtml(handoffHref('confidence', { wbs: '' }))}"><strong>${formatPercent(result.confidenceInBudget, 2)}</strong></a>
+        modelled probability of coming in at or below its
+        <a href="${escapeHtml(estimateHref(ROOT_ID))}" title="${formatUsdFull(budget)}"><strong>${formatUsdWords(budget)}</strong></a> base estimate.`;
+    };
+    worker.postMessage({ id: 1, type: 'runModel', inputs: { ...state.data, crosswalk: state.crosswalk } });
+  } catch {
+    showUnavailable();
+  }
 }
 
 function category(id) {
@@ -188,9 +226,8 @@ function renderHeader() {
     : '<span>Lunar Gateway</span>';
 
   elements.pageTitle.textContent = scope ? cat.name : 'Program Overview';
-  elements.pageSub.textContent = scope
-    ? cat.meaning || ''
-    : 'Cost, schedule, and risk for Gateway on one screen.';
+  elements.scopeDescription.textContent = scope ? cat.meaning || '' : '';
+  elements.scopeDescription.hidden = !elements.scopeDescription.textContent;
   document.title = `${scope ? `${cat.id} ${cat.name}` : 'Program Overview'} | Lunar Gateway`;
 
   elements.headActions.innerHTML = scope
@@ -223,12 +260,16 @@ function renderTiles() {
   const topRisk = sortRisks(risks)[0];
   const firstMilestone = milestones[0];
   const lastMilestone = milestones.at(-1);
+  const launch = milestones.find((milestone) => milestone.relatedTaskId === JCL_DEFAULTS.launchTaskId);
+  const primaryMilestoneId = crosswalkNode(cat.id)?.schedule?.primaryMilestoneId;
+  const headlineMilestone = launch || milestones.find(({ id }) => id === primaryMilestoneId) || firstMilestone;
 
   const tiles = [
     {
       label: 'Estimate',
-      route: 'cost',
-      value: formatUsdCompact(cat.baseUsd),
+      href: estimateHref(cat.id),
+      value: formatUsdWords(cat.baseUsd),
+      title: formatUsdFull(cat.baseUsd),
       sub: `Range ${formatUsdCompact(cat.lowUsd)} to ${formatUsdCompact(cat.highUsd)}${
         scope ? ` · ${formatPercent(cat.baseUsd / category(ROOT_ID).baseUsd, 1)} of program` : ` · FY${overview.startFy} to FY${overview.endFy}`
       }`,
@@ -236,7 +277,7 @@ function renderTiles() {
     {
       label: 'Peak year',
       route: 'cost',
-      extra: { view: 'year', year: peak?.fy || '' },
+      extra: { view: 'year', year: peak?.fy || '', wbs: phasing.id === ROOT_ID ? '' : phasing.id },
       value: peak?.fy || 'n/a',
       sub: peak
         ? `${formatUsdCompact(peak.totalUsd)} in the year${phasing.id !== cat.id ? ` · phased at WBS ${phasing.id}` : ''}`
@@ -245,6 +286,7 @@ function renderTiles() {
     {
       label: 'Schedule',
       route: 'schedule',
+      extra: { milestone: headlineMilestone?.id || '' },
       value: scope ? `${milestones.length} ${milestones.length === 1 ? 'milestone' : 'milestones'}` : state.data.schedule.overview.spanValue,
       sub: scope
         ? milestones.length
@@ -255,6 +297,7 @@ function renderTiles() {
     {
       label: 'Risk',
       route: 'risk',
+      extra: { risk: topRisk?.id || '' },
       value: `${risks.length} ${risks.length === 1 ? 'risk' : 'risks'}`,
       sub: risks.length
         ? `${bandCounts.map((item) => `${item.count} ${item.band.label.toLowerCase()}`).join(', ')} · top score ${topRisk.priority}`
@@ -267,9 +310,9 @@ function renderTiles() {
       ${tiles
         .map(
           (tile) => `
-        <a class="tile" href="${escapeHtml(handoffHref(tile.route, tile.extra || {}))}">
+        <a class="tile" href="${escapeHtml(tile.href || handoffHref(tile.route, tile.extra || {}))}">
           <span class="tile__label">${escapeHtml(tile.label)}<span class="tile__open" aria-hidden="true">Open →</span></span>
-          <span class="tile__value">${escapeHtml(tile.value)}</span>
+          <span class="tile__value"${tile.title ? ` title="${escapeHtml(tile.title)}"` : ''}>${escapeHtml(tile.value)}</span>
           <span class="tile__sub">${escapeHtml(tile.sub)}</span>
         </a>`,
         )
@@ -776,6 +819,12 @@ function render() {
   elements.main.innerHTML = `
     <div class="stack">
       ${renderTiles()}
+      <p><a href="${escapeHtml(buildSuiteHref('documents', {
+        doc: 'doc-cost-basis',
+        q: 'Level-2 WBS current costs were set equal',
+        wbs: focusCategory().id,
+        from: 'overview',
+      }))}">How the cost estimate was built</a></p>
       <section class="grid grid--split">
         ${renderElementBars()}
         ${renderRiskPanel()}
@@ -860,8 +909,10 @@ async function init() {
     const requested = state.sharedContext.wbs || '';
     state.scopeId = requested && requested !== ROOT_ID && category(requested) ? requested : '';
     render();
+    loadBudgetConfidence();
   } catch (error) {
     console.error('Failed to load overview data', error);
+    elements.pageSub.textContent = 'Gateway’s modelled probability of meeting its base estimate is unavailable.';
     elements.main.innerHTML = `<p class="state-message">Could not load program data. ${escapeHtml(error instanceof Error ? error.message : '')}</p>`;
     syncSuiteNavigation();
   }

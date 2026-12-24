@@ -3,6 +3,7 @@ import {
   runBuybackAnalysis,
   runHaloDelayAnalysis,
   runJclModel,
+  runRiskMitigationAnalysis,
   runSensitivityAnalysis,
   runTornadoAnalysis,
 } from './jcl-model.js';
@@ -16,6 +17,7 @@ const analyses = new Map([
   ['runModel', simulate],
   ['runHalo', (inputs, settings) => runHaloDelayAnalysis(inputs, settings.delayDays, settings)],
   ['runBuyback', (inputs, settings) => runBuybackAnalysis(inputs, settings, settings.buybackBudgetUsd)],
+  ['runRiskMitigation', runRiskMitigationAnalysis],
   ['runTornado', runTornadoAnalysis],
   ['runSensitivity', runSensitivityAnalysis],
 ]);

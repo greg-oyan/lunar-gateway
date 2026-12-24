@@ -11,8 +11,10 @@
   readSharedContext,
   resolveScope,
 } from '../suite-assets/suite-context.js';
+import { formatUsdWords } from '../suite-assets/suite-kit.js';
 
 const CROSSWALK_URL = '../suite-assets/data/gateway-crosswalk.json';
+const CONFIDENCE_LABELS = { high: 'High', medium: 'Medium', medium_low: 'Medium-low' };
 
 const state = {
   data: null,
@@ -20,6 +22,7 @@ const state = {
   view: 'module',
   selectedAnchorId: null,
   selectedYearId: null,
+  explicitYear: false,
   selectedMethodId: null,
   anchors: [],
   anchorsById: new Map(),
@@ -28,6 +31,10 @@ const state = {
   methodsById: new Map(),
   yearSeriesMode: 'anchor',
   moduleViewMode: 'anchor',
+  confidenceFilter: '',
+  illustrativeOnly: false,
+  selectedCostRowId: '',
+  illustrativeRows: new Set(),
   crosswalk: null,
   sharedContext: {},
 };
@@ -162,17 +169,14 @@ function formatCurrency(value) {
   });
 }
 
-function formatCompactCurrency(value) {
-  return Number(value || 0).toLocaleString('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    notation: 'compact',
-    maximumFractionDigits: 1,
-  });
+function roundedAmount(value) {
+  return `<span title="${formatCurrency(value)}">${formatUsdWords(value)}</span>`;
 }
 
-function formatMillionCurrency(value) {
-  return formatCompactCurrency(Number(value || 0) * 1000000);
+function yearMetric(year) {
+  return year
+    ? { value: `${year.fy} - ${formatUsdWords(year.totalUsd)}`, exact: formatCurrency(year.totalUsd) }
+    : { value: 'Not stated' };
 }
 
 function formatPercent(value) {
@@ -423,6 +427,7 @@ function hasResettableState() {
 
   return (
     hasSharedContext(state.sharedContext) ||
+    Boolean(state.selectedCostRowId) ||
     Boolean(state.selectedAnchorId && state.selectedAnchorId !== defaultAnchorId) ||
     Boolean(state.selectedYearId && state.selectedYearId !== defaultYearId) ||
     Boolean(state.selectedMethodId && state.selectedMethodId !== defaultMethodId) ||
@@ -444,7 +449,7 @@ function syncUrlState() {
         ? state.selectedAnchorId || ''
         : '',
     year:
-      state.view === 'year' && (contextIsActive || state.selectedYearId !== defaultYearId)
+      state.view === 'year' && (state.explicitYear || contextIsActive || state.selectedYearId !== defaultYearId)
         ? state.selectedYearId || ''
         : '',
     method:
@@ -463,7 +468,7 @@ function buildCurrentContext(anchor = getCurrentAnchor()) {
     ? Number(selectedWbsCategory.baseUsd)
     : null;
   const selectedWbsLabel = selectedWbsCategory?.name || selectedWbsCategory?.id || '';
-  const selectedWbsCostDisplay = selectedWbsCostUsd !== null ? formatCompactCurrency(selectedWbsCostUsd) : '';
+  const selectedWbsCostDisplay = selectedWbsCostUsd !== null ? formatUsdWords(selectedWbsCostUsd) : '';
   const candidateWbsId =
     sharedContext.wbs && (!anchor || anchor?.groupIds?.includes(getTopLevelWbsId(sharedContext.wbs)))
       ? sharedContext.wbs
@@ -502,6 +507,7 @@ function buildCurrentContext(anchor = getCurrentAnchor()) {
     selectedWbsCategory,
     selectedWbsLabel,
     selectedWbsCostDisplay,
+    selectedWbsCostUsd,
     selectedWbsYearly,
     milestoneId,
     riskId,
@@ -551,7 +557,7 @@ function renderContextBanner(anchor = getCurrentAnchor()) {
       <div class="suite-context-banner__chips">
         <span class="suite-context-chip"><strong>Cost area</strong>${escapeHtml(costAreaLabel)}</span>
         ${contextIsActive && context.wbsId ? `<span class="suite-context-chip"><strong>WBS</strong>${escapeHtml(context.wbsId)}</span>` : ''}
-        ${contextIsActive && context.selectedWbsCostDisplay ? `<span class="suite-context-chip"><strong>Selected cost</strong>${escapeHtml(context.selectedWbsCostDisplay)}</span>` : ''}
+        ${contextIsActive && context.selectedWbsCostDisplay ? `<span class="suite-context-chip"><strong>Selected cost</strong>${roundedAmount(context.selectedWbsCostUsd)}</span>` : ''}
         ${!contextIsActive && state.selectedAnchorId !== defaultAnchorId && context.anchor ? `<span class="suite-context-chip"><strong>Focus</strong>${escapeHtml(context.anchor.label)}</span>` : ''}
         ${state.view === 'year' && state.selectedYearId && state.selectedYearId !== defaultYearId ? `<span class="suite-context-chip"><strong>Year</strong>${escapeHtml(state.selectedYearId)}</span>` : ''}
         ${state.view === 'method' && methodLabel && state.selectedMethodId !== defaultMethodId ? `<span class="suite-context-chip"><strong>Method</strong>${escapeHtml(methodLabel)}</span>` : ''}
@@ -609,9 +615,14 @@ function resetView() {
   state.sharedContext = {};
   state.selectedAnchorId = getDefaultAnchorId();
   state.selectedYearId = getDefaultYearId();
+  state.explicitYear = false;
   state.selectedMethodId = getDefaultMethodId();
   state.yearSeriesMode = 'anchor';
   state.moduleViewMode = 'project';
+  state.selectedCostRowId = '';
+  state.confidenceFilter = '';
+  state.illustrativeOnly = false;
+  mergeQueryState({ row: '' });
   state.view = currentView;
   normalizeSelections();
   render();
@@ -687,7 +698,7 @@ function buildMetricStrip(items) {
           (item) => `
             <div class="detail-metric">
               <span class="detail-metric__label">${escapeHtml(item.label)}</span>
-              <span class="detail-metric__value">${escapeHtml(item.value)}</span>
+              <span class="detail-metric__value"${item.exact ? ` title="${escapeHtml(item.exact)}"` : ''}>${escapeHtml(item.value)}</span>
             </div>
           `,
         )
@@ -711,7 +722,7 @@ function buildContributors(items, emptyCopy) {
         <div class="detail-item">
           <div class="detail-item__topline">
             <span class="detail-item__title">${escapeHtml(item.name)}</span>
-            <span class="detail-item__value mono">${formatCurrency(item.value || item.totalUsd || item.amountUsd)}</span>
+            <span class="detail-item__value mono">${roundedAmount(item.value ?? item.totalUsd ?? item.amountUsd)}</span>
           </div>
           ${item.note ? `<p class="detail-item__copy">${escapeHtml(item.note)}</p>` : ''}
         </div>
@@ -720,7 +731,20 @@ function buildContributors(items, emptyCopy) {
     .join('');
 }
 
-function buildSourceCards(sources) {
+function rtfCitation(source, row) {
+  const filename = source.href?.split('/').at(-1);
+  const doc = filename && state.crosswalk?.documents?.byFileName?.[filename];
+  if (!doc || !filename.endsWith('.rtf')) return '';
+  const q = {
+    'doc-card': row && row.id !== '1.0' ? row.name : 'Independent Cost Estimate',
+    'doc-wbs-dictionary': row ? row.id : 'WBS 1.0',
+    'doc-authority-guide': 'traceability note fields',
+    'doc-cost-basis': row && row.id.split('.').length === 3 ? 'Level-3 WBS values were then scaled' : 'Level-2 WBS current costs were set equal',
+  }[doc];
+  return buildSuiteHref('documents', { doc, q, from: 'cost', wbs: row?.id });
+}
+
+function buildSourceCards(sources, row = state.categoriesById.get(getScope()?.id || '1.0')) {
   if (!sources.length) {
     return `
       <div class="detail-item">
@@ -732,17 +756,20 @@ function buildSourceCards(sources) {
   return sources
     .slice(0, 5)
     .map(
-      (source) => `
+      (source) => {
+        const citation = rtfCitation(source, row);
+        return `
         <article class="support-card">
           <div class="support-card__topline">
             <div>
               <h4>${escapeHtml(source.title)}</h4>
               <p class="support-card__meta">${escapeHtml(source.publisher || 'Source')}</p>
             </div>
-            ${source.href ? `<a class="support-link" href="${escapeHtml(source.href)}" target="_blank" rel="noreferrer">Open</a>` : ''}
+            ${citation ? `<a class="support-link" href="${escapeHtml(citation)}">Open in Documents</a>` : source.href ? `<a class="support-link" href="${escapeHtml(source.href)}" target="_blank" rel="noreferrer">Open</a>` : ''}
           </div>
         </article>
-      `,
+      `;
+      },
     )
     .join('');
 }
@@ -795,10 +822,10 @@ function renderHotspot(anchor, activeAnchorId = state.selectedAnchorId) {
       type="button"
       data-anchor="${escapeHtml(anchor.id)}"
       aria-pressed="${String(isActive)}"
-      aria-label="${escapeHtml(`${anchor.label} ${formatCompactCurrency(anchor.totalUsd)}`)}"
+      aria-label="${escapeHtml(`${anchor.label} ${formatUsdWords(anchor.totalUsd)}`)}"
     >
       <span class="module-hit__label">${escapeHtml(anchor.shortLabel)}</span>
-      <strong class="module-hit__value mono">${formatCompactCurrency(anchor.totalUsd)}</strong>
+      <strong class="module-hit__value mono">${roundedAmount(anchor.totalUsd)}</strong>
     </button>
   `;
 }
@@ -813,7 +840,7 @@ function renderProgramNode(anchor, activeAnchorId = state.selectedAnchorId) {
       aria-pressed="${String(isActive)}"
     >
       <span class="program-node__label">${escapeHtml(anchor.label)}</span>
-      <strong class="program-node__value mono">${formatCompactCurrency(anchor.totalUsd)}</strong>
+      <strong class="program-node__value mono">${roundedAmount(anchor.totalUsd)}</strong>
     </button>
   `;
 }
@@ -971,14 +998,15 @@ function renderProjectOverviewFocus(contextAnchor) {
         <h3>Lunar Gateway</h3>
       </div>
 
-      <div class="focus-panel__value mono">${formatCurrency(overview.totalCostUsd)}</div>
+      <div class="focus-panel__value mono">${roundedAmount(overview.totalCostUsd)}</div>
 
       ${buildMetricStrip([
-        { label: 'Range', value: `${formatCompactCurrency(overview.lowCostUsd)} to ${formatCompactCurrency(overview.highCostUsd)}` },
         {
-          label: 'Peak year',
-          value: busiestYear ? `${busiestYear.fy} - ${formatCompactCurrency(busiestYear.totalUsd)}` : 'Not stated',
+          label: 'Range',
+          value: `${formatUsdWords(overview.lowCostUsd)} to ${formatUsdWords(overview.highCostUsd)}`,
+          exact: `${formatCurrency(overview.lowCostUsd)} to ${formatCurrency(overview.highCostUsd)}`,
         },
+        { label: 'Peak year', ...yearMetric(busiestYear) },
       ])}
 
       <p class="focus-panel__summary">${escapeHtml(overview.includedSummary)}${note ? ` ${escapeHtml(note)}` : ''}</p>
@@ -1062,16 +1090,13 @@ function renderAnchorFocus(anchor) {
         <p class="focus-panel__lead">${escapeHtml(anchor.why)}</p>
       </div>
 
-      <div class="focus-panel__value mono">${formatCurrency(anchor.totalUsd)}</div>
+      <div class="focus-panel__value mono">${roundedAmount(anchor.totalUsd)}</div>
 
       ${renderAnchorConnections(anchor)}
 
       ${buildMetricStrip([
         { label: 'Share of program', value: formatPercent(anchor.shareOfProgram) },
-        {
-          label: 'Peak year',
-          value: anchor.topYear ? `${anchor.topYear.fy} - ${formatCompactCurrency(anchor.topYear.totalUsd)}` : 'Not stated',
-        },
+        { label: 'Peak year', ...yearMetric(anchor.topYear) },
       ])}
 
       <p class="focus-panel__summary">${escapeHtml(anchor.primaryNote)}</p>
@@ -1146,7 +1171,7 @@ function renderAnchorSupport(anchor) {
         'Sources',
         `
           <div class="support-source-list">
-            ${buildSourceCards(anchor.linkedSources)}
+            ${buildSourceCards(anchor.linkedSources, state.categoriesById.get(getScope()?.id) || anchor.categories[0])}
           </div>
         `,
       )}
@@ -1154,6 +1179,94 @@ function renderAnchorSupport(anchor) {
       ${buildDefensibilityDisclosure(anchor.judgmentNote, 'How this area was estimated')}
     </section>
   `;
+}
+
+function findIllustrativeRows({ categories, traceability }) {
+  const sourcesById = new Map(traceability.sources.map((source) => [source.id, source]));
+  return new Set(categories.filter(({ sourceIds, linkedSources }) => {
+    const sources = sourceIds.length ? sourceIds.map((id) => sourcesById.get(id)) : linkedSources;
+    return sources.length && sources.every((source) => source?.authorityTier === 'illustrative_by_greg_oyan');
+  }).map((row) => row.id));
+}
+
+function confidenceBadge(level, text = CONFIDENCE_LABELS[level]) {
+  return text ? `<span class="cost-badge cost-badge--${escapeHtml(level)}">${escapeHtml(text)}</span>` : 'Not rated';
+}
+
+function renderCostCitations(row) {
+  const labels = {
+    'gateway_CARD.rtf': 'CARD passage',
+    'gateway_wbs_dictionary.rtf': 'WBS dictionary',
+    'gateway_data_authority_guide.rtf': 'Data guide',
+    'gateway_cost_basis_of_estimate.rtf': 'Estimate basis',
+  };
+  const links = row.linkedSources.flatMap((source) => {
+    const href = rtfCitation(source, row);
+    if (!href) return [];
+    const label = labels[source.href.split('/').at(-1)] || source.title;
+    return [`<a href="${escapeHtml(href)}" aria-label="${escapeHtml(label + ' — ' + source.title)}">${escapeHtml(label)}</a>`];
+  });
+  if (!links.length) {
+    const href = buildSuiteHref('documents', { doc: 'doc-cost-basis', q: 'The master schedule extract is the primary driver', from: 'cost', wbs: row.id });
+    links.push(`<a href="${escapeHtml(href)}">Phasing method</a>`);
+  }
+  return `<span class="cost-citations">${links.join('')}</span>`;
+}
+
+function renderCostRows(rows) {
+  return rows.map((row) => {
+    const selected = row.id === state.selectedCostRowId;
+    return `
+      <tr id="cost-row-${escapeHtml(row.id)}"${selected ? ' aria-current="true"' : ''}>
+        <th scope="row"><span class="mono">${escapeHtml(row.id)}</span> ${escapeHtml(row.name)}</th>
+        <td>${roundedAmount(row.baseUsd)}${renderCostCitations(row)}</td>
+        <td>${confidenceBadge(row.confidenceLevel)}</td>
+        <td>${state.illustrativeRows.has(row.id) ? '<span class="cost-badge cost-badge--illustrative">Illustrative only</span>' : '—'}</td>
+      </tr>`;
+  }).join('') || '<tr><td colspan="4">No cost rows match these filters.</td></tr>';
+}
+
+function visibleCostRows() {
+  return state.data.categories.filter((row) =>
+    (!state.confidenceFilter || row.confidenceLevel === state.confidenceFilter) &&
+    (!state.illustrativeOnly || state.illustrativeRows.has(row.id)));
+}
+
+function costRowCount(rows) {
+  return `${rows.length} of ${state.data.categories.length} cost rows shown`;
+}
+
+function renderCostBreakdown() {
+  const { categories } = state.data;
+  const counts = Object.entries(CONFIDENCE_LABELS).map(([level, label]) => ({
+    level, label, count: categories.filter((row) => row.confidenceLevel === level).length,
+  }));
+  const rows = visibleCostRows();
+  return `
+    <section class="cost-breakdown detail-panel" aria-labelledby="cost-breakdown-heading">
+      <h3 id="cost-breakdown-heading">Cost breakdown</h3>
+      <div class="cost-breakdown__legend" role="group" aria-label="Estimate confidence counts">
+        ${counts.map(({ level, label, count }) => confidenceBadge(level, `${count} ${label.toLowerCase()}`)).join('')}
+      </div>
+      <p><strong>${state.illustrativeRows.size} of ${categories.length}</strong> rows cite only Greg Oyan’s illustrative files.</p>
+      <div class="cost-breakdown__filters">
+        <div>
+          <label for="cost-confidence-filter">Estimate confidence</label>
+          <select id="cost-confidence-filter">
+            <option value="">All levels</option>
+            ${counts.map(({ level, label }) => `<option value="${level}"${level === state.confidenceFilter ? ' selected' : ''}>${label}</option>`).join('')}
+          </select>
+        </div>
+        <label><input id="cost-illustrative-filter" type="checkbox"${state.illustrativeOnly ? ' checked' : ''}> Illustrative only</label>
+      </div>
+      <p id="cost-row-count" role="status">${costRowCount(rows)}</p>
+      <div class="cost-breakdown__scroll" role="region" aria-label="Cost breakdown table" tabindex="0">
+        <table aria-labelledby="cost-breakdown-heading">
+          <thead><tr><th scope="col">WBS element</th><th scope="col">Base estimate</th><th scope="col">Confidence</th><th scope="col">Sources</th></tr></thead>
+          <tbody id="cost-breakdown-rows">${renderCostRows(rows)}</tbody>
+        </table>
+      </div>
+    </section>`;
 }
 
 function renderModuleView() {
@@ -1165,6 +1278,7 @@ function renderModuleView() {
         <div class="module-story">
           ${renderContextBanner(null)}
           ${buildScopeEmptyStateHtml(scope, 'cost areas')}
+          ${renderCostBreakdown()}
         </div>
       `;
     }
@@ -1183,6 +1297,7 @@ function renderModuleView() {
           ${renderAnchorFocus(selectedAnchor)}
         </div>
 
+        ${renderCostBreakdown()}
         ${renderAnchorSupport(selectedAnchor)}
       </div>
     `;
@@ -1204,6 +1319,7 @@ function renderModuleView() {
         ${selection.showProjectOverview ? renderProjectOverviewFocus(contextAnchor) : renderAnchorFocus(detailAnchor)}
       </div>
 
+      ${renderCostBreakdown()}
       ${selection.showProjectOverview ? renderProjectOverviewSupport() : renderAnchorSupport(detailAnchor)}
     </div>
   `;
@@ -1244,7 +1360,7 @@ function renderYearChartRows(years, segmented = false) {
                 </span>
               </div>
 
-              <div class="year-row__value mono">${formatCompactCurrency(year.totalUsd)}</div>
+              <div class="year-row__value mono">${roundedAmount(year.totalUsd)}</div>
             </button>
           `;
         })
@@ -1282,11 +1398,11 @@ function renderYearFocus(year) {
         <h3>${escapeHtml(year.fy)}</h3>
       </div>
 
-      <div class="focus-panel__value mono">${formatCurrency(year.totalUsd)}</div>
+      <div class="focus-panel__value mono">${roundedAmount(year.totalUsd)}</div>
 
       ${buildMetricStrip([
-        { label: 'Direct cost', value: formatCompactCurrency(year.directUsd) },
-        { label: 'Reserve', value: formatCompactCurrency(year.reserveUsd) },
+        { label: 'Direct cost', value: formatUsdWords(year.directUsd), exact: formatCurrency(year.directUsd) },
+        { label: 'Reserve', value: formatUsdWords(year.reserveUsd), exact: formatCurrency(year.reserveUsd) },
       ])}
 
       <p class="focus-panel__summary">${escapeHtml(year.narrative)}</p>
@@ -1427,11 +1543,8 @@ function buildContextualYearSeries(anchor, context) {
       drivers,
       metrics: [
         { label: 'Shown year', value: currentYear?.fy || 'Not stated' },
-        { label: 'Selected WBS total', value: context.selectedWbsCostDisplay || 'Not stated' },
-        {
-          label: 'Peak year',
-          value: category.topYear ? `${category.topYear.fy} - ${formatCompactCurrency(category.topYear.totalUsd)}` : 'Not stated',
-        },
+        { label: 'Selected WBS total', value: context.selectedWbsCostDisplay || 'Not stated', exact: formatCurrency(category.baseUsd) },
+        { label: 'Peak year', ...yearMetric(category.topYear) },
         { label: 'Broader area', value: broaderLabel },
       ],
       summary: currentYear
@@ -1464,11 +1577,8 @@ function buildContextualYearSeries(anchor, context) {
     drivers,
     metrics: [
       { label: 'Shown year', value: currentYear?.fy || 'Not stated' },
-      { label: 'Anchor total', value: formatCompactCurrency(anchor.totalUsd) },
-      {
-        label: 'Peak year',
-        value: anchor.topYear ? `${anchor.topYear.fy} - ${formatCompactCurrency(anchor.topYear.totalUsd)}` : 'Not stated',
-      },
+      { label: 'Anchor total', value: formatUsdWords(anchor.totalUsd), exact: formatCurrency(anchor.totalUsd) },
+      { label: 'Peak year', ...yearMetric(anchor.topYear) },
       { label: 'Selected WBS', value: context.wbsId || 'Not pinned' },
     ],
     summary: currentYear ? `${anchor.label} shows ${formatCurrency(currentYear.totalUsd)} in ${currentYear.fy}.` : anchor.primaryNote,
@@ -1491,7 +1601,7 @@ function renderContextualYearFocus(series) {
         <p class="focus-panel__summary">${escapeHtml(series.summary)}</p>
       </div>
 
-      <div class="focus-panel__value mono">${formatCurrency(series.currentYear?.totalUsd || 0)}</div>
+      <div class="focus-panel__value mono">${roundedAmount(series.currentYear?.totalUsd || 0)}</div>
 
       ${buildMetricStrip(series.metrics)}
 
@@ -1785,6 +1895,8 @@ function render() {
 function clearScope() {
   if (!state.sharedContext?.wbs) return;
   delete state.sharedContext.wbs;
+  state.selectedCostRowId = '';
+  mergeQueryState({ row: '' });
   state.yearSeriesMode = 'anchor';
   normalizeSelections();
   render();
@@ -1793,6 +1905,8 @@ function clearScope() {
 function setScope(wbsId) {
   if (!wbsId) return;
   state.sharedContext.wbs = wbsId;
+  state.selectedCostRowId = wbsId;
+  mergeQueryState({ row: '' });
   state.yearSeriesMode = state.categoriesById.get(wbsId)?.yearly?.length ? 'selected-wbs' : 'anchor';
   normalizeScopedSelection();
   render();
@@ -1869,6 +1983,9 @@ async function loadDataset() {
     state.crosswalk = crosswalk;
     state.sharedContext = readSharedContext();
     state.categoriesById = new Map(data.categories.map((category) => [category.id, category]));
+    state.illustrativeRows = findIllustrativeRows(data);
+    const rowFromUrl = urlParams.get('row');
+    state.selectedCostRowId = state.categoriesById.has(rowFromUrl) ? rowFromUrl : state.sharedContext.wbs || '';
     state.yearsById = new Map(data.years.map((year) => [year.fy, year]));
     state.methodsById = new Map(data.methodology.cards.map((card) => [card.id, card]));
     state.anchors = buildAnchors(data);
@@ -1877,7 +1994,10 @@ async function loadDataset() {
       state.sharedContext.wbs && state.categoriesById.get(state.sharedContext.wbs)?.yearly?.length
         ? 'selected-wbs'
         : 'anchor';
-    state.view = ['module', 'year', 'method'].includes(urlParams.get('view')) ? urlParams.get('view') : 'module';
+    const requestedView = urlParams.get('view');
+    const requestedYear = urlParams.get('year');
+    state.explicitYear = state.yearsById.has(requestedYear);
+    state.view = Object.hasOwn(viewDefinitions, requestedView) ? requestedView : state.explicitYear ? 'year' : 'module';
     const contextAnchorId = resolveWbsContextAnchorId(state.sharedContext.wbs);
     state.selectedAnchorId = resolveAnchorIdFromContext(state.sharedContext, urlParams.get('anchor') || '');
     state.moduleViewMode =
@@ -1886,11 +2006,14 @@ async function loadDataset() {
         : state.selectedAnchorId
           ? 'anchor'
           : 'project';
-    state.selectedYearId = urlParams.get('year') || data.defaultSelection?.defaultYear || null;
+    state.selectedYearId = state.explicitYear ? requestedYear : data.defaultSelection?.defaultYear || null;
     state.selectedMethodId = urlParams.get('method') || null;
     normalizeSelections();
     normalizeScopedSelection();
     render();
+    if (rowFromUrl && rowFromUrl === state.selectedCostRowId) {
+      document.getElementById(`cost-row-${rowFromUrl}`)?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }
   } catch (error) {
     console.error('Failed to load cost data', error);
     state.error = error instanceof Error ? error.message : 'Unknown load failure';
@@ -1899,5 +2022,16 @@ async function loadDataset() {
 }
 
 document.addEventListener('click', handleClick);
+elements.activeViewContent.addEventListener('change', (event) => {
+  if (event.target.id === 'cost-confidence-filter') {
+    state.confidenceFilter = event.target.value;
+  } else if (event.target.id === 'cost-illustrative-filter') {
+    state.illustrativeOnly = event.target.checked;
+  } else {
+    return;
+  }
+  const rows = visibleCostRows();
+  document.getElementById('cost-breakdown-rows').innerHTML = renderCostRows(rows);
+  document.getElementById('cost-row-count').textContent = costRowCount(rows);
+});
 loadDataset();
-

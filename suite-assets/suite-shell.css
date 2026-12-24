@@ -387,3 +387,30 @@ html.suite-search-open {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+.suite-program:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 8px 0;
+  padding: 8px 12px;
+  border: 1px solid #7596af;
+  border-radius: 10px;
+  background: #14293b;
+  color: #eef6ff;
+  font: 14px/1.4 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.suite-program a { color: #bae6ff; }
+.suite-program button {
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid #7596af;
+  border-radius: 6px;
+  background: #233e55;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.suite-program :focus-visible { outline: 2px solid #bae6ff; outline-offset: 2px; }

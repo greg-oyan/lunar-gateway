@@ -323,6 +323,29 @@ function analysisSettings(settings) {
   return { ...settings, iterations: ANALYSIS_ITERATIONS };
 }
 
+function measureBuyback(inputs, config, baseline, risk, stats, budgetUsd) {
+  const mitigationFraction = budgetUsd / (stats.meanCostUsd + budgetUsd);
+  const result = runJclModel(inputs, {
+    ...config,
+    riskProbabilityMultipliers: {
+      ...config.riskProbabilityMultipliers,
+      [risk.id]: (config.riskProbabilityMultipliers?.[risk.id] ?? 1) * (1 - mitigationFraction),
+    },
+  });
+  const monthsBoughtBack = baseline.meanSlipMonths - result.meanSlipMonths;
+  const grossCostSavedUsd = baseline.mean - result.mean;
+  return {
+    riskId: risk.id,
+    label: risk.title,
+    budgetUsd,
+    mitigationFraction,
+    daysBoughtBack: monthsBoughtBack * DAYS_PER_MONTH,
+    monthsBoughtBack,
+    grossCostSavedUsd,
+    costSavedUsd: grossCostSavedUsd - budgetUsd,
+  };
+}
+
 export function runBuybackAnalysis(inputs, settings = {}, budgetUsd = JCL_DEFAULTS.buybackBudgetUsd) {
   if (!Number.isFinite(budgetUsd) || budgetUsd <= 0) throw new Error('Mitigation budget must be positive');
   const config = analysisSettings(settings);
@@ -330,27 +353,25 @@ export function runBuybackAnalysis(inputs, settings = {}, budgetUsd = JCL_DEFAUL
   return inputs.risks.flatMap((risk) => {
     const stats = baseline.riskStats.get(risk.id);
     if (!risk.onLaunchPath || !stats?.meanSlipMonths || MODEL_DEFAULTS.excludedRiskIds.includes(risk.id)) return [];
-    const mitigationFraction = budgetUsd / (stats.meanCostUsd + budgetUsd);
-    const result = runJclModel(inputs, {
-      ...config,
-      riskProbabilityMultipliers: {
-        ...config.riskProbabilityMultipliers,
-        [risk.id]: (config.riskProbabilityMultipliers?.[risk.id] ?? 1) * (1 - mitigationFraction),
-      },
-    });
-    const monthsBoughtBack = baseline.meanSlipMonths - result.meanSlipMonths;
-    const grossCostSavedUsd = baseline.mean - result.mean;
-    return [{
-      riskId: risk.id,
-      label: risk.title,
-      budgetUsd,
-      mitigationFraction,
-      daysBoughtBack: monthsBoughtBack * DAYS_PER_MONTH,
-      monthsBoughtBack,
-      grossCostSavedUsd,
-      costSavedUsd: grossCostSavedUsd - budgetUsd,
-    }];
+    return [measureBuyback(inputs, config, baseline, risk, stats, budgetUsd)];
   }).sort((left, right) => right.daysBoughtBack - left.daysBoughtBack || right.costSavedUsd - left.costSavedUsd);
+}
+
+export function runRiskMitigationAnalysis(inputs) {
+  const config = analysisSettings({});
+  const baseline = runJclModel(inputs, config);
+  return inputs.risks.map((risk) => {
+    const conditional = !baseline.riskStats.has(risk.id);
+    const scenario = conditional ? {
+      ...config,
+      disabledRiskIds: JCL_DEFAULTS.excludedRiskIds.filter((id) => id !== risk.id),
+    } : config;
+    const reference = conditional ? runJclModel(inputs, scenario) : baseline;
+    return {
+      ...measureBuyback(inputs, scenario, reference, risk, reference.riskStats.get(risk.id), JCL_DEFAULTS.buybackBudgetUsd),
+      conditional,
+    };
+  });
 }
 
 const TORNADO_ASSUMPTIONS = [

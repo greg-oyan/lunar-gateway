@@ -1,0 +1,138 @@
+{
+  "label": "Invented sample data — illustrative example",
+  "sheets": {
+    "structure": [
+      [
+        "id",
+        "name",
+        "parent_id"
+      ],
+      [
+        "NSH",
+        "Northside Hospital — East Wing Expansion",
+        ""
+      ],
+      [
+        "NSH.1",
+        "Design and permits",
+        "NSH"
+      ],
+      [
+        "NSH.2",
+        "Building and utilities",
+        "NSH"
+      ],
+      [
+        "NSH.3",
+        "Clinical fit-out and opening",
+        "NSH"
+      ]
+    ],
+    "cost": [
+      [
+        "id",
+        "wbs_id",
+        "name",
+        "cost_usd"
+      ],
+      [
+        "C-01",
+        "NSH.1",
+        "Design and permit fees",
+        3200000
+      ],
+      [
+        "C-02",
+        "NSH.2",
+        "Structure, building systems and site works",
+        28500000
+      ],
+      [
+        "C-03",
+        "NSH.3",
+        "Clinical rooms, equipment and commissioning",
+        8600000
+      ]
+    ],
+    "schedule": [
+      [
+        "id",
+        "wbs_id",
+        "name",
+        "start_date",
+        "end_date",
+        "duration_days"
+      ],
+      [
+        "S-01",
+        "NSH.1",
+        "Complete design and permitting",
+        "2027-01-11",
+        "2027-07-09",
+        179
+      ],
+      [
+        "S-02",
+        "NSH.2",
+        "Build and connect the east wing",
+        "2027-07-12",
+        "2028-10-27",
+        473
+      ],
+      [
+        "S-03",
+        "NSH.3",
+        "Fit out and commission patient rooms",
+        "2028-10-30",
+        "2029-03-30",
+        151
+      ]
+    ],
+    "risks": [
+      [
+        "id",
+        "wbs_id",
+        "name",
+        "likelihood",
+        "impact",
+        "mitigation"
+      ],
+      [
+        "R-01",
+        "NSH.2",
+        "Utility tie-in disrupts hospital operations",
+        3,
+        5,
+        "Agree on outage windows and test temporary service."
+      ],
+      [
+        "R-02",
+        "NSH.3",
+        "Long-lead equipment arrives after room turnover",
+        3,
+        4,
+        "Confirm supplier dates before releasing fit-out packages."
+      ]
+    ],
+    "documents": [
+      [
+        "id",
+        "wbs_id",
+        "title",
+        "reference"
+      ],
+      [
+        "D-01",
+        "NSH.1",
+        "East wing design brief",
+        "Fictional document register entry; no file provided."
+      ],
+      [
+        "D-02",
+        "NSH.3",
+        "Clinical commissioning checklist",
+        "Fictional document register entry; no file provided."
+      ]
+    ]
+  }
+}

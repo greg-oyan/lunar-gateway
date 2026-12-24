@@ -65,6 +65,10 @@
     </header>
 
     <main id="workspace" class="workspace">
+      <figure class="station-picture">
+        <img src="../Gateway_Thumbnail.png" width="2821" height="1806" alt="Lunar Gateway’s stacked modules and solar arrays with the Moon behind them" />
+        <figcaption>Lunar Gateway as shown in the suite’s 3D simulation.</figcaption>
+      </figure>
       <aside class="nav-zone" aria-label="WBS navigation">
         <h2 class="sr-only">Program structure</h2>
 
@@ -108,6 +112,10 @@
         </div>
 
         <nav id="tree" class="tree" aria-label="Work breakdown structure"></nav>
+        <div class="draft-summary-controls">
+          <button id="draftSummaryToggle" class="toolbar-button" type="button" aria-pressed="false">Show draft one-line summaries (pending Greg's review)</button>
+          <p id="draftSummaryStatus" role="status"></p>
+        </div>
 
         <section id="structureView" class="structure-view" aria-label="WBS structure visualization" hidden>
           <div class="structure-view__summary">

@@ -272,6 +272,7 @@ export async function buildRiskManifest() {
     const likelihood = Number(row.likelihood) || 0;
     const impact = Number(row.consequence) || 0;
     const priority = Number(row.risk_score) || 0;
+    const lastReviewDate = row.last_review_date;
 
     if (priority !== likelihood * impact) {
       throw new Error(
@@ -289,6 +290,10 @@ export async function buildRiskManifest() {
       owner: row.owner,
       mitigation: row.mitigation,
       status: row.status,
+      lastReviewDate,
+      reviewHistory: lastReviewDate ? [{
+        date: lastReviewDate, likelihood, impact, priority, status: row.status, source: 'register_baseline',
+      }] : [],
       description: row.description,
       tags: curated.tags,
       plainLanguage: curated.plainLanguage,

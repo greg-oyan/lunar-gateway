@@ -11,6 +11,10 @@ import {
   readSharedContext,
   resolveScope,
 } from '../suite-assets/suite-context.js';
+import { createDemoModel, shiftDate } from '../suite-assets/demo-scenario.js';
+import {
+  connectDemoSync, demoQuery, DEMO_DAYS_PER_MONTH, MAX_DEMO_DAYS, readDemoQuery, readDemoScenario, syncDemoUrl,
+} from '../suite-assets/demo-sync.js';
 
 const DATA_URL = './data/gateway-schedule.json';
 const CROSSWALK_URL = '../suite-assets/data/gateway-crosswalk.json';
@@ -25,6 +29,8 @@ const detailPanel = document.getElementById('detailPanel');
 const detailHeading = document.getElementById('detailHeading');
 const detailSubtitle = document.getElementById('detailSubtitle');
 const detailContent = document.getElementById('detailContent');
+const demoPanel = document.getElementById('demoPanel');
+const DAY_MS = 86_400_000;
 
 // The six dates that anchor the chart's Key set alongside every phase's
 // curated keyMilestoneIds. No other milestone id list exists in the app;
@@ -48,7 +54,16 @@ const state = {
   milestoneDensity: 'key',
   crosswalk: null,
   sharedContext: {},
+  demoModel: null,
+  demoProjection: null,
+  demoError: false,
 };
+
+let drag = null;
+const publishDemo = connectDemoSync((scenario) => {
+  if (!state.demoModel || drag) return;
+  setDemo(scenario?.taskId, scenario?.slipDays || 0);
+});
 
 function escapeHtml(value) {
   return String(value ?? '')
@@ -247,6 +262,7 @@ function syncUrlState() {
     phase: shouldPersistSelection ? (milestone ? milestone.phaseId : phase?.id || '') : '',
     task: state.selection?.type === 'task' ? state.selection.id : '',
   });
+  if (state.demoModel) syncDemoUrl(state.demoProjection?.scenario, { ownsModule: Boolean(state.demoProjection) });
 }
 
 function resolveInitialSelection() {
@@ -407,7 +423,9 @@ function getScopedMilestoneCount() {
 
 function getTimelineMetrics() {
   const minTime = dateValue(state.data.timeline.start);
-  const maxTime = dateValue(state.data.timeline.end);
+  const latestMilestone = Math.max(...[...(state.demoProjection?.affectedMilestones.values() || [])]
+    .map(({ shiftedDate }) => dateValue(shiftedDate)));
+  const maxTime = Math.max(dateValue(state.data.timeline.end), latestMilestone);
   const total = maxTime - minTime;
   return { minTime, maxTime, total };
 }
@@ -446,11 +464,15 @@ function buildLaneMilestones(phase, visibleMilestones) {
   return visibleMilestones
     .filter((milestone) => milestone.phaseId === phase.id)
     .map((milestone) => {
+      const shifted = state.demoProjection?.affectedMilestones.get(milestone.id);
+      const date = shifted?.shiftedDate || milestone.date;
+      const label = shifted ? `${milestone.shortName}, ${date} (+${shifted.days} days)` : `${milestone.shortName}, ${milestone.dateLabel}`;
       const classes = [
         'lane-milestone',
         `lane-milestone--${milestone.tone || 'brand'}`,
         keyIds.has(milestone.id) ? 'lane-milestone--key' : '',
         selectedMilestone?.id === milestone.id ? 'lane-milestone--active' : '',
+        shifted ? 'lane-milestone--shifted' : '',
       ]
         .filter(Boolean)
         .join(' ');
@@ -461,9 +483,10 @@ function buildLaneMilestones(phase, visibleMilestones) {
           type="button"
           data-select-type="milestone"
           data-select-id="${escapeHtml(milestone.id)}"
-          style="left:${getTimelinePosition(milestone.date)}%;"
-          aria-label="${escapeHtml(`${milestone.shortName}, ${milestone.dateLabel}`)}"
-          title="${escapeHtml(`${milestone.shortName}, ${milestone.dateLabel}`)}"
+          style="left:${getTimelinePosition(date)}%;"
+          data-schedule-date="${date}"
+          aria-label="${escapeHtml(label)}"
+          title="${escapeHtml(label)}"
           aria-pressed="${String(selectedMilestone?.id === milestone.id)}"
         ><span class="lane-milestone__diamond" aria-hidden="true"></span></button>
       `;
@@ -569,10 +592,20 @@ function getTaskNeighbors(task) {
 function buildDependencyTimeline(task) {
   if (!task) return '';
   const { upstream, downstream } = getTaskNeighbors(task);
-  const tasks = [...upstream.map((item) => item.task), task, ...downstream.map((item) => item.task)];
+  const originals = [...upstream.map((item) => item.task), task, ...downstream.map((item) => item.task)];
+  const tasks = originals.map((item) => {
+    const days = state.demoProjection?.taskSlips.get(item.id) || 0;
+    return days ? { ...item, startDate: shiftDate(item.startDate, days), endDate: shiftDate(item.endDate, days), days } : item;
+  });
   const tasksByRow = new Map(tasks.map((item, index) => [item.id, index]));
-  const start = Math.min(...tasks.map((item) => dateValue(item.startDate)));
-  const end = Math.max(...tasks.map((item) => dateValue(item.endDate)));
+  const shownSlip = state.demoProjection?.scenario.taskId === task.id ? state.demoProjection.scenario.slipDays : 0;
+  const start = Math.min(...originals.map((item) => dateValue(item.startDate)));
+  const end = Math.max(
+    Math.max(...originals.map((item) => dateValue(item.endDate))) + (state.demoModel ? Math.max(120, shownSlip + 30) * DAY_MS : 0),
+    ...tasks.map((item) => dateValue(item.endDate)),
+  );
+  const daysInView = (end - start) / DAY_MS;
+  const current = tasks.find(({ id }) => id === task.id);
   const x = (date) => 4 + 92 * (dateValue(date) - start) / (end - start || 1);
   const y = (item) => 100 * (tasksByRow.get(item.id) + 0.5) / tasks.length;
   const dependencyPath = (from, to, type) => {
@@ -585,7 +618,7 @@ function buildDependencyTimeline(task) {
   };
 
   return `
-    <section class="dependency-timeline" aria-label="Selected task dependencies">
+    <section class="dependency-timeline" aria-label="Selected task dependencies" data-days-in-view="${daysInView}">
       <div class="dependency-timeline__heading">
         <h3>Task dependency timeline</h3>
         <span class="dependency-slack">${escapeHtml(formatSlack(task))}</span>
@@ -596,12 +629,20 @@ function buildDependencyTimeline(task) {
           const left = x(item.startDate);
           const width = x(item.endDate) - left;
           return `
-            <div class="dependency-timeline__row">
-              <span class="mono">${escapeHtml(item.id)}</span>
+            <div class="dependency-timeline__row" data-dependency-task="${escapeHtml(item.id)}" data-schedule-start="${item.startDate}">
+              <span class="mono">${escapeHtml(item.id)}${item.days ? `<span class="demo-task-slip"> +${item.days}d</span>` : ''}</span>
               <div class="dependency-timeline__track">
-                <span class="dependency-timeline__bar${item.id === task.id ? ' is-selected' : ''}${width ? '' : ' is-milestone'}"
-                  title="${escapeHtml(`${item.name}: ${item.startDate} to ${item.endDate}`)}"
-                  style="left:${left}%;width:${width}%"></span>
+                ${item.days ? `<span class="dependency-timeline__bar demo-baseline-bar" aria-hidden="true"
+                  style="left:${x(state.tasksById.get(item.id).startDate)}%;width:${width}%"></span>` : ''}
+                ${item.id === task.id && state.demoModel
+                  ? `<button class="dependency-timeline__bar is-selected demo-drag-bar${width ? '' : ' is-milestone'}"
+                      type="button" role="slider" aria-label="Delay selected task" aria-valuemin="0" aria-valuemax="${MAX_DEMO_DAYS}"
+                      aria-valuenow="${shownSlip}" aria-valuetext="${shownSlip} days of delay" data-demo-drag
+                      title="${escapeHtml(`${item.name}: ${item.startDate} to ${item.endDate}`)}"
+                      style="left:${left}%;width:${width}%"></button>`
+                  : `<span class="dependency-timeline__bar${item.id === task.id ? ' is-selected' : ''}${width ? '' : ' is-milestone'}${item.days ? ' is-shifted' : ''}"
+                      title="${escapeHtml(`${item.name}: ${item.startDate} to ${item.endDate}`)}"
+                      style="left:${left}%;width:${width}%"></span>`}
               </div>
             </div>`;
         }).join('')}
@@ -609,10 +650,17 @@ function buildDependencyTimeline(task) {
           <defs><marker id="dependency-arrow" markerWidth="5" markerHeight="5" refX="5" refY="2.5" orient="auto">
             <path d="M0 0 L5 2.5 L0 5 Z" fill="currentColor"></path>
           </marker></defs>
-          ${upstream.map((item) => dependencyPath(item.task, task, item.type)).join('')}
-          ${downstream.map((item) => dependencyPath(task, item.task, item.type)).join('')}
+          ${upstream.map((item) => dependencyPath(tasks[tasksByRow.get(item.task.id)], current, item.type)).join('')}
+          ${downstream.map((item) => dependencyPath(current, tasks[tasksByRow.get(item.task.id)], item.type)).join('')}
         </svg>
       </div>
+      ${state.demoModel ? `<div class="demo-controls" role="group" aria-label="Selected task delay">
+        <button type="button" data-demo-adjust="-30">−1 mo</button>
+        <button type="button" data-demo-adjust="30">+1 mo</button>
+        <button type="button" data-demo-adjust="90">+3 mo</button>
+        <button type="button" data-demo-adjust="reset">Reset</button>
+        <span>Drag the bar or use its arrow keys. 1 demo month = 30 days.</span>
+      </div>` : ''}
     </section>`;
 }
 
@@ -850,6 +898,144 @@ function renderDetail() {
   detailContent.innerHTML = '';
 }
 
+function renderCostCurve(scenario) {
+  const { baselineByYear, shiftedByYear } = scenario;
+  const max = Math.max(1, ...shiftedByYear.map(({ amountUsd }) => amountUsd), ...baselineByYear.map(({ amountUsd }) => amountUsd));
+  const x = (index) => 44 + index * 372 / Math.max(1, baselineByYear.length - 1);
+  const points = (series) => series.map(({ amountUsd }, index) => x(index) + ',' + (154 - amountUsd * 130 / max)).join(' ');
+  const money = (usd) => '$' + Math.round(usd / 1e6).toLocaleString('en-US') + 'M';
+  return [
+    '<h3>Cost Curve Shift</h3>',
+    '<svg class="demo-cost-curve" viewBox="0 0 432 182" role="img" aria-labelledby="demo-cost-title">',
+    '<title id="demo-cost-title">Baseline versus shifted annual Gateway spending</title>',
+    '<path d="M44 24V154H416" class="demo-cost-axis" />',
+    '<text x="39" y="25" text-anchor="end">' + money(max) + '</text>',
+    '<text x="39" y="154" text-anchor="end">$0</text>',
+    baselineByYear.map(({ fy }, i) => i % 3 === 0 || i === baselineByYear.length - 1
+      ? '<text x="' + x(i) + '" y="174" text-anchor="middle">' + escapeHtml(fy) + '</text>' : '').join(''),
+    '<polyline class="demo-cost-baseline" data-demo-series="baseline" points="' + points(baselineByYear) + '" />',
+    '<polyline class="demo-cost-shifted" data-demo-series="shifted" points="' + points(shiftedByYear) + '" /></svg>',
+    '<p class="demo-cost-legend"><span>Baseline (dashed)</span><span>Shifted (solid)</span></p>',
+    '<details><summary>Annual amounts</summary><table><thead><tr><th scope="col">Fiscal year</th><th scope="col">Baseline</th><th scope="col">Shifted</th></tr></thead><tbody>',
+    baselineByYear.map(({ fy, amountUsd }, index) => '<tr><th scope="row">' + escapeHtml(fy) + '</th><td>' + money(amountUsd) +
+      '</td><td>' + money(shiftedByYear[index].amountUsd) + '</td></tr>').join(''),
+    '</tbody></table></details>',
+  ].join('');
+}
+
+function renderDemoPanel() {
+  const projection = state.demoProjection;
+  if (!projection) {
+    const task = state.tasksById.get('T-044');
+    demoPanel.innerHTML = state.demoError ? '<p>Cost phasing is unavailable. The baseline schedule is unchanged.</p>'
+      : state.demoModel && !getSelectedTask() && task
+        ? '<p>Try the connected demo: <button class="text-action" type="button" data-select-type="task" data-select-id="T-044">PPE Pre-Shipment Review</button></p>'
+        : '';
+    return;
+  }
+  const { scenario, launchDate, shiftedLaunchDate, phasedWbsId, affectedMilestones } = projection;
+  const { taskId, taskName, moduleKey, slipDays, launchSlipDays, affectedTaskCount, costDeltaM } = scenario;
+  const href = moduleKey ? buildSuiteHref('simulation', { ...demoQuery(scenario), from: 'schedule' }) : '';
+  demoPanel.innerHTML = [
+    '<section aria-label="Schedule slip scenario"><h3>Schedule slip scenario</h3>',
+    '<p><strong>' + escapeHtml(taskName) + ' · +' + slipDays + ' days</strong></p>',
+    '<p>' + pluralize(affectedTaskCount, 'downstream task') + ' shifted · ' + pluralize(affectedMilestones.size, 'milestone') + ' shifted</p>',
+    '<p>Launch slip: +' + launchSlipDays + ' days · ' + launchDate + (launchSlipDays ? ' → ' + shiftedLaunchDate : ' (unchanged)') + '</p>',
+    '<p>Modelled cost delta: +$' + costDeltaM.toFixed(2) + ' million</p>',
+    href ? '<p><a class="demo-station-link" href="' + escapeHtml(href) + '">View affected module on 3D Station</a> · ' + escapeHtml(moduleKey) + '</p>'
+      : '<p>No 3D station module is mapped to this task.</p>',
+    getSelectedTask()?.id !== taskId ? '<p><button type="button" data-select-type="task" data-select-id="' + escapeHtml(taskId) + '">Open delayed task</button> <button type="button" data-demo-adjust="reset">Reset</button></p>' : '',
+    affectedMilestones.size ? '<details><summary>Shifted milestones</summary><ul>' +
+      [...affectedMilestones.values()].map(({ shortName, date, shiftedDate }) =>
+        '<li>' + escapeHtml(shortName) + ' · ' + date + ' → ' + shiftedDate + '</li>').join('') + '</ul></details>' : '',
+    renderCostCurve(scenario),
+    '<p class="demo-method">Illustrative: ' + (phasedWbsId ? 'WBS ' + escapeHtml(phasedWbsId) +
+      ' spend moves by the selected delay, spread evenly within each fiscal year. ' : 'No task phasing is available. ') +
+      'Only launch slippage adds cost, using the Stage 3 continuing-burn assumption.</p></section>',
+  ].join('');
+}
+
+function setDemo(taskId, days, { persist = false, preview = false, focus } = {}) {
+  if (!state.demoModel) return;
+  const value = Math.max(0, Math.min(MAX_DEMO_DAYS, Math.round(days)));
+  state.demoProjection = value && taskId ? state.demoModel(taskId, value) : null;
+  if (persist) publishDemo(state.demoProjection?.scenario ?? null);
+  renderTimeline();
+  renderDemoPanel();
+  if (!preview) {
+    syncUrlState();
+    const scenario = state.demoProjection?.scenario;
+    document.getElementById('demoAnnouncement').textContent = scenario
+      ? scenario.slipDays + ' days of task delay; ' + scenario.launchSlipDays + ' days of launch slip.' : 'Schedule slip reset.';
+  }
+  if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
+}
+
+async function loadDemoModel(query) {
+  try {
+    const response = await fetch('../cost/data/gateway-cost.json');
+    if (!response.ok) throw new Error('Cost phasing unavailable');
+    state.demoModel = createDemoModel(state.data, await response.json(), state.crosswalk);
+    const saved = readDemoScenario();
+    const initial = query || saved;
+    if (initial && state.tasksById.has(initial.taskId)) {
+      if (query || !getSelectedTask()) state.selection = { type: 'task', id: initial.taskId };
+      state.demoProjection = state.demoModel(initial.taskId, initial.slipDays);
+      if (query && (saved?.taskId !== query.taskId || saved.slipDays !== query.slipDays)) publishDemo(state.demoProjection.scenario);
+    }
+    renderApp();
+  } catch {
+    state.demoError = true;
+    renderDemoPanel();
+  }
+}
+
+function selectedSlip(task) {
+  const scenario = state.demoProjection?.scenario;
+  return scenario && task?.id === scenario.taskId ? scenario.slipDays : 0;
+}
+
+timelineChart.addEventListener('pointerdown', (event) => {
+  const handle = event.target.closest('[data-demo-drag]');
+  if (!handle || !event.isPrimary || event.button !== 0) return;
+  const task = getSelectedTask();
+  if (!task) return;
+  const width = handle.parentElement.getBoundingClientRect().width;
+  const { daysInView } = handle.closest('.dependency-timeline').dataset;
+  drag = {
+    pointerId: event.pointerId, taskId: task.id, x: event.clientX, start: selectedSlip(task),
+    daysPerPixel: Number(daysInView) / (width * 0.92), previous: state.demoProjection, moved: false,
+  };
+  timelineChart.setPointerCapture(event.pointerId);
+});
+
+timelineChart.addEventListener('pointermove', (event) => {
+  if (event.pointerId !== drag?.pointerId) return;
+  if (!drag.moved && Math.abs(event.clientX - drag.x) < 4) return;
+  drag.moved = true;
+  const days = Math.max(0, Math.min(MAX_DEMO_DAYS, Math.round(drag.start + (event.clientX - drag.x) * drag.daysPerPixel)));
+  if (days === drag.days) return;
+  drag.days = days;
+  setDemo(drag.taskId, days, { preview: true });
+});
+
+function finishDrag(event) {
+  if (event.pointerId !== drag?.pointerId) return;
+  const { moved, taskId, days, previous } = drag;
+  drag = null;
+  if (!moved) return;
+  if (event.type !== 'pointerup') {
+    setDemo(previous?.scenario.taskId, previous?.scenario.slipDays || 0);
+    return;
+  }
+  const snapped = Math.round(days / DEMO_DAYS_PER_MONTH) * DEMO_DAYS_PER_MONTH;
+  setDemo(taskId, snapped, { persist: true, focus: '[data-demo-drag]' });
+}
+
+timelineChart.addEventListener('pointerup', finishDrag);
+timelineChart.addEventListener('pointercancel', finishDrag);
+timelineChart.addEventListener('lostpointercapture', finishDrag);
+
 function renderApp() {
   appTitle.textContent = 'Schedule Explorer';
   appSubtitle.textContent = 'Visual schedule map of Gateway across major phases and milestone dates.';
@@ -863,6 +1049,7 @@ function renderApp() {
 
   buildStageOverview();
   renderTimeline();
+  renderDemoPanel();
   renderDetail();
   syncUrlState();
   syncSuiteNavigation();
@@ -935,15 +1122,18 @@ async function loadData() {
   }
 
   const data = await response.json();
+  const demoRequest = readDemoQuery();
   state.data = data;
   state.crosswalk = crosswalk;
   state.sharedContext = readSharedContext();
+  if (demoRequest) delete state.sharedContext.module;
   buildMaps(data);
   state.activeDriverId = data.defaultDriverId;
   state.selection = resolveInitialSelection();
   syncActiveDriver(state.selection);
 
   renderApp();
+  loadDemoModel(demoRequest);
 }
 
 function renderError(error) {
@@ -960,6 +1150,16 @@ function renderError(error) {
 }
 
 document.body.addEventListener('click', (event) => {
+  const adjust = event.target.closest('[data-demo-adjust]');
+  if (adjust) {
+    const task = getSelectedTask();
+    const value = adjust.dataset.demoAdjust;
+    setDemo(task?.id, value === 'reset' ? 0 : selectedSlip(task) + Number(value), {
+      persist: true,
+      focus: '[data-demo-adjust="' + value + '"]',
+    });
+    return;
+  }
   const actionTarget = event.target.closest('[data-action]');
   if (actionTarget) {
     handleAction(actionTarget);
@@ -979,6 +1179,14 @@ document.body.addEventListener('click', (event) => {
 });
 
 document.body.addEventListener('keydown', (event) => {
+  if (event.target.matches('[data-demo-drag]') && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) {
+    const task = getSelectedTask();
+    const forward = event.key === 'ArrowRight' || event.key === 'ArrowUp';
+    const days = event.key === 'Home' ? 0 : event.key === 'End' ? MAX_DEMO_DAYS : selectedSlip(task) + (forward ? DEMO_DAYS_PER_MONTH : -DEMO_DAYS_PER_MONTH);
+    event.preventDefault();
+    setDemo(task.id, days, { persist: true, focus: '[data-demo-drag]' });
+    return;
+  }
   if (event.key !== 'Enter' && event.key !== ' ') return;
   const selectionTarget = event.target.closest('[data-select-type]');
   if (!selectionTarget) return;

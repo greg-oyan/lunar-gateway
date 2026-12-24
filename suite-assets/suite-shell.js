@@ -3,6 +3,7 @@
 // owns each result. Loaded by every page through applySuiteNav().
 
 import { buildSuiteHref, compareWbsId } from './suite-context.js';
+import { SAMPLE_LABEL, saveProgram, watchProgram } from './program-loader.js';
 
 const ASSET_BASE = new URL('.', import.meta.url);
 const DATA_URLS = {
@@ -546,11 +547,58 @@ function labelTriggers() {
   });
 }
 
+function initProgramBanner() {
+  const nav = document.querySelector('.suite-nav');
+  const dock = document.querySelector('#suite-dock .suite-dock__panel');
+  const launch = document.querySelector('#launch .launch-suite');
+  if (!nav && !dock && !launch) return;
+  const onOverview = Boolean(document.getElementById('programPreview'));
+  const banners = [nav, dock, launch].filter(Boolean).map((host) => {
+    const banner = document.createElement('aside');
+    banner.className = 'suite-program';
+    banner.setAttribute('aria-label', 'Active program');
+    if (host === nav) host.after(banner);
+    else host.prepend(banner);
+    return banner;
+  });
+  watchProgram((program) => {
+    for (const banner of banners) {
+      const hadFocus = banner.contains(document.activeElement);
+      banner.hidden = !program;
+      banner.replaceChildren();
+      if (!program) {
+        if (hadFocus) (document.getElementById('programLoaderTitle') || nav?.querySelector('[aria-current="page"]') ||
+          banner.closest('details')?.querySelector('summary') || document.getElementById('launch-start'))?.focus();
+        continue;
+      }
+      const label = document.createElement('span');
+      label.textContent = 'Active Overview program: ' + program.name +
+        (program.kind === 'sample' ? ' · ' + SAMPLE_LABEL : ' · Stored locally');
+      banner.append(label);
+      if (!onOverview) {
+        const link = document.createElement('a');
+        link.href = buildSuiteHref('overview');
+        link.textContent = 'Open preview';
+        banner.append(link);
+      }
+      const reset = document.createElement('button');
+      reset.type = 'button';
+      reset.textContent = 'Return to Lunar Gateway';
+      reset.addEventListener('click', () => {
+        try { saveProgram(null); }
+        catch { label.textContent = 'Could not clear the program. Check your browser storage settings.'; }
+      });
+      banner.append(reset);
+    }
+  });
+}
+
 function init() {
   if (window.__gatewaySuiteShell) return;
   window.__gatewaySuiteShell = true;
   ensureStylesheet();
   labelTriggers();
+  initProgramBanner();
   // On small screens the nav is a swipeable row; start it on the current app.
   const links = document.querySelector('.suite-nav__links');
   const active = links?.querySelector('[aria-current="page"]');

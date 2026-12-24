@@ -511,6 +511,19 @@
     #assembly a, #sim-fallback a { color: #9fdbff; }
     #tour-source { color: #9fdbff; font: 12px/1.8 system-ui,sans-serif; }
     #sim-view-note { color: #fff0cb; font: 12px/1.4 system-ui,sans-serif; margin-top: 7px; }
+    #demo-slip {
+      position: fixed; z-index: 82; top: 14px; left: 50%; transform: translateX(-50%);
+      width: max-content; max-width: calc(100vw - 28px); box-sizing: border-box;
+      padding: 10px 12px; background: #162132; border: 1px solid #eda75c; border-radius: 14px;
+      color: #fff0d9; font: 13px/1.4 system-ui,sans-serif;
+    }
+    #demo-slip p { margin: 0 0 6px; max-width: 52ch; }
+    #demo-slip button {
+      font: inherit; color: inherit; background: #243b56; border: 1px solid #8195a9;
+      border-radius: 6px; padding: 4px 8px; min-height: 28px; margin-right: 4px; cursor: pointer;
+    }
+    #demo-slip button:focus-visible { outline: 2px solid #ffd391; outline-offset: 2px; }
+    @media (max-width: 720px) { #demo-slip { top: auto; bottom: 108px; } }
     #cam-pole, #cam-scale { color: #a8d5f1; }
     #cam-pole[aria-pressed=true], #cam-scale[aria-pressed=true] { border-color: #e6b46b; color: #ffe4a8; }
     #sim-fallback {
@@ -544,6 +557,9 @@
       transition: transform 0.38s cubic-bezier(0.25,0.46,0.45,0.94);
     }
     #info.show { transform: translateX(0); }
+    @media (max-width: 720px) {
+      #info[data-demo-highlighted] { max-height: 38dvh; overflow: auto; }
+    }
     .i-head  { display:flex; justify-content:space-between; align-items:flex-start; }
     .i-abbr  { font-size:12px; letter-spacing:4px; color:#3090b8; margin-bottom:5px; line-height:1; }
     .i-name  { font-size:20px; color:#72c0e8; line-height:1.3; }
@@ -740,6 +756,12 @@
     <div id="sim-view-note" role="status" hidden></div>
   </div>
 
+  <aside id="demo-slip" aria-label="Active schedule slip" hidden>
+    <p id="demo-slip-text" role="status"></p>
+    <button id="demo-slip-dismiss" type="button">Dismiss details</button>
+    <button id="demo-slip-reset" type="button">Reset slip</button>
+  </aside>
+
   <details id="assembly" hidden>
     <summary>Build timeline &amp; lenses</summary>
     <div class="assembly-body">
@@ -863,6 +885,7 @@
     import { applySuiteNav, buildSuiteHref, loadSuiteCrosswalk, mergeQueryState, readSharedContext } from './suite-assets/suite-context.js';
     import { loadOrbit } from './suite-assets/nrho.js';
     import { setupAssembly } from './suite-assets/simulation-assembly.js';
+    import { connectDemoSync, readDemoQuery, readDemoScenario, syncDemoUrl } from './suite-assets/demo-sync.js';
 
     // Surface any uncaught JS/promise errors in the loading screen
     // so a frozen blank screen becomes a diagnosable message.
@@ -878,6 +901,46 @@
     // ═══════════════════════════════════════════════════════════════
     window.__TOUR_MODE__ = false;
     let _simStarted = false;
+
+    const requestedDemo = readDemoQuery();
+    let demoScenario = null;
+    let demoCollapsed = false;
+    let demoRevision = 0;
+    let applyDemoSelection = () => {};
+    const demoPill = document.getElementById('demo-slip');
+    const demoText = document.getElementById('demo-slip-text');
+    const demoDismiss = document.getElementById('demo-slip-dismiss');
+
+    function renderDemoPill() {
+      demoPill.hidden = !demoScenario || !_simStarted;
+      if (!demoScenario) { demoText.textContent = ''; return; }
+      const { taskName, moduleKey, slipDays, launchSlipDays, costDeltaM } = demoScenario;
+      const module = moduleKey === 'MHC' ? 'HALO (MHC)' : moduleKey || 'No mapped module';
+      demoText.textContent = taskName + ' · +' + slipDays + ' days · ' + module
+        + ' · Launch +' + launchSlipDays + ' days · Modelled cost +$' + costDeltaM.toFixed(2) + 'M';
+      demoText.hidden = demoCollapsed;
+      demoDismiss.textContent = demoCollapsed ? 'Show slip details' : 'Dismiss details';
+    }
+
+    function setDemoScenario(scenario) {
+      demoRevision += 1;
+      const previous = demoScenario;
+      demoScenario = scenario;
+      demoCollapsed = false;
+      applyDemoSelection(previous?.moduleKey);
+      syncDemoUrl(scenario, { ownsModule: Boolean(scenario || previous) });
+      renderDemoPill();
+    }
+
+    const publishDemo = connectDemoSync(setDemoScenario);
+    demoDismiss.addEventListener('click', () => {
+      demoCollapsed = !demoCollapsed;
+      renderDemoPill();
+    });
+    document.getElementById('demo-slip-reset').addEventListener('click', () => {
+      setDemoScenario(publishDemo(null));
+      (document.getElementById('assembly')?.hidden ? launchStartBtn : document.querySelector('#assembly summary'))?.focus();
+    });
 
     const launchEl = document.getElementById('launch');
     const launchStartBtn = document.getElementById('launch-start');
@@ -994,7 +1057,7 @@
     }
 
     function syncSimulationUrl() {
-      mergeQueryState({ module: selKey || '' });
+      mergeQueryState({ module: demoScenario?.moduleKey || selKey || '' });
     }
 
     function renderModuleLinks(key) {
@@ -1826,7 +1889,9 @@
     }
 
     const moduleTints = new Map();
+    const assemblyVisibility = new Map();
     function paintModules() {
+      let highlighted = '';
       for (const mesh of clickables) {
         const { moduleKey, natural } = mesh.userData;
         if (!natural) continue;
@@ -1847,7 +1912,15 @@
           material.emissiveIntensity = natural.intensity;
           if (selected) { material.emissive.set(0x1778c2); material.emissiveIntensity = 0.62; }
         }
+        if (demoScenario?.moduleKey === moduleKey) {
+          material.emissive.set(0xff890a);
+          material.emissiveIntensity = 1.25;
+          highlighted = moduleKey;
+        }
       }
+      const info = document.getElementById('info');
+      if (highlighted) info.dataset.demoHighlighted = highlighted;
+      else delete info.dataset.demoHighlighted;
     }
     function selectModule(key) {
       if(key===selKey){ selKey=null; paintModules(); document.getElementById('info').classList.remove('show'); renderModuleLinks(null); return; }
@@ -1924,9 +1997,11 @@
       let repaint = false;
       for (const { key, visible, color } of modules) {
         const group = moduleGroups.get(key);
-        if (group.visible !== visible) {
-          group.visible = visible;
-          if (!visible && selKey === key) selectModule(key);
+        assemblyVisibility.set(key, visible);
+        const displayed = visible || demoScenario?.moduleKey === key;
+        if (group.visible !== displayed) {
+          group.visible = displayed;
+          if (!displayed && selKey === key) selectModule(key);
         }
         if (moduleTints.get(key) !== color) { moduleTints.set(key,color); repaint=true; }
       }
@@ -2190,8 +2265,22 @@
     // ═══════════════════════════════════════════════════════════════
     setLoad(100,'Launching simulation…');
     setTimeout(hideLoading, 380);
-    if(requestedContext.module && MODS[requestedContext.module]){
-      setTimeout(()=>selectModule(requestedContext.module), 460);
+    applyDemoSelection = (previous) => {
+      const key = demoScenario?.moduleKey;
+      if (previous && previous !== key && moduleGroups.has(previous)) {
+        moduleGroups.get(previous).visible = assemblyVisibility.get(previous) ?? true;
+        if (selKey === previous) selectModule(previous);
+      }
+      if (moduleGroups.has(key)) {
+        moduleGroups.get(key).visible = true;
+        if (selKey !== key) selectModule(key);
+      }
+      paintModules();
+    };
+    if(demoScenario) {
+      applyDemoSelection();
+    } else if(!requestedDemo && requestedContext.module && MODS[requestedContext.module]){
+      setTimeout(()=>{ if (!demoScenario && requestedContext.module !== selKey) selectModule(requestedContext.module); }, 460);
     } else {
       syncSuiteLinks();
     }
@@ -2310,6 +2399,7 @@
     function startFromLaunch(isTour) {
       if (_simStarted) return;
       _simStarted = true;
+      renderDemoPill();
 
       window.__TOUR_MODE__ = !!isTour;
       if (launchEl) launchEl.classList.add('out');
@@ -2330,6 +2420,30 @@
 
     if (launchStartBtn) launchStartBtn.addEventListener('click', () => startFromLaunch(false));
     if (launchTourBtn) launchTourBtn.addEventListener('click', () => startFromLaunch(true));
+
+    async function loadDemoScenario() {
+      const request = requestedDemo;
+      const saved = readDemoScenario();
+      if (!request || (saved?.taskId === request.taskId && saved.slipDays === request.slipDays)) {
+        if (saved) setDemoScenario(saved);
+        return;
+      }
+      const revision = demoRevision;
+      try {
+        const [{ createDemoModel }, schedule, cost, crosswalk] = await Promise.all([
+          import('./suite-assets/demo-scenario.js'),
+          fetch('./schedule/data/gateway-schedule.json').then((response) => response.json()),
+          fetch('./cost/data/gateway-cost.json').then((response) => response.json()),
+          loadSuiteCrosswalk('./suite-assets/data/gateway-crosswalk.json'),
+        ]);
+        if (revision !== demoRevision) return;
+        const projected = createDemoModel(schedule, cost, crosswalk)(request.taskId, request.slipDays);
+        setDemoScenario(projected ? publishDemo(projected.scenario) : null);
+      } catch {
+        if (revision === demoRevision) syncDemoUrl(null);
+      }
+    }
+    loadDemoScenario();
 
   </script>
 </body>

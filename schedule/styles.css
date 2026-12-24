@@ -2183,6 +2183,160 @@ details > summary::-webkit-details-marker {
   vector-effect: non-scaling-stroke;
 }
 
+.demo-controls,
+.demo-cost-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+#demoAnnouncement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.demo-controls {
+  margin-top: 12px;
+}
+
+.demo-controls button,
+.demo-panel button:not(.text-action) {
+  min-height: 36px;
+  padding: 4px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface-strong);
+  color: var(--ink);
+}
+
+.demo-controls span,
+.demo-method {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+.dependency-timeline__bar.demo-drag-bar,
+.dependency-timeline__bar.demo-drag-bar.is-milestone {
+  min-width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  transform: translateY(-50%);
+  touch-action: none;
+  cursor: grab;
+  z-index: 1;
+}
+
+.demo-drag-bar:active {
+  cursor: grabbing;
+}
+
+.demo-drag-bar::before {
+  position: absolute;
+  inset: 7px 0;
+  content: '';
+  border-radius: 4px;
+  background: var(--copper);
+}
+
+.demo-drag-bar.is-milestone::before {
+  inset: 7px auto 7px 0;
+  width: 10px;
+  border-radius: 1px;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.dependency-timeline__bar.demo-baseline-bar {
+  background: transparent;
+  border: 1px dashed var(--ink-soft);
+}
+
+.dependency-timeline__bar.is-shifted,
+.lane-milestone--shifted .lane-milestone__diamond {
+  background: var(--copper);
+}
+
+.demo-task-slip {
+  color: var(--copper);
+  font-weight: 700;
+}
+
+.demo-panel:not(:empty) {
+  margin: 0 24px 24px;
+  padding: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+}
+
+.demo-panel h3 {
+  margin: 8px 0;
+}
+
+.demo-panel p {
+  margin: 8px 0;
+}
+
+.demo-station-link {
+  color: var(--brand-strong);
+  text-underline-offset: 0.2em;
+}
+
+.demo-panel summary {
+  cursor: pointer;
+}
+
+.demo-cost-curve {
+  display: block;
+  width: min(100%, 650px);
+}
+
+.demo-cost-curve text {
+  fill: var(--ink);
+  font-size: 10px;
+}
+
+.demo-cost-curve path,
+.demo-cost-curve polyline {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.demo-cost-axis {
+  stroke: var(--ink-soft);
+}
+
+.demo-cost-baseline {
+  stroke: var(--brand-strong);
+  stroke-dasharray: 4 4;
+  stroke-width: 2;
+}
+
+.demo-cost-shifted {
+  stroke: var(--copper);
+  stroke-width: 2;
+}
+
+.demo-cost-legend span:first-child {
+  color: var(--brand-strong);
+}
+
+.demo-cost-legend span:last-child {
+  color: var(--copper);
+}
+
+.demo-panel td,
+.demo-panel th {
+  padding: 4px 8px;
+  text-align: end;
+}
+
 .dependency-inspector__slack {
   margin: 0 0 12px;
   font-size: 0.9rem;

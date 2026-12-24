@@ -1034,6 +1034,9 @@ const server = http.createServer(async (request, response) => {
       '/schedule/index.html': 'schedule/index.html',
       '/schedule/styles.css': 'schedule/styles.css',
       '/schedule/app.js': 'schedule/app.js',
+      '/schedule/cpm.js': 'schedule/cpm.js',
+      '/confidence/model.js': 'confidence/model.js',
+      '/cost/data/gateway-cost.json': 'cost/data/gateway-cost.json',
     };
 
     if (localPathMap[pathname]) {

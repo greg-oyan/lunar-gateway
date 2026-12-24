@@ -11,6 +11,8 @@ import {
 } from '../suite-assets/suite-context.js';
 
 const DATA_URL = './data/gateway-wbs.json';
+const DRAFT_DATA_URL = './data/wbs-plain-summaries.draft.json';
+const DRAFT_STATUS = "draft - pending Greg's review";
 const CROSSWALK_URL = '../suite-assets/data/gateway-crosswalk.json';
 
 const COST_AREA_LABELS = {
@@ -54,6 +56,8 @@ const structureViewBtn = document.getElementById('structureViewBtn');
 const navActions = document.querySelector('.nav-zone__actions');
 const treeStatus = document.getElementById('treeStatus');
 const treeElement = document.getElementById('tree');
+const draftSummaryToggle = document.getElementById('draftSummaryToggle');
+const draftSummaryStatus = document.getElementById('draftSummaryStatus');
 const structureView = document.getElementById('structureView');
 const structureLevelSummary = document.getElementById('structureLevelSummary');
 const structureViewport = document.getElementById('structureViewport');
@@ -66,6 +70,9 @@ const dateFormatter = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' });
 
 const state = {
   data: null,
+  showDraftSummaries: false,
+  draftSummaries: null,
+  draftRequest: null,
   nodesById: new Map(),
   selectedId: '',
   expandedIds: new Set(),
@@ -470,6 +477,40 @@ function buildShortExplanation(node) {
   return truncateText(node.description || node.plainEnglish, 185);
 }
 
+function renderDraftSummary(node) {
+  const draft = state.showDraftSummaries && state.draftSummaries?.[node.id];
+  if (draft?.status !== DRAFT_STATUS) return '';
+  return `
+    <div class="draft-summary">
+      <span class="draft-summary__badge">Draft — pending Greg's review</span>
+      <p><strong>What it is:</strong> ${escapeHtml(draft.whatItIs)}</p>
+      <p><strong>What fails without it:</strong> ${escapeHtml(draft.whatFailsWithoutIt)}</p>
+    </div>`;
+}
+
+async function toggleDraftSummaries() {
+  state.showDraftSummaries = !state.showDraftSummaries;
+  draftSummaryToggle.setAttribute('aria-pressed', String(state.showDraftSummaries));
+  draftSummaryStatus.textContent = '';
+  if (state.showDraftSummaries && !state.draftSummaries) {
+    draftSummaryStatus.textContent = 'Loading draft summaries…';
+    try {
+      state.draftRequest ??= fetch(DRAFT_DATA_URL).then(async (response) => {
+        if (!response.ok) throw new Error('Draft summaries unavailable');
+        const data = await response.json();
+        if (data.status !== DRAFT_STATUS || !data.elements) throw new Error('Draft summaries unavailable');
+        return data.elements;
+      }).finally(() => { state.draftRequest = null; });
+      state.draftSummaries = await state.draftRequest;
+      if (state.showDraftSummaries) draftSummaryStatus.textContent = '';
+    } catch {
+      if (state.showDraftSummaries) draftSummaryStatus.textContent = 'Draft summaries are unavailable. Toggle off and back on to retry.';
+    }
+  }
+  renderOverview();
+  if (state.viewMode === 'structure') renderStructureSelectedSummary(state.nodesById.get(state.selectedId));
+}
+
 function buildWhyItMatters(node) {
   if (node.id === state.data.rootId) {
     return 'Every branch of the program rolls up here.';
@@ -867,6 +908,7 @@ function renderStructureSelectedSummary(node) {
       </h3>
       <p class="structure-selected__text">${escapeHtml(buildShortExplanation(node))}</p>
       <p class="structure-selected__why">${escapeHtml(truncateText(buildWhyItMatters(node), 150))}</p>
+      ${renderDraftSummary(node)}
     </div>
 
     <div class="structure-selected__meta">
@@ -1119,7 +1161,11 @@ function renderOverview() {
         <p class="overview-hero__code">${escapeHtml(node.id)}</p>
         <h2 class="overview-hero__title">${escapeHtml(node.name)}</h2>
         <p class="overview-hero__summary">${escapeHtml(buildShortExplanation(node))}</p>
+        ${renderDraftSummary(node)}
         ${renderOpenIn(node)}
+        <p><a class="wbs-dictionary-link" href="${escapeHtml(buildSuiteHref('documents', {
+          doc: 'doc-wbs-dictionary', q: node.id.split('.').length === 2 ? 'WBS ' + node.id : node.id, wbs: node.id, from: 'wbs',
+        }))}">WBS dictionary passage</a></p>
         <details class="overview-why">
           <summary class="overview-why__summary">
             <span>Why it matters</span>
@@ -1373,6 +1419,10 @@ expandTopBtn.addEventListener('click', () => {
 
 collapseBtn.addEventListener('click', () => {
   if (state.data) collapseToMajorParts();
+});
+
+draftSummaryToggle.addEventListener('click', () => {
+  if (state.data) toggleDraftSummaries();
 });
 
 explorerViewBtn.addEventListener('click', () => {
