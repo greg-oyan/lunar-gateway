@@ -105,18 +105,22 @@ test('JCL charges only for realized delay, with no slip when durations are fixed
   assert.throws(() => runJclModel(inputs, { iterations: 0 }), /Trial count/);
 });
 
-test('HALO workstream shock reaches launch while a single three-month handoff delay uses float', () => {
+test('HALO shocks propagate from the dated plan and use only its available gaps', () => {
   const result = runHaloDelayAnalysis(inputs);
   assert.equal(result.delayDays, 90);
   assert.ok(result.haloTaskCount > 1);
-  assert.ok(result.launchSlipDays > 0);
+  assert.equal(result.launchSlipDays, 527);
   assert.ok(result.addedDelayCostUsd > 0);
   assert.ok(result.affectedMilestones.some(({ id, slipDays, date, shiftedDate }) =>
     id === 'M-024' && slipDays === result.launchSlipDays && shiftedDate > date));
   assert.ok(!result.affectedMilestones.some(({ id }) => id === 'M-006'));
-  assert.equal(result.handoffOnly.launchSlipDays, 0);
+  assert.equal(result.handoffOnly.launchSlipDays, 81);
   assert.equal(result.handoffOnly.handoffTask.id, 'T-075');
-  assert.deepEqual(result.handoffOnly.affectedMilestones, []);
+  const integration = result.handoffOnly.affectedMilestones.find(({ taskId }) => taskId === 'T-118');
+  assert.equal(integration.slipDays, 90);
+  assert.equal(integration.shiftedDate, '2025-12-29');
+  assert.equal(result.handoffOnly.affectedMilestones.find(({ id }) => id === 'M-024').shiftedDate, '2027-07-20');
+  assert.deepEqual(runHaloDelayAnalysis(inputs, 0).handoffOnly.affectedMilestones, []);
   assert.deepEqual(runHaloDelayAnalysis(inputs, 0).affectedMilestones, []);
   assert.throws(() => runHaloDelayAnalysis(inputs, -1), /HALO delay/);
 });

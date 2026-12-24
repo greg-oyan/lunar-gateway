@@ -805,7 +805,7 @@ function renderJclViews() {
       ${taskBar(task.criticalityIndex * 100)}</li>`).join('')}</ol>`;
   const haloHtml = `<div class="analysis-columns">
     <div><h3>Single 90-day delay at HALO readiness</h3>
-      <p>${escapeHtml(halo.handoffOnly.handoffTask?.name ?? 'HALO readiness')} slips by 90 days. The schedule absorbs that delay through float: <strong>${halo.handoffOnly.launchSlipDays} days of launch slip</strong> and no downstream milestone dates move.</p></div>
+      <p>${escapeHtml(halo.handoffOnly.handoffTask?.name ?? 'HALO readiness')} slips by 90 days. On the dated plan, that yields <strong>${halo.handoffOnly.launchSlipDays} days of launch slip</strong> and shifts ${halo.handoffOnly.affectedMilestones.length} linked milestone dates.</p></div>
     <div><h3>Workstream stress case: +90 days per task</h3>
       <p>Adding 90 days to each of ${halo.haloTaskCount} HALO tasks moves launch by <strong>${halo.launchSlipDays} days</strong> and adds ${usdB(halo.addedDelayCostUsd)} in modeled launch-delay cost. This is not the same as a single 90-day delay.</p></div>
     </div>

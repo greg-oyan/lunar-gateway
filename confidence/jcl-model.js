@@ -10,7 +10,7 @@ import {
   targetsForJointConfidence,
   triangularInverse,
 } from './model.js';
-import { calculateCPM, dependencyOffset } from '../schedule/cpm.js';
+import { calendarDay, calculateCPM, dependencyOffset } from '../schedule/cpm.js';
 
 export const JCL_DEFAULTS = Object.freeze({
   ...MODEL_DEFAULTS,
@@ -272,14 +272,16 @@ export function runJclModel(inputs, settings = {}, defaults = JCL_DEFAULTS) {
   };
 }
 
-export const HALO_DELAY_RULE = 'The handoff case adds the delay once, to HALO readiness for environmental test. The workstream stress case adds it to every HALO WBS task, so delays can accumulate across serial work. Both preserve the schedule’s dependencies and lag.';
+export const HALO_DELAY_RULE = 'The handoff case adds the delay once, to HALO readiness for environmental test. The stress case adds it to every HALO WBS task. Both start from the dated plan and propagate delays through the stored dependencies and lag, including the lead on the readiness-to-integration link.';
 export const BUYBACK_RULE = 'Illustrative only: spend the whole budget on one risk. Reduce its occurrence probability by spend ÷ (modeled mean risk cost + spend). Compare mean launch delay and total modeled costs using the same draws; net cost saved subtracts the mitigation spend.';
 
 export function runHaloDelayAnalysis(inputs, delayDays = 90, settings = {}) {
   if (!Number.isSafeInteger(delayDays) || delayDays < 0) throw new Error('HALO delay must be a nonnegative whole number of days');
-  const { tasks, milestones, baselineCpm, baselineLaunchDay, launchTaskIndex, monthlyBurn } = inputs;
+  const { tasks, milestones, order, incoming, launchTaskIndex, monthlyBurn } = inputs;
   const delayCostShare = clamp(settings.delayCostShare ?? JCL_DEFAULTS.delayCostShare, 0, 1);
   const taskIndices = new Map(tasks.map((task, index) => [task.id, index]));
+  const planStarts = tasks.map((task) => calendarDay(task.startDate));
+  const planFinishes = tasks.map((task) => calendarDay(task.endDate));
   function measure(isDelayed) {
     let haloTaskCount = 0;
     const durations = tasks.map((task) => {
@@ -287,15 +289,22 @@ export function runHaloDelayAnalysis(inputs, delayDays = 90, settings = {}) {
       haloTaskCount += 1;
       return task.durationDays + delayDays;
     });
-    const { earlyFinish } = runJclCpm(inputs, durations);
-    const launchSlipDays = Math.max(0, earlyFinish[launchTaskIndex] - baselineLaunchDay);
+    const starts = [...planStarts];
+    const finishes = [...planFinishes];
+    for (const index of order) {
+      for (const link of incoming[index]) {
+        starts[index] = Math.max(starts[index],
+          starts[link.index] + dependencyOffset(link, durations[link.index], durations[index]));
+      }
+      finishes[index] = starts[index] + durations[index];
+    }
+    const launchSlipDays = finishes[launchTaskIndex] - planFinishes[launchTaskIndex];
     const launchSlipMonths = launchSlipDays / DAYS_PER_MONTH;
     const affectedMilestones = milestones.flatMap(({ id, relatedTaskId: taskId, name, shortName, date }) => {
       const index = taskIndices.get(taskId);
       const task = tasks[index];
       if (!task || !(task.startDate <= date && date <= task.endDate)) return [];
-      const baseline = baselineCpm.byId.get(taskId);
-      const slipDays = earlyFinish[index] - baseline.earlyFinish;
+      const slipDays = finishes[index] - planFinishes[index];
       if (!(slipDays > 0)) return [];
       const shiftedDate = new Date(Date.parse(`${date}T00:00:00Z`) + slipDays * 86_400_000).toISOString().slice(0, 10);
       return [{ id, taskId, name: shortName || name, date, shiftedDate, slipDays }];

@@ -271,8 +271,8 @@ for (const width of [1440, 390]) {
     await expect(page.locator('#tiles')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Criticality index' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Plan vs reality' })).toBeVisible();
-    await expect(page.getByText('493 days', { exact: true })).toBeVisible();
-    await expect(page.getByText('0 days of launch slip', { exact: true })).toBeVisible();
+    await expect(page.getByText('527 days', { exact: true })).toBeVisible();
+    await expect(page.getByText('81 days of launch slip', { exact: true })).toBeVisible();
 
     const axe = await new AxeBuilder({ page }).analyze();
     expect(axe.violations.filter(({ impact }) => ['serious', 'critical'].includes(impact))).toEqual([]);
