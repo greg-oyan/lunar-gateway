@@ -89,6 +89,26 @@ test('keyboard and buttons adjust the scenario, and Station clears it across ope
   expect(await payload(page)).toBeNull();
 });
 
+test('Schedule keeps an explicit milestone selected when restoring an active slip', async ({ page }) => {
+  await page.goto(scheduleUrl);
+  await plusThree(page).click();
+
+  for (const [query, milestone, title] of [
+    ['milestone=M-006', 'M-006', 'Falcon Heavy award'],
+    ['milestone=M-024&demoTask=T-044&slipMonths=3&module=PPE', 'M-024', 'PPE-HALO launch'],
+  ]) {
+    await page.goto('/schedule/?' + query);
+    await expect(page.getByRole('heading', { name: 'Cost Curve Shift' })).toBeVisible();
+    await expect(page.locator('#detailHeading')).toHaveText(title);
+    await expect(page.locator(`.lane-milestone[data-select-id="${milestone}"]`)).toHaveAttribute('aria-pressed', 'true');
+    await expect(page).toHaveURL(new RegExp(`[?&]milestone=${milestone}(?:&|$)`));
+  }
+
+  await page.goto('/schedule/?milestone=M-024&task=T-075&demoTask=T-044&slipMonths=3&module=PPE');
+  await expect(page.getByRole('heading', { name: 'Cost Curve Shift' })).toBeVisible();
+  await expect(page.locator('#detailHeading')).toHaveText('HALO Declared Ready for Environmental Test');
+});
+
 test('a Station link reconstructs the same scenario without shared browser storage', async ({ page, browser }) => {
   await page.goto(scheduleUrl);
   await plusThree(page).click();

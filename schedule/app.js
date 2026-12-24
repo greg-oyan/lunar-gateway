@@ -266,6 +266,9 @@ function syncUrlState() {
 }
 
 function resolveInitialSelection() {
+  const taskFromUrl = new URLSearchParams(window.location.search).get('task');
+  if (state.tasksById.has(taskFromUrl)) return { type: 'task', id: taskFromUrl };
+
   const milestoneFromUrl = state.sharedContext.milestone;
   if (milestoneFromUrl && state.milestonesById.has(milestoneFromUrl)) {
     return { type: 'milestone', id: milestoneFromUrl };
@@ -275,9 +278,6 @@ function resolveInitialSelection() {
   if (phaseFromUrl && state.phasesById.has(phaseFromUrl)) {
     return { type: 'phase', id: phaseFromUrl };
   }
-
-  const taskFromUrl = new URLSearchParams(window.location.search).get('task');
-  if (state.tasksById.has(taskFromUrl)) return { type: 'task', id: taskFromUrl };
 
   const wbsContext = state.sharedContext.wbs ? state.crosswalk?.wbs?.byId?.[state.sharedContext.wbs] : null;
   if (wbsContext?.schedule.primaryMilestoneId && state.milestonesById.has(wbsContext.schedule.primaryMilestoneId)) {
@@ -971,7 +971,7 @@ function setDemo(taskId, days, { persist = false, preview = false, focus } = {})
   if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
 }
 
-async function loadDemoModel(query) {
+async function loadDemoModel(query, keepSelection) {
   try {
     const response = await fetch('../cost/data/gateway-cost.json');
     if (!response.ok) throw new Error('Cost phasing unavailable');
@@ -979,7 +979,10 @@ async function loadDemoModel(query) {
     const saved = readDemoScenario();
     const initial = query || saved;
     if (initial && state.tasksById.has(initial.taskId)) {
-      if (query || !getSelectedTask()) state.selection = { type: 'task', id: initial.taskId };
+      if (!keepSelection && (query || !getSelectedTask())) {
+        state.selection = { type: 'task', id: initial.taskId };
+        syncActiveDriver(state.selection);
+      }
       state.demoProjection = state.demoModel(initial.taskId, initial.slipDays);
       if (query && (saved?.taskId !== query.taskId || saved.slipDays !== query.slipDays)) publishDemo(state.demoProjection.scenario);
     }
@@ -1130,10 +1133,12 @@ async function loadData() {
   buildMaps(data);
   state.activeDriverId = data.defaultDriverId;
   state.selection = resolveInitialSelection();
+  const keepSelection = state.selection?.type === 'task' ||
+    (state.selection?.type === 'milestone' && state.selection.id === state.sharedContext.milestone);
   syncActiveDriver(state.selection);
 
   renderApp();
-  loadDemoModel(demoRequest);
+  loadDemoModel(demoRequest, keepSelection);
 }
 
 function renderError(error) {
