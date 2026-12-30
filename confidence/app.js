@@ -350,6 +350,28 @@ function renderHead() {
   elements.headActions.innerHTML = scope ? buildScopePillHtml(scope, { note: 'Program-level view' }) : '';
 }
 
+function headlineTileLabels(inputs) {
+  return [
+    `Confidence in ${inputs ? formatUsdCompact(inputs.budget) : 'program budget'}`,
+    `Cost at ${formatPercent(REFERENCE_CONFIDENCE)} confidence`,
+    'Median launch slip',
+  ];
+}
+
+function renderTilePlaceholders() {
+  const labels = headlineTileLabels(state.inputs);
+  document.getElementById('tiles').innerHTML = labels
+    .map(
+      (label) => `
+      <div class="tile tile--static">
+        <span class="tile__label">${escapeHtml(label)}</span>
+        <span class="tile__value">…</span>
+        <span class="tile__sub" aria-hidden="true">&nbsp;</span>
+      </div>`,
+    )
+    .join('');
+}
+
 function renderTiles() {
   const { result, rangesOnly, inputs } = state;
   const budgetConfidence = confidenceAt(result.sortedTotals, inputs.budget);
@@ -357,20 +379,21 @@ function renderTiles() {
   const referenceCost = percentile(result.sortedTotals, REFERENCE_CONFIDENCE);
   const medianSlip = percentile(result.sortedSlips, 0.5);
   const gap = referenceCost - inputs.budget;
+  const labels = headlineTileLabels(inputs);
 
   const tiles = [
     {
-      label: `Confidence in ${formatUsdCompact(inputs.budget)}`,
+      label: labels[0],
       value: percentLabel(budgetConfidence),
       sub: `of trials come in at or under the estimate · ${percentLabel(rangesConfidence).toLowerCase()} on element ranges alone`,
     },
     {
-      label: `Cost at ${formatPercent(REFERENCE_CONFIDENCE)} confidence`,
+      label: labels[1],
       value: usdB(referenceCost),
       sub: `${gap >= 0 ? `${usdB(gap)} over` : `${usdB(-gap)} under`} the estimate · NASA baselines at ${formatPercent(REFERENCE_CONFIDENCE)}`,
     },
     {
-      label: 'Median launch slip',
+      label: labels[2],
       value: monthsLabel(medianSlip),
       sub: `${escapeHtml(inputs.launchMilestone.name)}: ${formatMonthYear(launchDate(0))} to ${formatMonthYear(launchDate(medianSlip))}`,
     },
@@ -979,7 +1002,11 @@ function renderResults() {
 
 function renderExperience() {
   document.getElementById('modelMode').value = state.model;
-  document.getElementById('tiles').hidden = !state.result;
+  const tiles = document.getElementById('tiles');
+  const inputLoadFailed = !state.inputs && Boolean(state.error);
+  tiles.hidden = inputLoadFailed;
+  tiles.setAttribute('aria-busy', String(state.loadingInputs || state.busy));
+  if (!state.result && !inputLoadFailed) renderTilePlaceholders();
   document.getElementById('modelResults').hidden = !state.result;
   document.getElementById('modelResults').setAttribute('aria-busy', String(state.busy));
   document.getElementById('modelStatus').textContent = state.error ||

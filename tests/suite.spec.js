@@ -265,9 +265,11 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     expect(await riskConsequence.evaluate((input) => input.closest('label')?.textContent)).toContain('Risk consequence');
     const tileValues = page.locator('#tiles .tile__value');
     await expect(tileValues.first()).toHaveText(/\d/);
-    const sliderBox = await riskConsequence.boundingBox();
-    expect(sliderBox).not.toBeNull();
-    expect(sliderBox.y + sliderBox.height).toBeLessThanOrEqual(height);
+    for (const sliderId of ['consequenceScale', 'correlation', 'delayCostShare']) {
+      const sliderBox = await page.locator(`#${sliderId}`).boundingBox();
+      expect(sliderBox).not.toBeNull();
+      expect(sliderBox.y + sliderBox.height).toBeLessThanOrEqual(height);
+    }
     expect(await page.evaluate(() => {
       const tiles = document.getElementById('tiles');
       return tiles?.nextElementSibling === document.querySelector('.scenario');
@@ -287,6 +289,43 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     const axe = await new AxeBuilder({ page }).analyze();
     expect(axe.violations.filter(({ impact }) => ['serious', 'critical'].includes(impact))).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  });
+}
+
+for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+  test(`Confidence Lab keeps the layout stable while JCL runs at ${viewport.width}x${viewport.height}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    let releaseWorker;
+    const workerGate = new Promise((resolve) => { releaseWorker = resolve; });
+    await page.route('**/confidence/worker.js', async (route) => {
+      const response = await route.fetch();
+      await workerGate;
+      await route.fulfill({ response });
+    });
+
+    try {
+      await page.goto('/confidence/');
+      await expect(page.locator('#modelStatus')).toHaveText('Running Schedule-driven JCL…');
+      const tiles = page.locator('#tiles');
+      await expect(tiles).toBeVisible();
+      await expect(tiles).toHaveAttribute('aria-busy', 'true');
+      await expect(tiles.locator('.tile__value')).toHaveCount(3);
+      await expect(tiles.locator('.tile__value').first()).toHaveText('…');
+      const loadingLabels = await tiles.locator('.tile__label').allTextContents();
+      const scenario = page.locator('.scenario');
+      const loadingBox = await scenario.boundingBox();
+      expect(loadingBox).not.toBeNull();
+
+      releaseWorker();
+      await expect(tiles.locator('.tile__value').first()).toHaveText(/\d/);
+      const loadedLabels = await tiles.locator('.tile__label').allTextContents();
+      expect(loadedLabels).toEqual(loadingLabels);
+      const loadedBox = await scenario.boundingBox();
+      expect(loadedBox).not.toBeNull();
+      expect(Math.abs(loadedBox.y - loadingBox.y)).toBeLessThanOrEqual(8);
+    } finally {
+      releaseWorker();
+    }
   });
 }
 
