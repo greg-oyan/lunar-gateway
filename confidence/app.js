@@ -399,6 +399,7 @@ function renderScenarioControls() {
   };
   Object.entries(labels).forEach(([key, label]) => {
     const input = document.getElementById(key);
+    input.disabled = !inputs;
     if (document.activeElement !== input) input.value = String(settings[key]);
     document.getElementById(`${key}Value`).textContent = label;
   });

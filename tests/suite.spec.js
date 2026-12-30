@@ -359,7 +359,9 @@ test('Confidence Lab keeps the scenario controls and public timeline usable with
   const costData = '**/cost/data/gateway-cost.json';
   await page.route(costData, (route) => route.abort());
   await page.goto('/confidence/');
-  await expect(page.locator('#consequenceScale')).toBeVisible();
+  const consequence = page.locator('#consequenceScale');
+  await expect(consequence).toBeVisible();
+  await expect(consequence).toBeDisabled();
   await expect(page.getByText('Could not load model inputs. Check your connection and retry.')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Plan vs reality' })).toBeVisible();
   await expect(page.locator('#tiles')).toBeHidden();
@@ -367,6 +369,7 @@ test('Confidence Lab keeps the scenario controls and public timeline usable with
   await page.unroute(costData);
   await page.getByRole('button', { name: 'Retry model' }).click();
   await expect(page.locator('#tiles').getByText('$9.02B')).toBeVisible();
+  await expect(consequence).toBeEnabled();
   await expect(page.locator('#tiles').getByText('17 months', { exact: true })).toBeVisible();
 });
 
