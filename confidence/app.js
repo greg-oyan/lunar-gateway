@@ -59,8 +59,6 @@ const state = {
   result: null,
   rangesOnly: null,
   model: 'jcl',
-  revealed: false,
-  guess: null,
   busy: false,
   error: '',
   comparisonError: false,
@@ -203,35 +201,17 @@ function isDefaultRiskSet() {
 function renderSkeleton() {
   elements.main.innerHTML = `
     <div class="stack">
-      <section class="panel confidence-intro" aria-labelledby="guessTitle">
+      <section class="panel confidence-intro" aria-label="Model settings">
         <label class="confidence-mode"><span>Confidence model</span>
           <select id="modelMode">
             <option value="jcl">${MODEL_LABELS.jcl}</option>
             <option value="classic">${MODEL_LABELS.classic}</option>
           </select>
         </label>
-        <div id="guessForm" class="stack">
-          <h2 id="guessTitle">What do you think the odds are?</h2>
-          <p>Guess the chance of meeting both the $7.3B budget and the April 2027 PPE-HALO launch in the illustrative plan.</p>
-          <label class="slider guess-slider">
-            <span class="slider__head"><span>Your guess</span><span id="guessValue" aria-hidden="true">50%</span></span>
-            <input id="oddsGuess" type="range" min="0" max="100" value="50" aria-valuetext="50%">
-          </label>
-          <div class="confidence-actions">
-            <button type="button" class="pill-action pill-action--primary" data-action="reveal">Reveal model answer</button>
-            <button type="button" class="pill-action" data-action="skip">Skip</button>
-          </div>
-        </div>
-        <div id="guessAnswer" hidden>
-          <h2 id="answerTitle" tabindex="-1">Model answer</h2>
-          <p id="guessComparison" aria-live="polite"></p>
-          <button type="button" class="pill-action" data-action="reguess">Make another guess</button>
-        </div>
         <p id="modelStatus" class="confidence-status" role="status"></p>
         <button type="button" class="pill-action" data-action="retry-model" id="retryModel" hidden>Retry model</button>
       </section>
-      <div class="stack" id="modelResults" hidden>
-      <section class="grid grid--tiles grid--tiles-3" id="tiles" aria-label="Headline results" aria-live="polite"></section>
+      <section class="grid grid--tiles grid--tiles-3" id="tiles" aria-label="Headline results" aria-live="polite" hidden></section>
 
       <section class="panel scenario" aria-labelledby="scenarioTitle">
         <div class="panel__head">
@@ -246,6 +226,7 @@ function renderSkeleton() {
         </div>
       </section>
 
+      <div class="stack" id="modelResults" hidden>
       <section class="grid grid--split">
         <article class="panel" aria-labelledby="curveTitle">
           <div class="panel__head">
@@ -369,6 +350,28 @@ function renderHead() {
   elements.headActions.innerHTML = scope ? buildScopePillHtml(scope, { note: 'Program-level view' }) : '';
 }
 
+function headlineTileLabels(inputs) {
+  return [
+    `Confidence in ${inputs ? formatUsdCompact(inputs.budget) : 'program budget'}`,
+    `Cost at ${formatPercent(REFERENCE_CONFIDENCE)} confidence`,
+    'Median launch slip',
+  ];
+}
+
+function renderTilePlaceholders() {
+  const labels = headlineTileLabels(state.inputs);
+  document.getElementById('tiles').innerHTML = labels
+    .map(
+      (label) => `
+      <div class="tile tile--static">
+        <span class="tile__label">${escapeHtml(label)}</span>
+        <span class="tile__value">…</span>
+        <span class="tile__sub" aria-hidden="true">&nbsp;</span>
+      </div>`,
+    )
+    .join('');
+}
+
 function renderTiles() {
   const { result, rangesOnly, inputs } = state;
   const budgetConfidence = confidenceAt(result.sortedTotals, inputs.budget);
@@ -376,20 +379,21 @@ function renderTiles() {
   const referenceCost = percentile(result.sortedTotals, REFERENCE_CONFIDENCE);
   const medianSlip = percentile(result.sortedSlips, 0.5);
   const gap = referenceCost - inputs.budget;
+  const labels = headlineTileLabels(inputs);
 
   const tiles = [
     {
-      label: `Confidence in ${formatUsdCompact(inputs.budget)}`,
+      label: labels[0],
       value: percentLabel(budgetConfidence),
       sub: `of trials come in at or under the estimate · ${percentLabel(rangesConfidence).toLowerCase()} on element ranges alone`,
     },
     {
-      label: `Cost at ${formatPercent(REFERENCE_CONFIDENCE)} confidence`,
+      label: labels[1],
       value: usdB(referenceCost),
       sub: `${gap >= 0 ? `${usdB(gap)} over` : `${usdB(-gap)} under`} the estimate · NASA baselines at ${formatPercent(REFERENCE_CONFIDENCE)}`,
     },
     {
-      label: 'Median launch slip',
+      label: labels[2],
       value: monthsLabel(medianSlip),
       sub: `${escapeHtml(inputs.launchMilestone.name)}: ${formatMonthYear(launchDate(0))} to ${formatMonthYear(launchDate(medianSlip))}`,
     },
@@ -408,23 +412,30 @@ function renderTiles() {
 }
 
 function renderScenarioControls() {
-  const { settings, inputs } = state;
+  const { settings, inputs, result } = state;
   const labels = {
     consequenceScale: `${Math.round(settings.consequenceScale * 100)}% of register scale`,
     correlation: settings.correlation.toFixed(2),
-    delayCostShare: `${formatUsdCompact(inputs.monthlyBurn * settings.delayCostShare)} per month`,
+    delayCostShare: inputs
+      ? `${formatUsdCompact(inputs.monthlyBurn * settings.delayCostShare)} per month`
+      : `${Math.round(settings.delayCostShare * 100)}% of monthly burn`,
   };
   Object.entries(labels).forEach(([key, label]) => {
     const input = document.getElementById(key);
+    input.disabled = !inputs;
     if (document.activeElement !== input) input.value = String(settings[key]);
     document.getElementById(`${key}Value`).textContent = label;
   });
-  const active = inputs.risks.length - state.disabled.size;
-  const riskCount = `${active} of ${inputs.risks.length} risk events on`;
-  document.getElementById('scenarioNote').textContent = `${state.result.iterations.toLocaleString('en-US')} trials`;
+  const riskCount = inputs
+    ? `${inputs.risks.length - state.disabled.size} of ${inputs.risks.length} risk events on`
+    : 'Risk events';
+  document.getElementById('scenarioNote').textContent = result
+    ? `${result.iterations.toLocaleString('en-US')} trials`
+    : '';
   document.getElementById('riskCount').textContent = riskCount;
-  document.getElementById('risksNote').textContent = riskCount;
-  document.getElementById('resetScenario').disabled = isDefaultScenario();
+  document.getElementById('riskCount').disabled = !inputs || !result;
+  document.getElementById('risksNote').textContent = inputs ? riskCount : '';
+  document.getElementById('resetScenario').disabled = !inputs || isDefaultScenario();
 }
 
 function drawCurve(width) {
@@ -990,28 +1001,24 @@ function renderResults() {
 }
 
 function renderExperience() {
-  const visible = state.revealed && state.result;
   document.getElementById('modelMode').value = state.model;
-  document.getElementById('guessForm').hidden = state.revealed;
-  document.getElementById('guessAnswer').hidden = !state.revealed;
-  document.getElementById('modelResults').hidden = !visible;
+  const tiles = document.getElementById('tiles');
+  const inputLoadFailed = !state.inputs && Boolean(state.error);
+  tiles.hidden = inputLoadFailed;
+  tiles.setAttribute('aria-busy', String(state.loadingInputs || state.busy));
+  if (!state.result && !inputLoadFailed) renderTilePlaceholders();
+  document.getElementById('modelResults').hidden = !state.result;
   document.getElementById('modelResults').setAttribute('aria-busy', String(state.busy));
   document.getElementById('modelStatus').textContent = state.error ||
     (state.loadingInputs ? 'Loading model inputs…' : state.busy ? 'Running Schedule-driven JCL…' : '');
   document.getElementById('retryModel').hidden = !state.error;
+  if (!state.result) renderScenarioControls();
   const planRisk = document.getElementById('planRisk');
   planRisk.checked = !state.disabled.has('R-021');
   planRisk.disabled = !state.inputs;
   const riskToggle = document.getElementById('toggle-R-021');
   if (riskToggle) riskToggle.checked = !state.disabled.has('R-021');
   document.querySelectorAll('[data-action^="save-"]').forEach((button) => { button.disabled = state.busy; });
-  const answer = state.busy ? '' : state.result
-    ? `${MODEL_LABELS[state.model]}: ${percentLabel(jointConfidence(state.result, state.inputs.budget, 0))} chance of meeting both plan targets.`
-    : '';
-  document.getElementById('guessComparison').textContent = [
-    state.guess === null ? '' : `You guessed ${state.guess}%.`,
-    answer,
-  ].filter(Boolean).join(' ');
 }
 
 async function rerun() {
@@ -1089,10 +1096,7 @@ function setRisks(disabledIds) {
 document.addEventListener('input', (event) => {
   const target = event.target;
   if (!(target instanceof HTMLInputElement)) return;
-  if (target.id === 'oddsGuess') {
-    document.getElementById('guessValue').textContent = `${target.value}%`;
-    target.setAttribute('aria-valuetext', `${target.value}%`);
-  } else if (target.dataset.setting) {
+  if (target.dataset.setting) {
     state.settings[target.dataset.setting] = Number(target.value);
     renderScenarioControls();
   } else if (target.dataset.target === 'cost') {
@@ -1112,7 +1116,7 @@ document.addEventListener('change', (event) => {
     return;
   }
   if (target instanceof HTMLInputElement && target.dataset.setting) {
-    rerun();
+    if (state.inputs) rerun();
     return;
   }
   if (!(target instanceof HTMLInputElement) || !target.dataset.risk) return;
@@ -1125,21 +1129,7 @@ document.addEventListener('click', (event) => {
   const target = event.target.closest('[data-action]');
   if (!target) return;
   const action = target.getAttribute('data-action');
-  if (action === 'reveal' || action === 'skip') {
-    state.guess = action === 'reveal' ? Number(document.getElementById('oddsGuess').value) : null;
-    state.revealed = true;
-    renderExperience();
-    if (state.result) renderResults();
-    document.getElementById('answerTitle').focus();
-  } else if (action === 'reguess') {
-    state.revealed = false;
-    state.guess = null;
-    renderExperience();
-    const guess = document.getElementById('oddsGuess');
-    guess.value = '50';
-    guess.dispatchEvent(new Event('input', { bubbles: true }));
-    guess.focus();
-  } else if (action === 'retry-model') {
+  if (action === 'retry-model') {
     if (state.inputs) rerun();
     else loadInputs();
   } else if (action === 'save-a' || action === 'save-b') {

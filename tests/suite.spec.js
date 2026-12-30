@@ -210,7 +210,6 @@ test('Ctrl-K global search opens, filters results, and navigates', async ({ page
 
 test('Confidence Lab fixed-seed headline numbers match snapshot', async ({ page }) => {
   await page.goto('/confidence/?model=classic', { waitUntil: 'networkidle' });
-  await page.getByRole('button', { name: 'Skip', exact: true }).click();
   await page.waitForSelector('#tiles .tile');
 
   const snapshot = await page.evaluate(() => {
@@ -253,22 +252,35 @@ test('Confidence Lab fixed-seed headline numbers match snapshot', async ({ page 
   });
 });
 
-for (const width of [1440, 390]) {
-  test(`Confidence Lab asks first and exposes accessible JCL results at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 900 });
+for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+  test(`Confidence Lab opens on interactive tools at ${viewport.width}x${viewport.height}`, async ({ page }) => {
+    const { width, height } = viewport;
+    await page.setViewportSize({ width, height });
     await page.goto('/confidence/');
     await expect(page.getByLabel('Confidence model')).toHaveValue('jcl');
-    await expect(page.getByRole('heading', { name: 'What do you think the odds are?' })).toBeVisible();
-    await expect(page.locator('#tiles')).toBeHidden();
+    await expect(page.getByRole('heading', { name: 'What do you think the odds are?' })).toHaveCount(0);
 
-    const guess = page.getByRole('slider', { name: 'Your guess' });
-    await guess.focus();
-    await guess.press('Home');
-    await guess.press('ArrowRight');
-    await expect(guess).toHaveAttribute('aria-valuetext', '1%');
-    await page.getByRole('button', { name: 'Reveal model answer' }).press('Enter');
-    await expect(page.locator('#guessComparison')).toHaveText(/You guessed 1%.*Schedule-driven JCL: 0%/);
-    await expect(page.locator('#tiles')).toBeVisible();
+    const riskConsequence = page.locator('#consequenceScale');
+    await expect(riskConsequence).toBeVisible();
+    expect(await riskConsequence.evaluate((input) => input.closest('label')?.textContent)).toContain('Risk consequence');
+    const tileValues = page.locator('#tiles .tile__value');
+    await expect(tileValues.first()).toHaveText(/\d/);
+    for (const sliderId of ['consequenceScale', 'correlation', 'delayCostShare']) {
+      const sliderBox = await page.locator(`#${sliderId}`).boundingBox();
+      expect(sliderBox).not.toBeNull();
+      expect(sliderBox.y + sliderBox.height).toBeLessThanOrEqual(height);
+    }
+    expect(await page.evaluate(() => {
+      const tiles = document.getElementById('tiles');
+      return tiles?.nextElementSibling === document.querySelector('.scenario');
+    })).toBe(true);
+    const before = await tileValues.allTextContents();
+    await riskConsequence.focus();
+    await riskConsequence.press('ArrowRight');
+    await expect.poll(async () => {
+      const after = await tileValues.allTextContents();
+      return after.some((value, index) => value !== before[index]);
+    }, { timeout: 30_000 }).toBe(true);
     await expect(page.getByRole('heading', { name: 'Criticality index' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Plan vs reality' })).toBeVisible();
     await expect(page.getByText('493 days', { exact: true })).toBeVisible();
@@ -277,15 +289,48 @@ for (const width of [1440, 390]) {
     const axe = await new AxeBuilder({ page }).analyze();
     expect(axe.violations.filter(({ impact }) => ['serious', 'critical'].includes(impact))).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    await page.getByRole('button', { name: 'Make another guess' }).click();
-    await expect(guess).toBeFocused();
-    await expect(page.locator('#tiles')).toBeHidden();
+  });
+}
+
+for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+  test(`Confidence Lab keeps the layout stable while JCL runs at ${viewport.width}x${viewport.height}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    let releaseWorker;
+    const workerGate = new Promise((resolve) => { releaseWorker = resolve; });
+    await page.route('**/confidence/worker.js', async (route) => {
+      const response = await route.fetch();
+      await workerGate;
+      await route.fulfill({ response });
+    });
+
+    try {
+      await page.goto('/confidence/');
+      await expect(page.locator('#modelStatus')).toHaveText('Running Schedule-driven JCL…');
+      const tiles = page.locator('#tiles');
+      await expect(tiles).toBeVisible();
+      await expect(tiles).toHaveAttribute('aria-busy', 'true');
+      await expect(tiles.locator('.tile__value')).toHaveCount(3);
+      await expect(tiles.locator('.tile__value').first()).toHaveText('…');
+      const loadingLabels = await tiles.locator('.tile__label').allTextContents();
+      const scenario = page.locator('.scenario');
+      const loadingBox = await scenario.boundingBox();
+      expect(loadingBox).not.toBeNull();
+
+      releaseWorker();
+      await expect(tiles.locator('.tile__value').first()).toHaveText(/\d/);
+      const loadedLabels = await tiles.locator('.tile__label').allTextContents();
+      expect(loadedLabels).toEqual(loadingLabels);
+      const loadedBox = await scenario.boundingBox();
+      expect(loadedBox).not.toBeNull();
+      expect(Math.abs(loadedBox.y - loadingBox.y)).toBeLessThanOrEqual(8);
+    } finally {
+      releaseWorker();
+    }
   });
 }
 
 test('Confidence Lab syncs R-021 and persists, compares, exports and clears scenario snapshots', async ({ page }) => {
   await page.goto('/confidence/');
-  await page.getByRole('button', { name: 'Skip', exact: true }).click();
   await expect(page.locator('#riskCount')).toHaveText('21 of 22 risk events on');
   await page.getByRole('button', { name: 'Save as Scenario A' }).click();
   const comparison = page.getByRole('region', { name: 'Saved scenario comparison' });
@@ -317,18 +362,17 @@ test('Confidence Lab syncs R-021 and persists, compares, exports and clears scen
   expect(JSON.parse(exported)).toMatchObject({ A: { model: 'jcl' }, B: { model: 'classic' } });
 
   await page.reload();
-  await page.getByRole('button', { name: 'Skip', exact: true }).click();
   await expect(comparison.getByText('Classic model', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Clear saved' }).click();
   await expect(page.getByText('No scenarios saved yet.')).toBeVisible();
 });
 
-test('Confidence Lab handles a worker failure and keeps Classic available', async ({ page }) => {
+test('Confidence Lab keeps the scenario controls and Classic available after a worker failure', async ({ page }) => {
   await page.route('**/confidence/worker.js', (route) => route.abort());
   await page.goto('/confidence/');
+  await expect(page.locator('#consequenceScale')).toBeVisible();
   await expect(page.getByText('Could not run Schedule-driven JCL. Retry or choose Classic model.')).toBeVisible();
   await page.getByLabel('Confidence model').selectOption('classic');
-  await page.getByRole('button', { name: 'Skip', exact: true }).click();
   await expect(page.locator('#tiles').getByText('$8.98B')).toBeVisible();
   await expect(page.getByText('Schedule-driven baseline unavailable.')).toBeVisible();
 });
@@ -338,7 +382,6 @@ test('Confidence Lab preserves saved scenarios across tabs', async ({ page, cont
   await otherTab.addInitScript(() => window.addEventListener('storage', (event) => event.stopImmediatePropagation()));
   for (const tab of [page, otherTab]) {
     await tab.goto('/confidence/?model=classic');
-    await tab.getByRole('button', { name: 'Skip', exact: true }).click();
     await expect(tab.getByText('No scenarios saved yet.')).toBeVisible();
   }
   await page.getByRole('button', { name: 'Save as Scenario A' }).click();
@@ -351,19 +394,21 @@ test('Confidence Lab preserves saved scenarios across tabs', async ({ page, cont
   await expect(page.getByText('No scenarios saved yet.')).toBeVisible();
 });
 
-test('Confidence Lab keeps the prompt and public timeline usable without model data and can retry', async ({ page }) => {
+test('Confidence Lab keeps the scenario controls and public timeline usable without model data and can retry', async ({ page }) => {
   const costData = '**/cost/data/gateway-cost.json';
   await page.route(costData, (route) => route.abort());
   await page.goto('/confidence/');
-  await expect(page.getByRole('heading', { name: 'What do you think the odds are?' })).toBeVisible();
+  const consequence = page.locator('#consequenceScale');
+  await expect(consequence).toBeVisible();
+  await expect(consequence).toBeDisabled();
   await expect(page.getByText('Could not load model inputs. Check your connection and retry.')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Plan vs reality' })).toBeVisible();
-  await page.getByRole('button', { name: 'Reveal model answer' }).click();
   await expect(page.locator('#tiles')).toBeHidden();
 
   await page.unroute(costData);
   await page.getByRole('button', { name: 'Retry model' }).click();
   await expect(page.locator('#tiles').getByText('$9.02B')).toBeVisible();
+  await expect(consequence).toBeEnabled();
   await expect(page.locator('#tiles').getByText('17 months', { exact: true })).toBeVisible();
 });
 

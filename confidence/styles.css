@@ -4,7 +4,16 @@
   display: none !important;
 }
 
-.confidence-intro,
+.confidence-intro {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 10px 14px;
+}
+
 .analysis-panel {
   display: grid;
   gap: 14px;
@@ -12,20 +21,16 @@
   overflow-wrap: anywhere;
 }
 
-.confidence-intro :is(h2, p),
 .analysis-panel :is(h2, h3, h4, p) {
   margin: 0;
 }
 
-.confidence-intro #guessAnswer > * + * {
-  margin-top: 12px;
-}
-
 .confidence-mode {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  font-size: 0.9rem;
   font-weight: 650;
 }
 
@@ -35,7 +40,7 @@
   background: var(--surface);
   border: 1px solid var(--line-strong);
   border-radius: 8px;
-  padding: 7px 10px;
+  padding: 5px 8px;
   max-width: 100%;
 }
 
@@ -44,22 +49,18 @@
   outline-offset: 3px;
 }
 
-.guess-slider {
-  max-width: 32rem;
-}
-
-.confidence-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
 .confidence-status {
   color: var(--ink-soft);
+  flex: 1;
+  margin: 0;
 }
 
 .confidence-status:empty {
   display: none;
+}
+
+#tiles .tile__sub {
+  min-height: 2.9em;
 }
 
 .comparison-scroll {
@@ -543,7 +544,88 @@
 }
 
 @media (max-width: 560px) {
+  .page-head {
+    gap: 8px 16px;
+    margin: 2px 4px 8px;
+  }
+
+  .page-head .eyebrow {
+    margin-bottom: 3px;
+  }
+
+  .page-head small {
+    margin: 2px 0 !important;
+  }
+
+  .page-head__sub {
+    font-size: 0.82rem;
+    line-height: 1.25;
+    margin-top: 4px;
+  }
+
+  .confidence-intro.panel {
+    gap: 6px 10px;
+    padding: 8px 10px;
+  }
+
+  .confidence-status {
+    flex-basis: 100%;
+    min-height: 1.2em;
+  }
+
+  .confidence-status:empty {
+    display: block;
+    visibility: hidden;
+  }
+
+  .grid--tiles-3 {
+    gap: 6px;
+  }
+
+  #tiles .tile {
+    gap: 4px;
+    padding: 10px 12px;
+  }
+
+  #tiles .tile__label {
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+  }
+
+  #tiles .tile__value {
+    font-size: 1.5rem;
+  }
+
+  #tiles .tile__sub {
+    font-size: 0.76rem;
+    line-height: 1.3;
+    min-height: 2.6em;
+  }
+
+  .scenario.panel {
+    padding: 12px;
+  }
+
+  .scenario .panel__head {
+    gap: 3px 8px;
+    margin-bottom: 6px;
+  }
+
   .scenario__controls {
     grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .scenario .slider {
+    gap: 2px;
+  }
+
+  .scenario .slider__head {
+    font-size: 0.76rem;
+    gap: 8px;
+  }
+
+  .scenario .slider input[type="range"] {
+    min-height: 24px;
   }
 }
