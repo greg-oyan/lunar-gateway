@@ -822,7 +822,7 @@
     <div class="i-links-note" id="i-links-note" hidden></div>
   </div>
 
-  <div class="corner" id="cr">Textures: NASA · Three.js · Wikimedia · Procedural<br>DSG-RQMT-001 Simulation</div>
+  <div class="corner" id="cr">Moon and Milky Way: NASA SVS · Earth: Solar System Scope (CC BY 4.0) · Stars: Hipparcos (XHIP)<br>DSG-RQMT-001 Simulation</div>
   <div class="corner" id="ht">Left drag · rotate &nbsp; Right drag · pan<br>Scroll · zoom &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Click module · specs<br>[O] Orbit &nbsp;[G] Gateway &nbsp;[M] Moon &nbsp;[E] Earth &nbsp;[Space] Pause</div>
   <div id="tooltip"></div>
   <div class="corner" id="oleg"><span class="oleg-sw"></span>Southern L2 NRHO · CR3BP model<br>Perilune near the north pole · Apolune near the south pole</div>
@@ -884,6 +884,7 @@
     import { SMAAPass }                       from 'three/addons/postprocessing/SMAAPass.js';
     import { applySuiteNav, buildSuiteHref, loadSuiteCrosswalk, mergeQueryState, readSharedContext } from './suite-assets/suite-context.js';
     import { loadOrbit } from './suite-assets/nrho.js';
+    import { createEarth, createMoon, createSky, createSun, lightStation } from './suite-assets/celestial.js';
     import { setupAssembly } from './suite-assets/simulation-assembly.js';
     import { connectDemoSync, readDemoQuery, readDemoScenario, syncDemoUrl } from './suite-assets/demo-sync.js';
 
@@ -955,15 +956,17 @@
     const tourSkipBtn = document.getElementById('tour-skip');
 
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    const constrained = matchMedia('(any-pointer: coarse)').matches
-      || navigator.deviceMemory <= 4 || navigator.hardwareConcurrency <= 4;
+    // A touchscreen laptop still gets full quality; only touch-first or very small machines do not.
+    const quality = new URLSearchParams(location.search).get('quality');
+    const constrained = matchMedia('(pointer: coarse)').matches
+      || navigator.deviceMemory <= 2 || navigator.hardwareConcurrency <= 2;
     const canvas = document.createElement('canvas');
     const gl = canvas.getContext('webgl2', { alpha:false, antialias:false,
       powerPreference:constrained ? 'low-power' : 'default' });
     const rendererInfo = gl?.getExtension('WEBGL_debug_renderer_info');
     const software = rendererInfo && /swiftshader|llvmpipe|software/i.test(
       gl.getParameter(rendererInfo.UNMASKED_RENDERER_WEBGL));
-    const compact = Boolean(constrained || software);
+    const compact = quality === 'high' ? false : quality === 'low' || Boolean(constrained || software);
     launchWebglStatus.textContent = gl ? `WebGL: ${compact ? 'lightweight' : 'full'} rendering`
       : 'WebGL 2 unavailable · 2D orbit view available';
     if (!gl) {
@@ -1128,7 +1131,7 @@
     });
 
     const renderer = new THREE.WebGLRenderer({ canvas, context:gl, antialias:false });
-    renderer.setPixelRatio(compact ? 0.85 : Math.min(window.devicePixelRatio, 1.5));
+    renderer.setPixelRatio(software && quality !== 'high' ? 0.85 : Math.min(window.devicePixelRatio, compact ? 1.5 : 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.outputColorSpace    = THREE.SRGBColorSpace;
     if ('useLegacyLights' in renderer) renderer.useLegacyLights = false;
@@ -1157,301 +1160,22 @@
     // ═══════════════════════════════════════════════════════════════
     //  LIGHTING
     // ═══════════════════════════════════════════════════════════════
-    scene.add(new THREE.HemisphereLight(0xc8d9fb, 0x090d17, 0.42));
+    scene.add(new THREE.HemisphereLight(0x9fb4d8, 0x0b0d12, 0.10));
+    // Sunlight reflected off Earth: faint, blue, and always from Earth's side.
+    const earthshine = new THREE.DirectionalLight(0x7ea2c8, 0.16);
+    earthshine.position.copy(EARTH_POS);
+    scene.add(earthshine);
 
     const sunLight = new THREE.DirectionalLight(0xfff4de, 3.6);
     sunLight.position.copy(SUN_POS);
     sunLight.castShadow = !compact;
-    sunLight.shadow.mapSize.set(1024, 1024);
+    sunLight.shadow.mapSize.set(2048, 2048);
     const ssc = sunLight.shadow.camera;
     ssc.near=1; ssc.far=5100; ssc.left=ssc.bottom=-9; ssc.right=ssc.top=9;
     sunLight.shadow.bias = -0.00012;
     sunLight.shadow.normalBias = 0.02;
     ssc.updateProjectionMatrix();
     scene.add(sunLight);
-
-    const tl = new THREE.TextureLoader();
-    function loadTexture(file, fallback) {
-      return new Promise(resolve => {
-        tl.load('./suite-assets/vendor/textures/' + file, resolve, undefined, () => resolve(fallback()));
-      });
-    }
-
-    function makeProceduralMoon(W=1024, H=512) {
-      const c=document.createElement('canvas'); c.width=W; c.height=H;
-      const ctx=c.getContext('2d');
-      // Base regolith — warm mid-grey
-      ctx.fillStyle='#8e8c88'; ctx.fillRect(0,0,W,H);
-      // Large-scale terrain variation via pixel noise
-      const img=ctx.getImageData(0,0,W,H); const d=img.data;
-      for (let i=0;i<d.length;i+=4) {
-        const x=(i/4)%W, y=Math.floor(i/4/W);
-        const n = Math.sin(x*0.012)*18 + Math.sin(y*0.015)*14
-                + Math.sin(x*0.035+y*0.028)*10 + Math.sin(x*0.06-y*0.05)*6;
-        const v = Math.round(138 + n);
-        d[i]=v; d[i+1]=v-2; d[i+2]=v-5; d[i+3]=255;
-      }
-      ctx.putImageData(img,0,0);
-      // Mare (dark plains) — a few large dark patches
-      const mares=[{x:0.35,y:0.45,r:0.14},{x:0.55,y:0.38,r:0.10},{x:0.22,y:0.52,r:0.08},{x:0.70,y:0.50,r:0.11}];
-      mares.forEach(m=>{
-        const g=ctx.createRadialGradient(m.x*W,m.y*H,0,m.x*W,m.y*H,m.r*W);
-        g.addColorStop(0,'rgba(70,68,65,0.55)'); g.addColorStop(1,'rgba(0,0,0,0)');
-        ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
-      });
-      // Craters — many sizes via radial gradients
-      for (let i=0;i<380;i++) {
-        const cx=Math.random()*W, cy=Math.random()*H;
-        const sz=Math.pow(Math.random(),2.2)*W*0.055+2;
-        // Ejecta blanket (bright)
-        if (sz>12) {
-          const ej=ctx.createRadialGradient(cx,cy,sz*0.9,cx,cy,sz*2.4);
-          ej.addColorStop(0,'rgba(195,192,188,0.22)'); ej.addColorStop(1,'rgba(0,0,0,0)');
-          ctx.fillStyle=ej; ctx.beginPath(); ctx.arc(cx,cy,sz*2.4,0,Math.PI*2); ctx.fill();
-        }
-        // Rim — bright ring
-        const rim=ctx.createRadialGradient(cx,cy,sz*0.80,cx,cy,sz*1.18);
-        rim.addColorStop(0,'rgba(0,0,0,0)'); rim.addColorStop(0.5,'rgba(205,202,198,0.55)'); rim.addColorStop(1,'rgba(0,0,0,0)');
-        ctx.fillStyle=rim; ctx.beginPath(); ctx.arc(cx,cy,sz*1.3,0,Math.PI*2); ctx.fill();
-        // Floor — dark
-        const dk=0.25+Math.random()*0.35;
-        const fl=ctx.createRadialGradient(cx,cy,0,cx,cy,sz*0.9);
-        fl.addColorStop(0,`rgba(55,53,50,${dk})`); fl.addColorStop(1,'rgba(0,0,0,0)');
-        ctx.fillStyle=fl; ctx.beginPath(); ctx.arc(cx,cy,sz,0,Math.PI*2); ctx.fill();
-      }
-      // Polar frost (south pole, index=0 in our coord convention)
-      const pf=ctx.createRadialGradient(W/2,H,0,W/2,H,H*0.22);
-      pf.addColorStop(0,'rgba(230,228,224,0.55)'); pf.addColorStop(1,'rgba(0,0,0,0)');
-      ctx.fillStyle=pf; ctx.fillRect(0,0,W,H);
-      const t=new THREE.CanvasTexture(c); return t;
-    }
-
-    // ── Procedural Earth day texture (3-D noise continents) ────────
-    function makeProceduralEarth(W=1024, H=512) {
-      // 3-D noise that wraps correctly around a sphere (no seams)
-      function h3(x,y,z) {
-        return ( Math.sin(x*2.1+y*1.7+z*0.9)*0.50
-               + Math.sin(x*4.2-y*3.3+z*2.1)*0.25
-               + Math.sin(x*7.5+y*6.1-z*5.8)*0.125
-               + Math.sin(x*14.1-y*11.4+z*9.6)*0.0625 );
-      }
-      const c=document.createElement('canvas'); c.width=W; c.height=H;
-      const ctx=c.getContext('2d');
-      const img=ctx.createImageData(W,H); const d=img.data;
-      for (let y=0;y<H;y++) for (let x=0;x<W;x++) {
-        const lat=(y/H-0.5)*Math.PI, lon=(x/W)*Math.PI*2-Math.PI;
-        const clat=Math.cos(lat);
-        const nx=clat*Math.cos(lon), ny=clat*Math.sin(lon), nz=Math.sin(lat);
-        const ht=h3(nx,ny,nz);                // "terrain height"
-        const aLat=Math.abs(lat*180/Math.PI); // absolute latitude deg
-        const iceF=Math.max(0,(aLat-68)/22);  // 0→1 at poles
-        let r,g,b;
-        if (ht>0.04) { // ── land ──────────────────────────────────
-          if      (iceF>0.7)  { r=225; g=228; b=232; }         // glacier
-          else if (aLat>55)   { r=120; g=115; b= 90; }         // tundra
-          else if (aLat<22)   { r= 50; g=120; b= 38; }         // tropical
-          else                { r= 72; g=108; b= 48; }         // temperate
-          const mhgt=Math.max(0,ht-0.18)/0.25;
-          r=Math.min(255,r+mhgt*130); g=Math.min(255,g+mhgt*128); b=Math.min(255,b+mhgt*120);
-        } else {       // ── ocean ─────────────────────────────────
-          const dep=-ht;
-          if (dep<0.03) { r=18; g=90;  b=165; }                // coastal
-          else          { r=10; g=42+dep*30; b=110+dep*40; }   // deep
-        }
-        // Polar ice overlay
-        if (iceF>0) { r=r+iceF*(232-r); g=g+iceF*(238-g); b=b+iceF*(248-b); }
-        const i=(y*W+x)*4;
-        d[i]=Math.min(255,Math.max(0,r|0)); d[i+1]=Math.min(255,Math.max(0,g|0));
-        d[i+2]=Math.min(255,Math.max(0,b|0)); d[i+3]=255;
-      }
-      ctx.putImageData(img,0,0);
-      // Subtle cloud wisps
-      for (let i=0;i<12;i++) {
-        const cx=Math.random()*W, cy=H*0.2+Math.random()*H*0.6;
-        const rw=W*0.08+Math.random()*W*0.12, rh=H*0.03+Math.random()*H*0.04;
-        const cg=ctx.createRadialGradient(cx,cy,0,cx,cy,rw);
-        cg.addColorStop(0,'rgba(255,255,255,0.28)'); cg.addColorStop(1,'rgba(255,255,255,0)');
-        ctx.save(); ctx.scale(1, rh/rw); ctx.fillStyle=cg;
-        ctx.beginPath(); ctx.arc(cx, cy*rw/rh, rw, 0, Math.PI*2); ctx.fill(); ctx.restore();
-      }
-      return new THREE.CanvasTexture(c);
-    }
-
-    // ── Procedural Earth night (city lights on land) ────────────
-    function makeProceduralEarthNight(W=512, H=256) {
-      function h3s(x,y,z) { // same seed as day texture
-        return ( Math.sin(x*2.1+y*1.7+z*0.9)*0.50 + Math.sin(x*4.2-y*3.3+z*2.1)*0.25
-               + Math.sin(x*7.5+y*6.1-z*5.8)*0.125 + Math.sin(x*14.1-y*11.4+z*9.6)*0.0625 );
-      }
-      const c=document.createElement('canvas'); c.width=W; c.height=H;
-      const ctx=c.getContext('2d');
-      ctx.fillStyle='#010306'; ctx.fillRect(0,0,W,H);
-      // City light dots on land pixels
-      for (let y=0;y<H;y++) for (let x=0;x<W;x++) {
-        const lat=(y/H-0.5)*Math.PI, lon=(x/W)*Math.PI*2-Math.PI;
-        const clat=Math.cos(lat);
-        const nx=clat*Math.cos(lon), ny=clat*Math.sin(lon), nz=Math.sin(lat);
-        const ht=h3s(nx,ny,nz);
-        const aLat=Math.abs(lat*180/Math.PI);
-        if (ht>0.04 && aLat<70 && Math.random()<0.018) {
-          const bright=0.5+Math.random()*0.5;
-          const sz=1+Math.random()*1.5;
-          const lg=ctx.createRadialGradient(x,y,0,x,y,sz*2);
-          lg.addColorStop(0,`rgba(255,240,200,${bright})`);
-          lg.addColorStop(0.5,`rgba(255,220,140,${bright*0.4})`);
-          lg.addColorStop(1,'rgba(0,0,0,0)');
-          ctx.fillStyle=lg; ctx.beginPath(); ctx.arc(x,y,sz*2,0,Math.PI*2); ctx.fill();
-        }
-      }
-      return new THREE.CanvasTexture(c);
-    }
-
-    // ── Procedural cloud texture ────────────────────────────────
-    function makeProceduralClouds(W=512, H=256) {
-      const c=document.createElement('canvas'); c.width=W; c.height=H;
-      const ctx=c.getContext('2d');
-      ctx.fillStyle='#000'; ctx.fillRect(0,0,W,H);
-      for (let i=0;i<80;i++) {
-        const cx=Math.random()*W, cy=Math.random()*H;
-        const rw=W*0.04+Math.random()*W*0.10, rh=H*0.02+Math.random()*H*0.04;
-        const cg=ctx.createRadialGradient(cx,cy,0,cx,cy,rw);
-        cg.addColorStop(0,`rgba(255,255,255,${0.4+Math.random()*0.4})`);
-        cg.addColorStop(1,'rgba(0,0,0,0)');
-        ctx.save(); ctx.scale(1,rh/rw); ctx.fillStyle=cg;
-        ctx.beginPath(); ctx.arc(cx, cy*rw/rh, rw, 0, Math.PI*2); ctx.fill(); ctx.restore();
-      }
-      return new THREE.CanvasTexture(c);
-    }
-
-    // ═══════════════════════════════════════════════════════════════
-    //  ATMOSPHERE GLOW SHADER
-    // ═══════════════════════════════════════════════════════════════
-    function makeAtmo(radius, color, intensity, power=3.5) {
-      return new THREE.Mesh(
-        new THREE.SphereGeometry(radius*1.022, 64, 32),
-        new THREE.ShaderMaterial({
-          uniforms: { c:{value:new THREE.Color(color)}, i:{value:intensity}, p:{value:power} },
-          vertexShader: `varying vec3 vN,vV;
-            void main(){vN=normalize(normalMatrix*normal);
-              vV=normalize(-(modelViewMatrix*vec4(position,1.0)).xyz);
-              gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
-          fragmentShader: `uniform vec3 c;uniform float i,p;varying vec3 vN,vV;
-            void main(){float r=pow(clamp(1.0-abs(dot(vN,vV)),0.0,1.0),p);
-              gl_FragColor=vec4(c*r*i,r*i);}`,
-          transparent:true, blending:THREE.AdditiveBlending, depthWrite:false, side:THREE.FrontSide,
-        })
-      );
-    }
-
-    // ═══════════════════════════════════════════════════════════════
-    //  STAR FIELD  — stable, large enough to avoid sub-pixel flicker
-    // ═══════════════════════════════════════════════════════════════
-    function buildStars() {
-      const RADIUS = 5000;
-      const group = new THREE.Group();
-
-      function makePositions(count, radius) {
-        const pos = new Float32Array(count * 3);
-        for (let i = 0; i < count; i++) {
-          const u = Math.random() * 2 - 1;
-          const a = Math.random() * Math.PI * 2;
-          const s = Math.sqrt(1 - u * u);
-          const r = radius;
-          pos[i * 3] = r * s * Math.cos(a);
-          pos[i * 3 + 1] = r * s * Math.sin(a);
-          pos[i * 3 + 2] = r * u;
-        }
-        return pos;
-      }
-
-      function makeTintColors(count, subtle) {
-        const col = new Float32Array(count * 3);
-        for (let i = 0; i < count; i++) {
-          const warm = Math.random() > 0.5;
-          const t = subtle ? 0.06 : 0.10;
-          let r = 1.0, g = 1.0, b = 1.0;
-          if (warm) {
-            r = 1.0;
-            g = 0.96 + Math.random() * t;
-            b = 0.90 + Math.random() * t;
-          } else {
-            r = 0.90 + Math.random() * t;
-            g = 0.95 + Math.random() * t;
-            b = 1.0;
-          }
-          col[i * 3] = Math.min(1.0, r);
-          col[i * 3 + 1] = Math.min(1.0, g);
-          col[i * 3 + 2] = Math.min(1.0, b);
-        }
-        return col;
-      }
-
-      const g1 = new THREE.BufferGeometry();
-      g1.setAttribute('position', new THREE.BufferAttribute(makePositions(compact ? 2600 : 7200, RADIUS), 3));
-      const m1 = new THREE.PointsMaterial({
-        color: 0xffffff,
-        size: 1.5,
-        transparent: true,
-        opacity: 0.26,
-        toneMapped: false,
-        depthWrite: false
-      });
-      group.add(new THREE.Points(g1, m1));
-
-      const g2 = new THREE.BufferGeometry();
-      const midCount = compact ? 600 : 1800;
-      g2.setAttribute('position', new THREE.BufferAttribute(makePositions(midCount, RADIUS), 3));
-      g2.setAttribute('color', new THREE.BufferAttribute(makeTintColors(midCount, true), 3));
-      const m2 = new THREE.PointsMaterial({
-        size: 1.2,
-        vertexColors: true,
-        transparent: true,
-        opacity: 0.50,
-        toneMapped: false,
-        depthWrite: false
-      });
-      group.add(new THREE.Points(g2, m2));
-
-      const g3 = new THREE.BufferGeometry();
-      g3.setAttribute('position', new THREE.BufferAttribute(makePositions(400, RADIUS), 3));
-      g3.setAttribute('color', new THREE.BufferAttribute(makeTintColors(400, false), 3));
-      const m3 = new THREE.PointsMaterial({
-        size: 2.5,
-        vertexColors: true,
-        transparent: true,
-        opacity: 0.88,
-        blending: THREE.AdditiveBlending,
-        toneMapped: false,
-        depthWrite: false
-      });
-      group.add(new THREE.Points(g3, m3));
-
-      return group;
-    }
-
-    // ═══════════════════════════════════════════════════════════════
-    //  EARTH GLSL
-    // ═══════════════════════════════════════════════════════════════
-    const EARTH_VERT = `
-      varying vec2 vUv; varying vec3 vWorldN;
-      void main(){vUv=uv; vWorldN=normalize((modelMatrix*vec4(normal,0.0)).xyz);
-        gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`;
-    const EARTH_FRAG = `
-      uniform sampler2D dayTex,nightTex,cloudTex; uniform vec3 sunDir; uniform float cloudOff;
-      varying vec2 vUv; varying vec3 vWorldN;
-      void main(){
-        float ndl=dot(vWorldN,sunDir);
-        float day=smoothstep(-0.10,0.24,ndl);
-        vec3 d=texture2D(dayTex,vUv).rgb;
-        vec3 n=texture2D(nightTex,vUv).rgb * 1.35;
-        float cld=texture2D(cloudTex,vec2(mod(vUv.x+cloudOff,1.0),vUv.y)).r;
-        float lum=dot(d,vec3(0.2126,0.7152,0.0722));
-        d=mix(vec3(lum), d, 0.74) * 0.82;
-        vec3 cloudDay=vec3(0.84,0.87,0.92) * cld * day * 0.30;
-        vec3 cloudNight=vec3(0.09,0.11,0.14) * cld * (1.0-day) * 0.22;
-        vec3 col=mix(n,d,day) + cloudDay + cloudNight;
-        gl_FragColor=vec4(col,1.0);
-      }`;
 
     // ═══════════════════════════════════════════════════════════════
     //  NRHO
@@ -1707,51 +1431,24 @@
     // ═══════════════════════════════════════════════════════════════
     setLoad(5, 'Fetching texture assets…');
 
-    const [moonTex, dayTex, nightTex, cloudTex, skyTex] = await Promise.all([
-      loadTexture('moon_1024.jpg', makeProceduralMoon),
-      loadTexture('earth_atmos_2048.jpg', makeProceduralEarth),
-      loadTexture('earth_lights_2048.png', makeProceduralEarthNight),
-      loadTexture('earth_clouds_1024.png', makeProceduralClouds),
-      loadTexture('starfield_2048.jpg', () => null),
+    const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    const [sky, earth, moon] = await Promise.all([
+      createSky({ pixelRatio:renderer.getPixelRatio(), low:compact }),
+      createEarth({ radius:EARTH_R, sunDirection, anisotropy, low:compact }),
+      createMoon({ radius:MOON_R, anisotropy, low:compact }),
     ]);
     setLoad(70, 'Building celestial scene…');
-
-    moonTex.colorSpace = THREE.SRGBColorSpace;
-    const sky = new THREE.Mesh(
-      new THREE.SphereGeometry(6200, 32, 16),
-      new THREE.MeshBasicMaterial({ map:skyTex, color:skyTex ? 0xa2abc0 : 0x070a11,
-        side:THREE.BackSide, toneMapped:false, depthWrite:false }),
-    );
-    sky.renderOrder = -2;
-    if (skyTex) skyTex.colorSpace = THREE.SRGBColorSpace;
-    scene.add(sky);
-    const starField = buildStars();
-    scene.add(starField);
-
-    // The Sun is a distant angular-size proxy; the light rays stay parallel.
-    const sunMesh = new THREE.Mesh(new THREE.SphereGeometry(23.3, 16, 12),
-      new THREE.MeshBasicMaterial({ color:0xfff4dc, toneMapped:false }));
-    scene.add(sunMesh);
-
-    const moonMesh = new THREE.Mesh(
-      new THREE.SphereGeometry(MOON_R,compact ? 48 : 96,compact ? 24 : 48),
-      new THREE.MeshStandardMaterial({ map:moonTex, roughness:0.96, metalness:0,
-        bumpMap:compact ? null : moonTex, bumpScale:0.13 }),
-    );
-    moonMesh.receiveShadow=moonMesh.castShadow=!compact;
-    scene.add(moonMesh);
-
-    const earthU = {
-      dayTex:{value:dayTex}, nightTex:{value:nightTex}, cloudTex:{value:cloudTex},
-      sunDir:{value:sunDirection}, cloudOff:{value:0},
-    };
-    const earthMesh = new THREE.Mesh(
-      new THREE.SphereGeometry(EARTH_R,compact ? 48 : 96,compact ? 24 : 48),
-      new THREE.ShaderMaterial({uniforms:earthU, vertexShader:EARTH_VERT, fragmentShader:EARTH_FRAG}),
-    );
+    const sun = createSun();
+    const moonMesh = moon.mesh, earthMesh = earth.mesh, earthU = earth.uniforms;
+    scene.add(sky.group, sun.group, moonMesh, earthMesh);
     earthMesh.position.copy(EARTH_POS);
-    scene.add(earthMesh);
-    earthMesh.add(makeAtmo(EARTH_R,'#5d97c8',0.24,3.3));
+    moonMesh.receiveShadow=moonMesh.castShadow=!compact;
+    const sunBlockers = [{ position:moonMesh.position, radius:MOON_R }, { position:earthMesh.position, radius:EARTH_R }];
+    if (!compact) {
+      const maxSize = renderer.capabilities.maxTextureSize;
+      Promise.all([moon.sharpen(), sky.sharpen(), earth.sharpen(maxSize)])
+        .catch(error => console.warn('[LunarGateway] Kept the 2K textures:', error.message));
+    }
 
     // ── NRHO orbit path ────────────────────────────────────────────
     setLoad(82, 'Drawing the corrected NRHO trajectory…');
@@ -1766,6 +1463,7 @@
     const scalePerson = buildScalePerson();
     gatewayGroup.add(scalePerson);
     scene.add(gatewayGroup);
+    lightStation(renderer, gatewayGroup, sunDirection);
     const southPole = new THREE.Vector3(0,-MOON_R,0);
     const poleMarker = new THREE.Mesh(new THREE.SphereGeometry(0.075,12,8),
       new THREE.MeshBasicMaterial({ color:0xffc766, toneMapped:false }));
@@ -2296,7 +1994,7 @@
     const priorGateway=new THREE.Vector3(), gatewayDelta=new THREE.Vector3();
     const sunAtStart=sunDirection.clone(), north=new THREE.Vector3(0,1,0);
     const positionKm=[0,0,0], velocityKmS=[0,0,0];
-    let lastFrame=0, lastHUD=-Infinity, frameId, poleVisible;
+    let lastFrame=0, lastHUD=-Infinity, frameId, poleVisible, slowTime=0, slowFrames=0;
     canvas.addEventListener('webglcontextlost', event => {
       event.preventDefault();
       cancelAnimationFrame(frameId);
@@ -2309,6 +2007,19 @@
       if (compact && now-lastFrame < 30) return;
       const dt=lastFrame ? Math.min((now-lastFrame)/1000,0.15) : 0;
       lastFrame=now;
+      // If this machine cannot hold about 24 fps, draw fewer pixels rather than stutter.
+      if (!software && dt && !document.hidden) {
+        slowTime += dt; slowFrames++;
+        if (slowTime > 4) {
+          if (slowFrames/slowTime < 24 && renderer.getPixelRatio() > 1) {
+            const ratio = Math.max(1, renderer.getPixelRatio()*0.75);
+            renderer.setPixelRatio(ratio);
+            composer?.setPixelRatio(ratio);
+            sky.setPixelRatio(ratio);
+          }
+          slowTime = slowFrames = 0;
+        }
+      }
       advanceAssembly(dt);
 
       if(!simPaused) simTime+=dt*simScale;
@@ -2321,7 +2032,6 @@
       gatewayGroup.position.copy(gwPos);
       sunDirection.copy(sunAtStart).applyAxisAngle(north, -simTime / (orbit.synodicDays*86400) * Math.PI*2);
       sunLight.position.copy(sunDirection).multiplyScalar(5000);
-      sunMesh.position.copy(sunLight.position);
 
       // Gateway attitude: X along velocity, Y toward Sun
       const velDir=_v0.fromArray(velocityKmS).normalize();
@@ -2385,10 +2095,11 @@
       _trailGeo.setDrawRange(0,_trailCount);
 
       if (now-lastHUD>=120) { updateHUD(state); lastHUD=now; }
-      // Keep starfield effectively at infinity: no translation parallax.
-      starField.position.copy(camera.position);
-      sky.position.copy(camera.position);
+      // Stars and Sun sit at infinity; the sky turns once per sidereal month in this frame.
+      sky.group.position.copy(camera.position);
+      sky.group.rotation.y = -simTime / (orbit.siderealDays*86400) * Math.PI*2;
       controls.update(dt);
+      sun.update(camera, sunDirection, sunBlockers, gatewayGroup, now, dt);
       if (composer) composer.render();
       else renderer.render(scene,camera);
     }
