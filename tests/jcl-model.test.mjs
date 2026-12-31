@@ -141,6 +141,9 @@ test('buyback, tornado and sensitivity compare assumptions on common draws', () 
   const sensitivity = runSensitivityAnalysis(inputs);
   assert.deepEqual(sensitivity.map(({ scale }) => scale), [0.75, 1, 1.25]);
   assert.ok(sensitivity[0].p70Cost < sensitivity[1].p70Cost && sensitivity[1].p70Cost < sensitivity[2].p70Cost);
+  const headline = runJclModel(inputs);
+  assert.equal(sensitivity[1].p70Cost, headline.p70Cost);
+  assert.equal(sensitivity[1].confidenceInBudget, headline.confidenceInBudget);
   for (const scenario of sensitivity) {
     assert.ok(scenario.p50SlipMonths >= 0);
     assert.ok(scenario.jointConfidencePlan >= 0 && scenario.jointConfidencePlan <= scenario.confidenceInBudget);

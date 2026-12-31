@@ -629,3 +629,7 @@
     min-height: 24px;
   }
 }
+
+#jclViews[aria-busy="true"] {
+  opacity: 0.55;
+}

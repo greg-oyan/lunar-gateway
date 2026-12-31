@@ -34,6 +34,7 @@ const state = {
   confidenceFilter: '',
   illustrativeOnly: false,
   selectedCostRowId: '',
+  openCostElements: new Set(),
   illustrativeRows: new Set(),
   crosswalk: null,
   sharedContext: {},
@@ -1213,12 +1214,23 @@ function renderCostCitations(row) {
   return `<span class="cost-citations">${links.join('')}</span>`;
 }
 
+// "1.3.2" belongs to "1.3". The program total and the elements stand on their own.
+function costElementOf(id) {
+  const parts = (id || '').split('.');
+  return parts.length > 2 ? parts.slice(0, 2).join('.') : null;
+}
+
 function renderCostRows(rows) {
+  const filtered = Boolean(state.confidenceFilter || state.illustrativeOnly);
   return rows.map((row) => {
     const selected = row.id === state.selectedCostRowId;
+    const element = costElementOf(row.id);
+    const parts = element || filtered ? 0 : state.data.categories.filter((other) => costElementOf(other.id) === row.id).length;
+    const open = state.openCostElements.has(row.id);
+    const name = `<span class="mono">${escapeHtml(row.id)}</span> ${escapeHtml(row.name)}`;
     return `
-      <tr id="cost-row-${escapeHtml(row.id)}"${selected ? ' aria-current="true"' : ''}>
-        <th scope="row"><span class="mono">${escapeHtml(row.id)}</span> ${escapeHtml(row.name)}</th>
+      <tr id="cost-row-${escapeHtml(row.id)}"${selected ? ' aria-current="true"' : ''}${element ? ' class="cost-row--part"' : ''}>
+        <th scope="row">${parts ? `<button type="button" class="cost-row__toggle" data-cost-element="${escapeHtml(row.id)}" aria-expanded="${open}">${name}<span class="cost-row__parts">${parts} parts</span></button>` : name}</th>
         <td>${roundedAmount(row.baseUsd)}${renderCostCitations(row)}</td>
         <td>${confidenceBadge(row.confidenceLevel)}</td>
         <td>${state.illustrativeRows.has(row.id) ? '<span class="cost-badge cost-badge--illustrative">Illustrative only</span>' : '—'}</td>
@@ -1227,9 +1239,25 @@ function renderCostRows(rows) {
 }
 
 function visibleCostRows() {
+  const filtered = state.confidenceFilter || state.illustrativeOnly;
   return state.data.categories.filter((row) =>
+    (filtered || !costElementOf(row.id) || state.openCostElements.has(costElementOf(row.id))) &&
     (!state.confidenceFilter || row.confidenceLevel === state.confidenceFilter) &&
     (!state.illustrativeOnly || state.illustrativeRows.has(row.id)));
+}
+
+function costAllLabel() {
+  return state.openCostElements.size ? 'Close all elements' : 'Open all elements';
+}
+
+function updateCostRows(focusSelector) {
+  const rows = visibleCostRows();
+  document.getElementById('cost-breakdown-rows').innerHTML = renderCostRows(rows);
+  document.getElementById('cost-row-count').textContent = costRowCount(rows);
+  const all = document.querySelector('[data-cost-all]');
+  all.textContent = costAllLabel();
+  all.hidden = Boolean(state.confidenceFilter || state.illustrativeOnly);
+  if (focusSelector) document.querySelector(focusSelector)?.focus({ preventScroll: true });
 }
 
 function costRowCount(rows) {
@@ -1258,6 +1286,7 @@ function renderCostBreakdown() {
           </select>
         </div>
         <label><input id="cost-illustrative-filter" type="checkbox"${state.illustrativeOnly ? ' checked' : ''}> Illustrative only</label>
+        <button type="button" class="cost-breakdown__all" data-cost-all>${costAllLabel()}</button>
       </div>
       <p id="cost-row-count" role="status">${costRowCount(rows)}</p>
       <div class="cost-breakdown__scroll" role="region" aria-label="Cost breakdown table" tabindex="0">
@@ -1906,6 +1935,7 @@ function setScope(wbsId) {
   if (!wbsId) return;
   state.sharedContext.wbs = wbsId;
   state.selectedCostRowId = wbsId;
+  if (costElementOf(wbsId)) state.openCostElements.add(costElementOf(wbsId));
   mergeQueryState({ row: '' });
   state.yearSeriesMode = state.categoriesById.get(wbsId)?.yearly?.length ? 'selected-wbs' : 'anchor';
   normalizeScopedSelection();
@@ -1934,6 +1964,19 @@ function handleClick(event) {
   }
   if (actionButton?.dataset.action === 'reset-view') {
     resetView();
+    return;
+  }
+
+  const costElement = event.target.closest('[data-cost-element]')?.dataset.costElement;
+  if (costElement) {
+    if (!state.openCostElements.delete(costElement)) state.openCostElements.add(costElement);
+    updateCostRows(`[data-cost-element="${costElement}"]`);
+    return;
+  }
+  if (event.target.closest('[data-cost-all]')) {
+    state.openCostElements = new Set(state.openCostElements.size ? [] :
+      state.data.categories.map((row) => costElementOf(row.id)).filter(Boolean));
+    updateCostRows();
     return;
   }
 
@@ -1986,6 +2029,7 @@ async function loadDataset() {
     state.illustrativeRows = findIllustrativeRows(data);
     const rowFromUrl = urlParams.get('row');
     state.selectedCostRowId = state.categoriesById.has(rowFromUrl) ? rowFromUrl : state.sharedContext.wbs || '';
+    if (costElementOf(state.selectedCostRowId)) state.openCostElements.add(costElementOf(state.selectedCostRowId));
     state.yearsById = new Map(data.years.map((year) => [year.fy, year]));
     state.methodsById = new Map(data.methodology.cards.map((card) => [card.id, card]));
     state.anchors = buildAnchors(data);
@@ -2030,8 +2074,6 @@ elements.activeViewContent.addEventListener('change', (event) => {
   } else {
     return;
   }
-  const rows = visibleCostRows();
-  document.getElementById('cost-breakdown-rows').innerHTML = renderCostRows(rows);
-  document.getElementById('cost-row-count').textContent = costRowCount(rows);
+  updateCostRows();
 });
 loadDataset();

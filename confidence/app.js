@@ -286,6 +286,8 @@ function renderSkeleton() {
         </div>
       </article>
 
+      <div class="stack" id="jclViews" hidden></div>
+
       <details class="panel fold" id="risksFold" ${isDefaultRiskSet() ? '' : 'open'}>
         <summary>
           <h2 class="fold__title" id="risksTitle">Risk events in the model</h2>
@@ -323,12 +325,16 @@ function renderSkeleton() {
         </summary>
         <div class="fold__body" id="assumptions"></div>
       </details>
-      <section class="panel" aria-labelledby="modelComparisonTitle">
-        <h2 class="panel__title" id="modelComparisonTitle">Old vs New headline numbers</h2>
-        <p class="panel__note">Default settings and risk set, not the current scenario. Both models use the same fixed seed.</p>
-        <div id="modelComparison"></div>
-      </section>
-      <div class="stack" id="jclViews" hidden></div>
+      <details class="panel fold">
+        <summary>
+          <h2 class="fold__title" id="modelComparisonTitle">Old vs New headline numbers</h2>
+          <span class="fold__note">Classic model against the schedule-driven one</span>
+        </summary>
+        <div class="fold__body">
+          <p class="panel__note">Default settings and risk set, not the current scenario. Both models use the same fixed seed.</p>
+          <div id="modelComparison"></div>
+        </div>
+      </details>
       ${scenarioComparisonHtml()}
       </div>
       ${planRealityHtml()}
@@ -791,10 +797,15 @@ function renderComparison() {
     rows.map(([label, key, format]) => [label, format(classic[key]), format(jcl[key])]));
 }
 
-function jclPanel(id, title, content) {
-  return `<section class="panel analysis-panel" aria-labelledby="${id}">
-    <h2 class="panel__title" id="${id}">${title}</h2>${content}
-  </section>`;
+// Each analysis states its finding while closed; the working is one click away.
+function jclPanel(id, title, finding, content, open) {
+  return `<details class="panel fold analysis-panel" data-analysis="${id}"${open ? ' open' : ''}>
+    <summary>
+      <h2 class="fold__title" id="${id}">${title}</h2>
+      <span class="fold__note">${finding}</span>
+    </summary>
+    <div class="fold__body">${content}</div>
+  </details>`;
 }
 
 function taskBar(percent) {
@@ -845,19 +856,26 @@ function renderJclViews() {
       <span class="tornado-track" aria-hidden="true">${tornadoMarks(row.lowP70Cost - row.baseP70Cost, 'low')}${tornadoMarks(row.highP70Cost - row.baseP70Cost, 'high')}</span>
       <div class="tornado-values"><span>Low (${escapeHtml(row.lowLabel)}): ${usdB(row.lowP70Cost)} · ${row.lowP50Slip.toFixed(1)} months median slip</span><span>High (${escapeHtml(row.highLabel)}): ${usdB(row.highP70Cost)} · ${row.highP50Slip.toFixed(1)} months median slip</span></div>
     </li>`).join('')}</ol>`;
-  const sensitivityHtml = `<p>The optimistic and stressed presets scale risk probability, risk consequence, task duration spread, and delay burn by −25% and +25% from the current settings. Cost correlation stays fixed. Each preset uses 2,000 trials.</p>
+  const sensitivityHtml = `<p>The optimistic and stressed presets scale risk probability, risk consequence, task duration spread, and delay burn by −25% and +25% from the current settings. Cost correlation stays fixed. Each preset runs the same 10,000 trials as the headline numbers.</p>
     ${comparisonTable('Sensitivity analysis', sensitivity.map((row) => row.label), [
       ['P70 cost', ...sensitivity.map((row) => usdB(row.p70Cost))],
       ['Confidence in $7.3B', ...sensitivity.map((row) => formatPercent(row.confidenceInBudget, 2))],
       ['Median launch slip', ...sensitivity.map((row) => `${row.p50SlipMonths.toFixed(1)} months`)],
       ['Joint confidence at plan', ...sensitivity.map((row) => formatPercent(row.jointConfidencePlan, 2))],
     ])}`;
+  const open = new Set([...host.querySelectorAll('details[data-analysis][open]')].map((panel) => panel.dataset.analysis));
+  const driver = model.criticality.find((task) => task.criticalityIndex < 1) ?? model.criticality[0];
+  const panel = (id, title, finding, content) => jclPanel(id, title, finding, content, open.has(id));
   host.innerHTML = [
-    jclPanel('criticalityTitle', 'Criticality index', criticalityHtml),
-    jclPanel('haloTitle', 'If HALO is three months late, what happens to everything else?', haloHtml),
-    jclPanel('buybackTitle', 'Which $20 million buys back the most time?', buybackHtml),
-    jclPanel('tornadoTitle', 'Tornado chart: what moves P70 cost most?', tornadoHtml),
-    jclPanel('sensitivityTitle', 'What if my assumptions are wrong?', sensitivityHtml),
+    panel('haloTitle', 'If HALO is three months late, what happens to everything else?',
+      `One slip: ${halo.handoffOnly.launchSlipDays} days at launch. Every HALO task late: ${halo.launchSlipDays} days.`, haloHtml),
+    panel('buybackTitle', 'Which $20 million buys back the most time?',
+      buyback.length ? `${escapeHtml(buyback[0].label)}: ${buyback[0].daysBoughtBack.toFixed(1)} days` : 'No launch-path risk to buy down', buybackHtml),
+    panel('tornadoTitle', 'Tornado chart: what moves P70 cost most?', escapeHtml(tornado[0]?.label ?? ''), tornadoHtml),
+    panel('sensitivityTitle', 'What if my assumptions are wrong?',
+      `P70 cost from ${usdB(sensitivity[0].p70Cost)} to ${usdB(sensitivity.at(-1).p70Cost)}`, sensitivityHtml),
+    panel('criticalityTitle', 'Criticality index',
+      `${escapeHtml(driver.name)}: critical in ${formatPercent(driver.criticalityIndex, 0)} of trials`, criticalityHtml),
   ].join('');
 }
 
@@ -1047,7 +1065,7 @@ async function rerun() {
   let job;
   try {
     const requests = classic ? { baseline: { type: 'runModel' } } : {
-      all: { type: 'runAll', settings },
+      model: { type: 'runModel', settings },
       ranges: { type: 'runModel', settings: { ...rangesSettings, taskDurationSpreadScale: 0 } },
       ...(!state.baselineJcl && !defaults ? { baseline: { type: 'runModel' } } : {}),
     };
@@ -1056,10 +1074,9 @@ async function rerun() {
     const outputs = await job.promise;
     if (!outputs || state.job !== job) return;
     state.comparisonError = false;
-    state.baselineJcl ??= outputs.baseline ?? (defaults ? outputs.all?.model : null);
+    state.baselineJcl ??= outputs.baseline ?? (defaults ? outputs.model : null);
     if (!classic) {
-      state.analyses = outputs.all;
-      state.result = { ...outputs.all.model, riskStats: new Map(outputs.all.model.riskStats) };
+      state.result = { ...outputs.model, riskStats: new Map(outputs.model.riskStats) };
       state.rangesOnly = outputs.ranges;
     }
   } catch {
@@ -1074,6 +1091,28 @@ async function rerun() {
   state.busy = false;
   renderExperience();
   if (state.result) renderResults();
+  if (state.result && !classic) runAnalyses(settings);
+}
+
+// The headline is on screen by now. The analyses take several times longer and
+// follow; until they land, the previous ones stay in place, dimmed.
+async function runAnalyses(settings) {
+  const model = state.result;
+  const host = document.getElementById('jclViews');
+  host.setAttribute('aria-busy', 'true');
+  const job = runWorker({ analyses: { type: 'runAnalyses', settings } });
+  state.job = job;
+  let outputs;
+  try {
+    outputs = await job.promise;
+  } catch {
+    outputs = null;
+  }
+  if (state.job !== job) return;
+  state.job = null;
+  host.removeAttribute('aria-busy');
+  state.analyses = outputs ? { ...outputs.analyses, model } : null;
+  renderJclViews();
 }
 
 function setTargets(cost, slip) {

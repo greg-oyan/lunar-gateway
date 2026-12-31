@@ -125,6 +125,16 @@ export async function renderRtfPreview(preview, { url, doc, passage, context, cr
     const { selected, related } = findPassage(blocks, passage, context, crosswalk);
     const references = new Map(sentences.map(({ id, text }) => [id, sentenceLinks(text, doc, crosswalk)]));
     const allLinks = new Map([...references.values()].flatMap((links) => [...links]));
+    // On small screens a long document opens as its first page. A linked passage opens all of it.
+    const more = preview.querySelector('.rtf-more');
+    more.hidden = Boolean(selected);
+    preview.classList.toggle('rtf-preview--short', !selected);
+    more.onclick = () => {
+      preview.classList.remove('rtf-preview--short');
+      more.hidden = true;
+      content.tabIndex = -1;
+      content.focus({ preventScroll: true });
+    };
     if (allLinks.size) {
       const details = document.createElement('details');
       details.className = 'rtf-linked';

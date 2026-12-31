@@ -100,3 +100,15 @@ for (const width of [1440, 390]) {
     expect(violations.filter(({ impact }) => ['serious', 'critical'].includes(impact))).toEqual([]);
   });
 }
+
+test('phones open a long document as one page, with the rest a tap away', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/documents/?doc=doc-card');
+  const more = page.getByRole('button', { name: 'Read the whole document' });
+  await expect(more).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThan(5000);
+  await more.click();
+  await expect(more).toBeHidden();
+  await expect(page.locator('.rtf-content')).toBeFocused();
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeGreaterThan(10_000);
+});
