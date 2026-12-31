@@ -226,9 +226,8 @@
       padding: 10px 14px;
       border: 1px solid #17324e;
       border-radius: 999px;
-      background: rgba(0, 8, 22, 0.88);
+      background: rgba(0, 8, 22, 0.93);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(96, 166, 216, 0.08);
-      backdrop-filter: blur(12px);
       color: #a8daff;
     }
     #suite-dock summary::-webkit-details-marker { display: none; }
@@ -237,9 +236,8 @@
       padding: 14px 16px 16px;
       border: 1px solid #17324e;
       border-radius: 18px;
-      background: rgba(0, 8, 22, 0.9);
+      background: rgba(0, 8, 22, 0.94);
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(96, 166, 216, 0.08);
-      backdrop-filter: blur(14px);
     }
     #suite-dock .suite-dock__copy {
       color: #6f99b9;
@@ -303,7 +301,6 @@
       box-shadow:
         0 20px 48px rgba(0, 0, 0, 0.55),
         inset 0 1px 0 rgba(156, 211, 255, 0.08);
-      backdrop-filter: blur(18px);
       color: #d7eeff;
       font-family: 'Courier New', monospace;
       letter-spacing: 0.9px;
@@ -438,9 +435,8 @@
     #hud {
       position: fixed; top: 20px; left: 20px;
       font: 13px/1 'Courier New', monospace; letter-spacing: 1px; color: #4a7a9b;
-      background: rgba(0,4,16,0.90); border: 1px solid #0d2840; border-left: 3px solid #1e6080;
+      background: rgba(0,4,16,0.96); border: 1px solid #0d2840; border-left: 3px solid #1e6080;
       padding: 18px 22px 16px; width: min(352px, calc(100vw - 28px)); box-sizing: border-box; z-index: 50;
-      backdrop-filter: blur(12px);
       box-shadow: 0 4px 40px rgba(0,0,0,0.80), inset 0 1px 0 rgba(80,160,207,0.08);
       pointer-events: none; opacity: 0; transition: opacity 2s ease 0.5s;
     }
@@ -550,8 +546,8 @@
     #info {
       position: fixed; top: 20px; right: 20px; width: 315px;
       font: 12px/1 'Courier New', monospace; letter-spacing: 1px; color: #4a7a9b;
-      background: rgba(0,4,16,0.92); border: 1px solid #0d2840; border-right: 3px solid #1e6080;
-      padding: 18px 22px 20px; z-index: 50; backdrop-filter: blur(12px);
+      background: rgba(0,4,16,0.97); border: 1px solid #0d2840; border-right: 3px solid #1e6080;
+      padding: 18px 22px 20px; z-index: 50;
       box-shadow: 0 4px 40px rgba(0,0,0,0.80), inset 0 1px 0 rgba(80,160,207,0.08);
       transform: translateX(calc(100% + 26px));
       transition: transform 0.38s cubic-bezier(0.25,0.46,0.45,0.94);
@@ -607,7 +603,7 @@
       position:fixed; display:none; pointer-events:none; z-index:200;
       background:rgba(0,4,18,0.94); border:1px solid #1e6080; border-left:3px solid #246e90;
       color:#64c0e4; font:11px/1 'Courier New',monospace; letter-spacing:2px;
-      padding:6px 12px; text-transform:uppercase; backdrop-filter:blur(8px);
+      padding:6px 12px; text-transform:uppercase;
       box-shadow:0 2px 20px rgba(0,0,0,0.75);
     }
     /* ═══ Phase animations ══════════════════════════════════════════ */
@@ -877,14 +873,11 @@
   <script type="module">
     import * as THREE                         from 'three';
     import { OrbitControls }                  from 'three/addons/controls/OrbitControls.js';
-    import { EffectComposer }                 from 'three/addons/postprocessing/EffectComposer.js';
-    import { RenderPass }                     from 'three/addons/postprocessing/RenderPass.js';
-    import { UnrealBloomPass }                from 'three/addons/postprocessing/UnrealBloomPass.js';
-    import { OutputPass }                     from 'three/addons/postprocessing/OutputPass.js';
-    import { SMAAPass }                       from 'three/addons/postprocessing/SMAAPass.js';
     import { applySuiteNav, buildSuiteHref, loadSuiteCrosswalk, mergeQueryState, readSharedContext } from './suite-assets/suite-context.js';
     import { loadOrbit } from './suite-assets/nrho.js';
-    import { createEarth, createMoon, createSky, createSun, lightStation } from './suite-assets/celestial.js';
+    import { createEarth, createMoon, createSky, createSun, lightStation, reserveSharpMaps, sharpenAll } from './suite-assets/celestial.js';
+    import { createCinematic } from './suite-assets/cinematic.js';
+    import { createTextureStream } from './suite-assets/texture-stream.js';
     import { setupAssembly } from './suite-assets/simulation-assembly.js';
     import { connectDemoSync, readDemoQuery, readDemoScenario, syncDemoUrl } from './suite-assets/demo-sync.js';
 
@@ -1139,6 +1132,7 @@
     renderer.toneMappingExposure = LOOK.exposure;
     renderer.shadowMap.enabled   = !compact;
     renderer.shadowMap.type      = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.autoUpdate = false;
     document.body.appendChild(renderer.domElement);
 
     // ═══════════════════════════════════════════════════════════════
@@ -1444,11 +1438,6 @@
     earthMesh.position.copy(EARTH_POS);
     moonMesh.receiveShadow=moonMesh.castShadow=!compact;
     const sunBlockers = [{ position:moonMesh.position, radius:MOON_R }, { position:earthMesh.position, radius:EARTH_R }];
-    if (!compact) {
-      const maxSize = renderer.capabilities.maxTextureSize;
-      Promise.all([moon.sharpen(), sky.sharpen(), earth.sharpen(maxSize)])
-        .catch(error => console.warn('[LunarGateway] Kept the 2K textures:', error.message));
-    }
 
     // ── NRHO orbit path ────────────────────────────────────────────
     setLoad(82, 'Drawing the corrected NRHO trajectory…');
@@ -1494,14 +1483,8 @@
     const _trailRing = new Float32Array(TRAIL_N * 3);
     let _trailHead=0, _trailCount=0;
 
-    const composer = compact ? null : new EffectComposer(renderer);
-    if (composer) {
-      composer.addPass(new RenderPass(scene,camera));
-      composer.addPass(new UnrealBloomPass(new THREE.Vector2(window.innerWidth,window.innerHeight),
-        LOOK.bloomStrength, LOOK.bloomRadius, LOOK.bloomThreshold));
-      composer.addPass(new SMAAPass(window.innerWidth*renderer.getPixelRatio(), window.innerHeight*renderer.getPixelRatio()));
-      composer.addPass(new OutputPass());
-    }
+    const cinematic = compact ? null : createCinematic(renderer, scene, camera, sky.backdrop,
+      { strength:LOOK.bloomStrength, radius:LOOK.bloomRadius, threshold:LOOK.bloomThreshold });
 
     // ═══════════════════════════════════════════════════════════════
     //  RAYCASTER + SELECTION
@@ -1924,6 +1907,15 @@
         return { simTime, ...sampleScene(simTime) };
       },
     };
+    const hudParts={};
+    let shownPct;
+    const hudEl=id=>hudParts[id] ??= document.getElementById(id);
+    // Touch the page only when a reading changes; every write makes the browser redraw the panel.
+    function setText(id, text, className) {
+      const el=hudEl(id);
+      if (el.textContent!==text) el.textContent=text;
+      if (className && el.className!==className) el.className=className;
+    }
     function updateHUD({ altKm:alt, speedKmS:v }) {
       const M=((2*Math.PI/T_REAL*simTime)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);
       const isPeri=alt<5000;
@@ -1934,15 +1926,12 @@
       else                phase='INBOUND → PERILUNE';
       // Orbit progress (0→100 from perilune→apolune→perilune)
       const orbPct = Math.round((M / (2*Math.PI)) * 100);
-      document.getElementById('h-met').textContent=fmtMET(simTime);
-      const altEl=document.getElementById('h-alt');
-      altEl.textContent=alt<10000?`⚠ ${Math.round(alt).toLocaleString()} km`:`${Math.round(alt).toLocaleString()} km`;
-      altEl.className=isPeri?'h-alert':'h-val';
-      document.getElementById('h-vel').textContent=v.toFixed(3)+' km/s';
-      const phEl=document.getElementById('h-phase');
-      phEl.textContent=phase;
-      phEl.className=isPeri?'h-phase phase-alert':'h-phase';
-      document.getElementById('h-orb-fill').style.width=orbPct+'%';
+      const altText=`${alt<10000 ? '⚠ ' : ''}${Math.round(alt).toLocaleString()} km`;
+      setText('h-met', fmtMET(simTime));
+      setText('h-alt', altText, isPeri?'h-alert':'h-val');
+      setText('h-vel', v.toFixed(3)+' km/s');
+      setText('h-phase', phase, isPeri?'h-phase phase-alert':'h-phase');
+      if (orbPct!==shownPct) hudEl('h-orb-fill').style.width=(shownPct=orbPct)+'%';
     }
 
     // ═══════════════════════════════════════════════════════════════
@@ -1953,7 +1942,7 @@
       camera.aspect=w/h;
       if (w <= 640) camera.setViewOffset(w,h,0,-h*0.145,w,h);
       else camera.clearViewOffset();
-      renderer.setSize(w,h); composer?.setSize(w,h);
+      renderer.setSize(w,h); cinematic?.resize();
     }
     window.addEventListener('resize',updateViewport);
     updateViewport();
@@ -1961,6 +1950,16 @@
     // ═══════════════════════════════════════════════════════════════
     //  READY
     // ═══════════════════════════════════════════════════════════════
+    let textures = null;
+    if (cinematic) {
+      setLoad(95,'Preparing the graphics card…');
+      renderer.shadowMap.needsUpdate = true;
+      try {
+        textures = createTextureStream(renderer);
+        reserveSharpMaps(textures, renderer.capabilities.maxTextureSize, anisotropy);
+      } catch { /* The 2K maps stay. */ }
+      await cinematic.warmUp();
+    }
     setLoad(100,'Launching simulation…');
     setTimeout(hideLoading, 380);
     applyDemoSelection = (previous) => {
@@ -1994,6 +1993,7 @@
     const priorGateway=new THREE.Vector3(), gatewayDelta=new THREE.Vector3();
     const sunAtStart=sunDirection.clone(), north=new THREE.Vector3(0,1,0);
     const positionKm=[0,0,0], velocityKmS=[0,0,0];
+    const shadowSun=new THREE.Vector3(0,0,1);
     let lastFrame=0, lastHUD=-Infinity, frameId, poleVisible, slowTime=0, slowFrames=0;
     canvas.addEventListener('webglcontextlost', event => {
       event.preventDefault();
@@ -2014,7 +2014,7 @@
           if (slowFrames/slowTime < 24 && renderer.getPixelRatio() > 1) {
             const ratio = Math.max(1, renderer.getPixelRatio()*0.75);
             renderer.setPixelRatio(ratio);
-            composer?.setPixelRatio(ratio);
+            cinematic?.resize();
             sky.setPixelRatio(ratio);
           }
           slowTime = slowFrames = 0;
@@ -2094,16 +2094,25 @@
       _trailLine.material.uniforms.tCount.value=_trailCount;
       _trailGeo.setDrawRange(0,_trailCount);
 
-      if (now-lastHUD>=120) { updateHUD(state); lastHUD=now; }
+      if (now-lastHUD>=60) { updateHUD(state); lastHUD=now; }
       // Stars and Sun sit at infinity; the sky turns once per sidereal month in this frame.
       sky.group.position.copy(camera.position);
       sky.group.rotation.y = -simTime / (orbit.siderealDays*86400) * Math.PI*2;
       controls.update(dt);
       sun.update(camera, sunDirection, sunBlockers, gatewayGroup, now, dt);
-      if (composer) composer.render();
+      // The Moon is round, so its shadow only changes as the Sun moves or the station passes near.
+      if (shadowSun.angleTo(sunDirection) > 0.0005 || gwPos.lengthSq() < 200) {
+        shadowSun.copy(sunDirection);
+        renderer.shadowMap.needsUpdate = true;
+      }
+      if (cinematic) cinematic.render();
       else renderer.render(scene,camera);
+      textures?.tick();
     }
     frameId=requestAnimationFrame(tick);
+    // Let the opening view settle before fetching the sharper maps.
+    if (textures) setTimeout(() => sharpenAll({ moon, sky, earth }, textures, renderer.capabilities.maxTextureSize)
+      .catch(error => console.warn('[LunarGateway] Kept the 2K textures:', error.message)), 1200);
 
     }
 
