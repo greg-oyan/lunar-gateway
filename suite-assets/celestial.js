@@ -420,6 +420,15 @@ export function lightStation(renderer, station, sunDirection) {
 }
 
 // ── Sharper maps, one after another, without interrupting the animation ───
+export function reserveSharpMaps(stream, maxSize, anisotropy) {
+  const globe = { anisotropy }, color = { anisotropy, srgb: true };
+  const maps = { 'moon_color_4k.webp': color, 'moon_normal_4k.webp': globe, 'milkyway_4k.webp': { srgb: true },
+    'earth_day_4k.webp': color, 'earth_night_4k.webp': color };
+  for (const [file, options] of Object.entries(maps)) stream.reserve(TEXTURES + file, 4096, 2048, options);
+  const size = maxSize >= 8192 ? 8 : 4;
+  stream.reserve(`${TEXTURES}earth_clouds_${size}k.webp`, size * 1024, size * 512, { anisotropy, single: true });
+}
+
 export async function sharpenAll({ moon, sky, earth }, stream, maxSize) {
   // Without a worker or readable canvas, fall back to sending each map whole.
   const load = (file, options) => stream.load(TEXTURES + file, options).catch(() => loadMap(file, options));

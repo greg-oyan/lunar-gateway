@@ -875,7 +875,7 @@
     import { OrbitControls }                  from 'three/addons/controls/OrbitControls.js';
     import { applySuiteNav, buildSuiteHref, loadSuiteCrosswalk, mergeQueryState, readSharedContext } from './suite-assets/suite-context.js';
     import { loadOrbit } from './suite-assets/nrho.js';
-    import { createEarth, createMoon, createSky, createSun, lightStation, sharpenAll } from './suite-assets/celestial.js';
+    import { createEarth, createMoon, createSky, createSun, lightStation, reserveSharpMaps, sharpenAll } from './suite-assets/celestial.js';
     import { createCinematic } from './suite-assets/cinematic.js';
     import { createTextureStream } from './suite-assets/texture-stream.js';
     import { setupAssembly } from './suite-assets/simulation-assembly.js';
@@ -1954,8 +1954,11 @@
     if (cinematic) {
       setLoad(95,'Preparing the graphics card…');
       renderer.shadowMap.needsUpdate = true;
+      try {
+        textures = createTextureStream(renderer);
+        reserveSharpMaps(textures, renderer.capabilities.maxTextureSize, anisotropy);
+      } catch { /* The 2K maps stay. */ }
       await cinematic.warmUp();
-      try { textures = createTextureStream(renderer); } catch { /* The 2K maps stay. */ }
     }
     setLoad(100,'Launching simulation…');
     setTimeout(hideLoading, 380);

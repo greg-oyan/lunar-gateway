@@ -57,23 +57,43 @@ export function createTextureStream(renderer) {
     settle = (error, message) => { if (error) reject(error); else resolve(message); };
     thread.postMessage(job);
   });
+  const reserved = new Map();
+  function allocate(width, height, { srgb, single, anisotropy = 1 }) {
+    const map = new THREE.FramebufferTexture(width, height); // Storage only; no pixels are sent.
+    map.format = single ? THREE.RedFormat : THREE.RGBAFormat;
+    map.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+    map.wrapS = THREE.RepeatWrapping;
+    map.magFilter = THREE.LinearFilter;
+    map.minFilter = THREE.LinearMipmapLinearFilter;
+    map.anisotropy = anisotropy;
+    map.flipY = false;
+    map.unpackAlignment = 1;
+    renderer.initTexture(map);
+    return map;
+  }
+  function fillMips(map) {
+    const gl = renderer.getContext();
+    renderer.state.bindTexture(gl.TEXTURE_2D, renderer.properties.get(map).__webglTexture);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    renderer.state.unbindTexture();
+  }
   const nextFrame = () => new Promise(resolve => waiting.push(resolve));
 
   return {
     // Called once per drawn frame.
     tick() { waiting.shift()?.(); },
+    // The driver blanks a new texture when it is first touched, which can take a tenth of a
+    // second at these sizes. Reserving behind the loading screen gets that over with.
+    reserve(url, width, height, options) {
+      const map = allocate(width, height, options);
+      fillMips(map);
+      reserved.set(url, map);
+    },
     // One map at a time; resolves with a finished texture.
     async load(url, { srgb = false, single = false, anisotropy = 1, bytes = 2 ** 21 } = {}) {
       const { width, height } = await ask({ url: new URL(url, document.baseURI).href, single, bytes });
-      const map = new THREE.FramebufferTexture(width, height); // Allocates storage without sending pixels.
-      map.format = single ? THREE.RedFormat : THREE.RGBAFormat;
-      map.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
-      map.wrapS = THREE.RepeatWrapping;
-      map.magFilter = THREE.LinearFilter;
-      map.minFilter = THREE.LinearMipmapLinearFilter;
-      map.anisotropy = anisotropy;
-      map.flipY = false;
-      map.unpackAlignment = 1;
+      const map = reserved.get(url) ?? allocate(width, height, { srgb, single, anisotropy });
+      if (map.image.width !== width || map.image.height !== height) throw Error(`${url} is not the expected size`);
       const position = new THREE.Vector2();
       for (let last = false; !last;) {
         const strip = await ask({});
@@ -83,11 +103,7 @@ export function createTextureStream(renderer) {
         last = strip.last;
       }
       await nextFrame();
-      const gl = renderer.getContext();
-      renderer.initTexture(map);
-      renderer.state.bindTexture(gl.TEXTURE_2D, renderer.properties.get(map).__webglTexture);
-      gl.generateMipmap(gl.TEXTURE_2D);
-      renderer.state.unbindTexture();
+      fillMips(map);
       await nextFrame();
       return map;
     },
