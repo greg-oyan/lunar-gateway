@@ -61,12 +61,12 @@ const starFragment = `
 export async function createSky({ pixelRatio, low }) {
   const group = new THREE.Group();
   const [milkyWay, buffer] = await Promise.all([
-    loadMap('milkyway_2k.webp', { srgb: true }).catch(() => null),
+    loadMap('milkyway_2k.webp', { srgb: true }).catch(() => pixel(5, 7, 14, true)),
     fetch(TEXTURES + 'stars.bin').then(r => { if (!r.ok) throw Error('stars'); return r.arrayBuffer(); }).catch(() => null),
   ]);
   const backdrop = new THREE.Mesh(
     new THREE.SphereGeometry(6200, 48, 24),
-    new THREE.MeshBasicMaterial({ map: milkyWay, color: milkyWay ? 0xa4a8b8 : 0x020308, side: THREE.BackSide, depthWrite: false }),
+    new THREE.MeshBasicMaterial({ map: milkyWay, color: 0xa4a8b8, side: THREE.BackSide, depthWrite: false }),
   );
   backdrop.renderOrder = -3;
   group.add(backdrop);
@@ -89,14 +89,12 @@ export async function createSky({ pixelRatio, low }) {
     group.add(stars);
   }
   return {
-    group,
+    group, backdrop,
     setPixelRatio(ratio) { group.traverse(item => { if (item.isPoints) item.material.uniforms.pixelRatio.value = ratio; }); },
     async sharpen(load) {
       const map = await load('milkyway_4k.webp', { srgb: true });
-      const old = backdrop.material.map;
+      backdrop.material.map.dispose();
       backdrop.material.map = map;
-      if (!old) backdrop.material.needsUpdate = true;
-      old?.dispose();
     },
   };
 }

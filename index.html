@@ -1483,7 +1483,7 @@
     const _trailRing = new Float32Array(TRAIL_N * 3);
     let _trailHead=0, _trailCount=0;
 
-    const cinematic = compact ? null : createCinematic(renderer, scene, camera,
+    const cinematic = compact ? null : createCinematic(renderer, scene, camera, sky.backdrop,
       { strength:LOOK.bloomStrength, radius:LOOK.bloomRadius, threshold:LOOK.bloomThreshold });
 
     // ═══════════════════════════════════════════════════════════════
