@@ -486,6 +486,7 @@ function renderDetailCard(documentRecord) {
           <h3 id="rtf-heading" class="detail-section__title">Document text</h3>
           <p id="rtf-status" role="status">Loading document preview…</p>
           <div class="rtf-content"></div>
+          <button type="button" class="rtf-more" hidden>Read the whole document</button>
         </section>` : ''}
 
       ${

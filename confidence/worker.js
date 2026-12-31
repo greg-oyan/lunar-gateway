@@ -24,11 +24,10 @@ const analyses = new Map([
 
 self.addEventListener('message', ({ data: { id, type, inputs, settings = {} } }) => {
   try {
-    if (type !== 'runAll' && !analyses.has(type)) throw new Error('Unknown Confidence Lab worker request');
+    if (type !== 'runAnalyses' && !analyses.has(type)) throw new Error('Unknown Confidence Lab worker request');
     const compiled = buildJclInputs(inputs);
-    const result = type === 'runAll'
+    const result = type === 'runAnalyses'
       ? {
-        model: simulate(compiled, settings),
         halo: analyses.get('runHalo')(compiled, settings),
         buyback: analyses.get('runBuyback')(compiled, settings),
         tornado: runTornadoAnalysis(compiled, settings),

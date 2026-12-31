@@ -283,6 +283,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     }, { timeout: 30_000 }).toBe(true);
     await expect(page.getByRole('heading', { name: 'Criticality index' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Plan vs reality' })).toBeVisible();
+    await page.getByRole('heading', { name: 'If HALO is three months late' }).click();
     await expect(page.getByText('493 days', { exact: true })).toBeVisible();
     await expect(page.getByText('0 days of launch slip', { exact: true })).toBeVisible();
 
@@ -374,6 +375,7 @@ test('Confidence Lab keeps the scenario controls and Classic available after a w
   await expect(page.getByText('Could not run Schedule-driven JCL. Retry or choose Classic model.')).toBeVisible();
   await page.getByLabel('Confidence model').selectOption('classic');
   await expect(page.locator('#tiles').getByText('$8.98B')).toBeVisible();
+  await page.getByRole('heading', { name: 'Old vs New headline numbers' }).click();
   await expect(page.getByText('Schedule-driven baseline unavailable.')).toBeVisible();
 });
 

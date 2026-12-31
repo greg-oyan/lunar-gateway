@@ -412,7 +412,8 @@ export function runSensitivityAnalysis(inputs, settings = {}) {
     { label: 'Baseline assumptions', scale: 1 },
     { label: 'Stressed assumptions', scale: 1.25 },
   ].map(({ label, scale }) => {
-    const scenario = { ...analysisSettings(settings) };
+    // Full trial count, so the middle column is the same result as the headline tiles.
+    const scenario = { ...settings };
     for (const key of ['consequenceScale', 'taskDurationSpreadScale', 'riskProbabilityScale', 'delayCostShare']) {
       scenario[key] = (settings[key] ?? JCL_DEFAULTS[key]) * scale;
     }

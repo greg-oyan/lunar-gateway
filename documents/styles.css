@@ -577,6 +577,32 @@ code {
   }
 }
 
+.rtf-more {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .rtf-preview--short .rtf-content {
+    max-height: 70vh;
+    overflow: hidden;
+    mask-image: linear-gradient(#000 75%, transparent);
+  }
+
+  .rtf-more:not([hidden]) {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 8px;
+    border: 1px solid rgba(168, 255, 213, 0.3);
+    border-radius: 8px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+}
+
 @media (max-width: 760px) {
   .app-shell {
     width: calc(100% - 20px);

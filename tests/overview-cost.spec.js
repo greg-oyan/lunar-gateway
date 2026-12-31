@@ -115,6 +115,15 @@ test('Cost shows the map before the evidence table, and combines both filters', 
     await expect(legend.getByText(label, { exact: true })).toBeVisible();
   }
   await expect(page.getByText(/24 of 100 rows cite only/)).toBeVisible();
+  await expect(table.locator('tbody tr')).toHaveCount(13);
+  const management = table.getByRole('button', { name: /Program Management/ });
+  await management.press('Enter');
+  await expect(management).toHaveAttribute('aria-expanded', 'true');
+  await expect(management).toBeFocused();
+  await expect(page.locator('[id="cost-row-1.1.1"]')).toBeVisible();
+  await page.getByRole('button', { name: 'Close all elements' }).click();
+  await expect(table.locator('tbody tr')).toHaveCount(13);
+  await page.getByRole('button', { name: 'Open all elements' }).click();
   await expect(table.locator('tbody tr')).toHaveCount(100);
   await expect(table.getByText('Illustrative only', { exact: true })).toHaveCount(24);
 
