@@ -91,11 +91,12 @@ export async function createSky({ pixelRatio, low }) {
   return {
     group,
     setPixelRatio(ratio) { group.traverse(item => { if (item.isPoints) item.material.uniforms.pixelRatio.value = ratio; }); },
-    async sharpen() {
-      const map = await loadMap('milkyway_4k.webp', { srgb: true });
-      backdrop.material.map?.dispose();
+    async sharpen(load) {
+      const map = await load('milkyway_4k.webp', { srgb: true });
+      const old = backdrop.material.map;
       backdrop.material.map = map;
-      backdrop.material.needsUpdate = true;
+      if (!old) backdrop.material.needsUpdate = true;
+      old?.dispose();
     },
   };
 }
@@ -356,13 +357,11 @@ export async function createEarth({ radius, sunDirection, anisotropy, low }) {
   const swap = (name, map) => { uniforms[name].value.dispose(); uniforms[name].value = map; };
   return {
     mesh, uniforms,
-    async sharpen(maxSize) {
-      await Promise.all([
-        loadMap('earth_day_4k.webp', { ...options, srgb: true }).then(map => swap('dayTex', map)),
-        loadMap('earth_night_4k.webp', { ...options, srgb: true }).then(map => swap('nightTex', map)),
-      ]);
+    async sharpen(load, maxSize) {
+      swap('dayTex', await load('earth_day_4k.webp', { ...options, srgb: true }));
+      swap('nightTex', await load('earth_night_4k.webp', { ...options, srgb: true }));
       const size = maxSize >= 8192 ? 8 : 4;
-      const map = await loadMap(`earth_clouds_${size}k.webp`, { ...options, single: true });
+      const map = await load(`earth_clouds_${size}k.webp`, { ...options, single: true });
       swap('cloudTex', map);
       uniforms.cloudTexel.value.set(1 / (size * 1024), 1 / (size * 512));
     },
@@ -382,12 +381,17 @@ export async function createMoon({ radius, anisotropy, low }) {
   mesh.rotation.y = Math.PI; // The near side always faces Earth, which sits on −X.
   return {
     mesh,
-    async sharpen() {
-      const [color, normal] = await Promise.all([
-        loadMap('moon_color_4k.webp', { anisotropy, srgb: true }), loadMap('moon_normal_4k.webp', { anisotropy }),
-      ]);
-      material.map?.dispose(); material.normalMap?.dispose();
-      material.map = color; material.normalMap = normal; material.needsUpdate = true;
+    async sharpen(load) {
+      const maps = {
+        map: await load('moon_color_4k.webp', { anisotropy, srgb: true }),
+        normalMap: await load('moon_normal_4k.webp', { anisotropy }),
+      };
+      for (const [name, map] of Object.entries(maps)) {
+        const old = material[name];
+        material[name] = map;
+        if (!old) material.needsUpdate = true;
+        old?.dispose();
+      }
     },
   };
 }
@@ -413,4 +417,14 @@ export function lightStation(renderer, station, sunDirection) {
       if (material?.isMeshStandardMaterial) { material.envMap = target.texture; material.envMapIntensity = 0.62; material.needsUpdate = true; }
     }
   });
+}
+
+// ── Sharper maps, one after another, without interrupting the animation ───
+export async function sharpenAll({ moon, sky, earth }, stream, maxSize) {
+  // Without a worker or readable canvas, fall back to sending each map whole.
+  const load = (file, options) => stream.load(TEXTURES + file, options).catch(() => loadMap(file, options));
+  await moon.sharpen(load);
+  await sky.sharpen(load);
+  await earth.sharpen(load, maxSize);
+  stream.close();
 }

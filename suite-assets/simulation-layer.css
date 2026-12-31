@@ -194,7 +194,6 @@ html.sim-layer .sim-prompt {
   border: 1px solid #1e6080;
   background: rgba(0, 8, 22, 0.92);
   box-shadow: 0 8px 40px rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(10px);
   color: #9ccfe6;
   font: 11px/1.4 'Courier New', monospace;
   letter-spacing: 1.5px;
