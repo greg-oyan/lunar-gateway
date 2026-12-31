@@ -32,6 +32,17 @@ const finalFragment = `
     #include <colorspace_fragment>
   }`;
 
+async function finished(gl) {
+  const fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+  gl.flush();
+  for (let waited = 0; waited < 5000; waited += 8) {
+    const state = gl.clientWaitSync(fence, 0, 0);
+    if (state !== gl.TIMEOUT_EXPIRED) break;
+    await new Promise(resolve => setTimeout(resolve, 8));
+  }
+  gl.deleteSync(fence);
+}
+
 export function createCinematic(renderer, scene, camera, { strength, radius, threshold }) {
   const size = renderer.getDrawingBufferSize(new THREE.Vector2());
   const frame = new THREE.WebGLRenderTarget(size.x, size.y, { type: THREE.HalfFloatType });
@@ -93,6 +104,8 @@ export function createCinematic(renderer, scene, camera, { strength, radius, thr
     });
     render();
     for (const [item, visible, culled] of saved) { item.visible = visible; item.frustumCulled = culled; }
+    // Commands only queue up; wait until the graphics card has worked through them.
+    for (let i = 0; i < 3; i++) { render(); await finished(renderer.getContext()); }
   }
 
   return { render, resize, warmUp };

@@ -2110,8 +2110,9 @@
       textures?.tick();
     }
     frameId=requestAnimationFrame(tick);
-    if (textures) sharpenAll({ moon, sky, earth }, textures, renderer.capabilities.maxTextureSize)
-      .catch(error => console.warn('[LunarGateway] Kept the 2K textures:', error.message));
+    // Let the opening view settle before fetching the sharper maps.
+    if (textures) setTimeout(() => sharpenAll({ moon, sky, earth }, textures, renderer.capabilities.maxTextureSize)
+      .catch(error => console.warn('[LunarGateway] Kept the 2K textures:', error.message)), 1200);
 
     }
 
